@@ -257,7 +257,7 @@ final class DailyRecapGenerator {
   }
 
   static func makeCardsText(day: String, cards: [TimelineCard]) -> String {
-    let ordered = cards.sorted { lhs, rhs in
+    let ordered = cards.filter { $0.category != "System" }.sorted { lhs, rhs in
       if lhs.startTimestamp == rhs.startTimestamp {
         return lhs.endTimestamp < rhs.endTimestamp
       }

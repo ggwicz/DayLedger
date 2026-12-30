@@ -37,7 +37,7 @@ final class RecapSourceDayTests: XCTestCase {
     XCTAssertEqual(lastDayInWindow?.dayString, "2026-06-01")
   }
 
-  func testRecapFallbackIgnoresFailedProcessingCards() throws {
+  func testRecapIgnoresFailedProcessingCardsWhenChoosingADay() throws {
     let database = try DatabaseQueue()
     try database.write { db in
       try db.execute(
@@ -47,7 +47,7 @@ final class RecapSourceDayTests: XCTestCase {
             is_deleted INTEGER NOT NULL DEFAULT 0
           );
           INSERT INTO timeline_cards (day, category, start_ts, end_ts) VALUES
-            ('2026-06-03', 'System', 0, 3600),
+            ('2026-06-03', 'System', 0, 14400),
             ('2026-06-02', 'System', 0, 3600),
             ('2026-06-02', 'Work', 3600, 4500);
           """)
@@ -62,6 +62,16 @@ final class RecapSourceDayTests: XCTestCase {
     }
 
     XCTAssertEqual(sourceDay?.dayString, "2026-06-02")
+  }
+
+  func testRecapPromptLeavesOutFailedProcessingCards() {
+    let failed = card(category: "System", title: "Processing failed", start: "9:00 AM")
+    let real = card(category: "Work", title: "Shipped the export", start: "10:00 AM")
+
+    let prompt = DailyRecapGenerator.makeLocalPrompt(day: "2026-06-03", cards: [failed, real])
+
+    XCTAssertTrue(prompt.contains("Shipped the export"))
+    XCTAssertFalse(prompt.contains("Processing failed"))
   }
 
   @MainActor
@@ -90,6 +100,25 @@ final class RecapSourceDayTests: XCTestCase {
   @MainActor
   private func briefSourceDay(minutesByDay: [String: Double]) throws -> String? {
     DailyBriefStore.latestSourceDay(before: try targetStart()) { minutesByDay[$0, default: 0] }
+  }
+
+  private func card(category: String, title: String, start: String) -> TimelineCard {
+    TimelineCard(
+      recordId: nil,
+      batchId: nil,
+      startTimestamp: start,
+      endTimestamp: "11:00 AM",
+      category: category,
+      subcategory: "",
+      title: title,
+      summary: title,
+      detailedSummary: "",
+      day: "2026-06-03",
+      distractions: nil,
+      videoSummaryURL: nil,
+      otherVideoSummaryURLs: nil,
+      appSites: nil
+    )
   }
 
   private func targetStart() throws -> Date {

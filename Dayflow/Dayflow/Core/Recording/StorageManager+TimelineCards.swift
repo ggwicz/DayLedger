@@ -5,21 +5,7 @@ extension StorageManager {
   /// Check whether a day meets the requested timeline activity threshold. Uses the stored day,
   /// like `fetchTimelineCards(forDay:)`, so a day recorded in another zone counts its own cards.
   func hasMinimumTimelineActivity(forDay day: String, minimumMinutes: Int = 60) -> Bool {
-    // Sum total duration of timeline cards for the day
-    let totalMinutes: Int? = try? timedRead("hasMinimumTimelineActivity") { db in
-      // Calculate sum of (end_ts - start_ts) for all cards, converted to minutes
-      let result = try Int.fetchOne(
-        db,
-        sql: """
-              SELECT COALESCE(SUM(end_ts - start_ts), 0) / 60 as total_minutes
-              FROM timeline_cards
-              WHERE day = ?
-                AND is_deleted = 0
-          """, arguments: [day])
-      return result
-    }
-
-    return (totalMinutes ?? 0) >= minimumMinutes
+    fetchTotalMinutesTracked(forDay: day) >= Double(minimumMinutes)
   }
 
   func hasAnyTimelineCards() -> Bool {
