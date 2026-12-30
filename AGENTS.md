@@ -22,7 +22,7 @@
 - **Single Test Command:** `xcodebuild test -project Dayflow/Dayflow.xcodeproj -scheme Dayflow -destination 'platform=macOS' -only-testing:DayflowTests/<TestClass>`
 - **Lint/Format:** none configured
 - **Build Command:** `xcodebuild build -project Dayflow/Dayflow.xcodeproj -scheme Dayflow -configuration Debug -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO`
-- **Required Env Vars:** none for a local build. Optional build settings in `Dayflow/Config/LocalSecrets.xcconfig`: `POSTHOG_API_KEY`, `DAYFLOW_BACKEND_URL`. Release scripts read `scripts/release.env`: `SIGN_ID`, `NOTARY_PROFILE`, `POSTHOG_API_KEY`, `DAYFLOW_BACKEND_URL`, `SENTRY_DSN`, `SENTRY_AUTH_TOKEN`, `SENTRY_ORG`
+- **Required Env Vars:** none for a local build. Optional build setting in `Dayflow/Config/LocalSecrets.xcconfig`: `POSTHOG_API_KEY`. Release scripts read `scripts/release.env`: `SIGN_ID`, `NOTARY_PROFILE`, `POSTHOG_API_KEY`, `SENTRY_DSN`, `SENTRY_AUTH_TOKEN`, `SENTRY_ORG`
 
 ## Commits
 

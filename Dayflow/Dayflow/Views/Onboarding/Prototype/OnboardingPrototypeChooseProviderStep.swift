@@ -55,9 +55,6 @@ struct OnboardingPrototypeChooseProviderStep: View {
   let flowVariant: String
   let onSelect: (LLMProviderID) -> Void
 
-  @ObservedObject private var authManager = DayflowAuthManager.shared
-  @State private var isShowingDayflowProSignIn = false
-  @State private var dayflowProInitialReferralCode = ""
   @State private var isCodexCLIInstalled = false
   @State private var isClaudeCLIInstalled = false
   @State private var hasCheckedCLIs = false
@@ -69,7 +66,7 @@ struct OnboardingPrototypeChooseProviderStep: View {
 
   /// The options most people should pick. Gemini, OpenRouter and Local AI are behind "Show more
   /// options", since their setup is where most people drop out of onboarding.
-  private static let primaryProviderIDs: Set<LLMProviderID> = [.dayflow, .chatGPT, .claude]
+  private static let primaryProviderIDs: Set<LLMProviderID> = [.chatGPT, .claude]
 
   private var visibleProviders: [ComparisonProvider] {
     if isShowingAllProviders { return Self.providers }
@@ -77,14 +74,6 @@ struct OnboardingPrototypeChooseProviderStep: View {
   }
 
   private static let providers: [ComparisonProvider] = [
-    ComparisonProvider(
-      providerID: .dayflow,
-      title: String(localized: "Dayflow Pro"),
-      accuracy: RatedValue(text: String(localized: "Best"), rating: .best),
-      subscription: String(localized: "7 day free trial"),
-      ease: RatedValue(text: String(localized: "Sign in and go"), rating: .best),
-      notes: String(localized: "Sync across devices")
-    ),
     ComparisonProvider(
       providerID: .chatGPT,
       title: String(localized: "ChatGPT"),
@@ -144,32 +133,12 @@ struct OnboardingPrototypeChooseProviderStep: View {
       // 3 equal spacers above + 4 below keep the gap ratio at 3:4 as the window resizes.
       ForEach(0..<3) { _ in Spacer(minLength: 0) }
 
-      if isShowingDayflowProSignIn {
-        DayflowProOnboardingSignInPanel(
-          flowID: flowID,
-          flowVariant: flowVariant,
-          layoutScale: 0.8,
-          textScale: 1.1,
-          initialReferralCode: dayflowProInitialReferralCode,
-          onBack: {
-            withAnimation(.easeInOut(duration: 0.25)) {
-              isShowingDayflowProSignIn = false
-            }
-          },
-          onComplete: {
-            onSelect(.dayflow)
-          }
-        )
-        .padding(.horizontal, 112)
-        .transition(.opacity)
-      } else {
-        VStack(spacing: 20) {
-          comparisonTable
-          showMoreButton
-        }
-        .padding(.horizontal, 40)
-        .transition(.opacity)
+      VStack(spacing: 20) {
+        comparisonTable
+        showMoreButton
       }
+      .padding(.horizontal, 40)
+      .transition(.opacity)
 
       ForEach(0..<4) { _ in Spacer(minLength: 0) }
     }
@@ -192,23 +161,6 @@ struct OnboardingPrototypeChooseProviderStep: View {
       isCodexCLIInstalled = installed.codex
       isClaudeCLIInstalled = installed.claude
       withAnimation(.easeOut(duration: 0.25)) { hasCheckedCLIs = true }
-    }
-  }
-
-  private func startDayflowProSignIn() {
-    OnboardingPrototypeAnalytics.trackDayflowProSelected(
-      flowID: flowID,
-      flowVariant: flowVariant,
-      selectionStage: "started_sign_in"
-    )
-    dayflowProInitialReferralCode = authManager.pendingReferralCode ?? ""
-
-    withAnimation(.easeInOut(duration: 0.25)) {
-      isShowingDayflowProSignIn = true
-    }
-
-    Task {
-      await authManager.signOut()
     }
   }
 
@@ -309,13 +261,11 @@ struct OnboardingPrototypeChooseProviderStep: View {
   }
 
   /// People who already have Claude or Codex finish onboarding fastest, so point them at it.
-  /// Everyone else gets Dayflow Pro, since installing a CLI or a local model is where people
-  /// give up.
   private var recommendedProvider: LLMProviderID? {
     guard hasCheckedCLIs else { return nil }
     if isClaudeCLIInstalled { return .claude }
     if isCodexCLIInstalled { return .chatGPT }
-    return .dayflow
+    return nil
   }
 
   private func providerHeader(_ provider: ComparisonProvider) -> some View {
@@ -345,14 +295,6 @@ struct OnboardingPrototypeChooseProviderStep: View {
   @ViewBuilder
   private func headerIcon(for providerID: LLMProviderID) -> some View {
     switch providerID {
-    case .dayflow:
-      Image("DayflowLogo")
-        .resizable()
-        .renderingMode(.original)
-        .interpolation(.high)
-        .antialiased(true)
-        .scaledToFit()
-        .frame(width: 36, height: 36)
     case .chatGPT:
       iconCircle(imageName: "ChatGPTLogo")
     case .claude:
@@ -433,11 +375,7 @@ struct OnboardingPrototypeChooseProviderStep: View {
   private func selectButton(for provider: ComparisonProvider) -> some View {
     DayflowSurfaceButton(
       action: {
-        if provider.providerID == .dayflow {
-          startDayflowProSignIn()
-        } else {
-          onSelect(provider.providerID)
-        }
+        onSelect(provider.providerID)
       },
       content: {
         Text("Select")

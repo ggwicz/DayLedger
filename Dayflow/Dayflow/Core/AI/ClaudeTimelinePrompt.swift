@@ -1,8 +1,7 @@
 import Foundation
 
 /// The one-step timeline prompt: screenshots, previous cards and categories go to the model in a
-/// single call that returns the cards directly, with no intermediate transcript. The text matches
-/// the Dayflow backend's timeline prompt so both paths behave the same.
+/// single call that returns the cards directly, with no intermediate transcript.
 enum ClaudeTimelinePrompt {
   static let categoriesPlaceholder = "{{CATEGORIES}}"
   static let languagePlaceholder = "{{LANGUAGE}}"

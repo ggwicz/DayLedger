@@ -10,7 +10,6 @@ import SwiftUI
 
 struct SettingsView: View {
   private enum SettingsTab: String, CaseIterable, Identifiable {
-    case account
     case permissions
     case storage
     case privacy
@@ -23,7 +22,6 @@ struct SettingsView: View {
 
     var title: String {
       switch self {
-      case .account: return String(localized: "Account")
       case .permissions: return String(localized: "Permissions")
       case .storage: return String(localized: "Storage")
       case .privacy: return String(localized: "Privacy")
@@ -35,7 +33,7 @@ struct SettingsView: View {
     }
   }
 
-  @State private var selectedTab: SettingsTab = .account
+  @State private var selectedTab: SettingsTab = .permissions
 
   @Namespace private var sidebarSelectionNamespace
 
@@ -106,7 +104,6 @@ struct SettingsView: View {
         .frame(width: proxy.size.width, height: proxy.size.height, alignment: .topLeading)
     }
     .onAppear {
-      DayflowAuthManager.shared.loadStoredSessionIfNeeded()
       providersViewModel.handleOnAppear()
       otherViewModel.refreshAnalyticsState()
       storageViewModel.refreshStorageIfNeeded(isStorageTab: selectedTab == .storage)
@@ -124,12 +121,6 @@ struct SettingsView: View {
       guard selectedTab != .providers else { return }
       withAnimation(.easeOut(duration: 0.18)) {
         selectedTab = .providers
-      }
-    }
-    .onReceive(NotificationCenter.default.publisher(for: .openAccountSettings)) { _ in
-      guard selectedTab != .account else { return }
-      withAnimation(.easeOut(duration: 0.18)) {
-        selectedTab = .account
       }
     }
   }
@@ -169,10 +160,9 @@ struct SettingsView: View {
     )
   }
 
-  /// Privacy gets room for its app grid, Account for its plan cards (Figma: 794 wide); the rest read best narrow.
+  /// Privacy gets room for its app grid; the rest read best narrow.
   private var contentMaxWidth: CGFloat {
     switch selectedTab {
-    case .account: return 820
     case .privacy: return 760
     default: return 600
     }
@@ -245,8 +235,6 @@ struct SettingsView: View {
     // actually exist (the sidebar is vertical, not left/right tabs).
     Group {
       switch selectedTab {
-      case .account:
-        SettingsAccountSection()
       case .permissions:
         SettingsPermissionsTabView()
       case .storage:

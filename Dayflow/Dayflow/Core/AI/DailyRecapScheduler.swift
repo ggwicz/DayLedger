@@ -105,8 +105,6 @@ final class DailyRecapScheduler: @unchecked Sendable {
     }
 
     let sourceDayString = sourceDay.dayString
-    let sourceStart = sourceDay.startOfDay
-    let sourceEnd = sourceDay.endOfDay
     let selectedProvider = DailyRecapGenerator.shared.selectedProvider()
     let providerAvailability =
       DailyRecapGenerator.shared.availabilitySnapshot()[selectedProvider]
@@ -159,36 +157,14 @@ final class DailyRecapScheduler: @unchecked Sendable {
     providerProps["attempt_number"] = attempt
     providerProps["max_attempts"] = DailyRecapAttemptBudget.maxAttempts
 
-    let usesDayflowInputs = selectedProvider.usesDayflowInputs
-
     let cards = StorageManager.shared.fetchTimelineCards(forDay: sourceDayString)
-    let observations =
-      usesDayflowInputs
-      ? StorageManager.shared.fetchObservations(
-        startTs: Int(sourceStart.timeIntervalSince1970),
-        endTs: Int(sourceEnd.timeIntervalSince1970)
-      ) : []
-    let priorEntries =
-      usesDayflowInputs
-      ? StorageManager.shared.fetchRecentDailyStandups(
-        limit: priorStandupHistoryLimit,
-        excludingDay: sourceDayString
-      ) : []
+    let observations: [Observation] = []
+    let priorEntries: [DailyStandupEntry] = []
 
     let cardsText = DailyRecapGenerator.makeCardsText(day: sourceDayString, cards: cards)
-    let observationsText =
-      usesDayflowInputs
-      ? DailyRecapGenerator.makeObservationsText(day: sourceDayString, observations: observations)
-      : ""
-    let priorDailyText =
-      usesDayflowInputs ? DailyRecapGenerator.makePriorDailyText(entries: priorEntries) : ""
-    let preferencesText =
-      usesDayflowInputs
-      ? DailyRecapGenerator.makePreferencesText(
-        highlightsTitle: "Yesterday's highlights",
-        tasksTitle: "Today's tasks",
-        blockersTitle: "Blockers"
-      ) : ""
+    let observationsText = ""
+    let priorDailyText = ""
+    let preferencesText = ""
     AnalyticsService.shared.capture(
       "daily_auto_generation_check_started",
       providerProps.merging(
@@ -207,7 +183,7 @@ final class DailyRecapScheduler: @unchecked Sendable {
           "trigger": reason,
           "target_day": targetDay,
           "source_day": sourceDayString,
-          "input_mode": usesDayflowInputs ? "cards_observations_prior" : "cards_only",
+          "input_mode": "cards_only",
           "cards_count": cards.count,
           "observations_count": observations.count,
           "prior_daily_count": priorEntries.count,
@@ -443,30 +419,6 @@ final class DailyRecapScheduler: @unchecked Sendable {
 
     let trimmedSummary = card.summary.trimmingCharacters(in: .whitespacesAndNewlines)
     return trimmedSummary.isEmpty ? nil : trimmedSummary
-  }
-
-  private static func makePersistedDailyDraftJSON(from response: DayflowDailyGenerationResponse)
-    -> String?
-  {
-    let highlights = normalizedUniqueLines(from: response.highlights).map {
-      PersistedDailyBulletItem(text: $0)
-    }
-    let tasks = normalizedUniqueLines(from: response.unfinished).map {
-      PersistedDailyBulletItem(text: $0)
-    }
-    let blockers = normalizedBlockersText(from: response.blockers)
-
-    let draft = PersistedDailyStandupDraft(
-      highlightsTitle: "Yesterday's highlights",
-      highlights: highlights,
-      tasksTitle: "Today's tasks",
-      tasks: tasks,
-      blockersTitle: "Blockers",
-      blockersBody: blockers
-    )
-
-    guard let data = try? JSONEncoder().encode(draft) else { return nil }
-    return String(data: data, encoding: .utf8)
   }
 
   private static func normalizedUniqueLines(from values: [String]) -> [String] {

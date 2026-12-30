@@ -35,6 +35,17 @@ final class LLMProviderRoutingTests: XCTestCase {
       LLMProviderRouting(primary: .gemini))
   }
 
+  func testSavedRouteNamingUnknownProviderThrowsCorruptStoredValue() throws {
+    let defaults = try makeDefaults()
+    defaults.set(
+      Data(#"{"schemaVersion":2,"primary":"removed_provider"}"#.utf8),
+      forKey: LLMProviderRoutingStore.storageKey)
+
+    XCTAssertThrowsError(try LLMProviderRoutingStore.load(from: defaults)) { error in
+      XCTAssertEqual(error as? LLMProviderRoutingStoreError, .corruptStoredValue)
+    }
+  }
+
   func testRoutingWriteFailureLeavesV2AbsentForSafeRetry() throws {
     let defaults = try makeRecordingDefaults()
     defaults.ignoredWriteKeys = [LLMProviderRoutingStore.storageKey]

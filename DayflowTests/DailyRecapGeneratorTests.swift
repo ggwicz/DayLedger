@@ -28,22 +28,6 @@ final class DailyRecapGeneratorTests: XCTestCase {
     XCTAssertTrue(prompt.contains("Return exactly one JSON object and nothing before or after it."))
   }
 
-  func testDailyGenerationRequestEncodesPreferredOutputLanguage() throws {
-    let request = DayflowDailyGenerationRequest(
-      day: "2026-04-08",
-      cardsText: "Cards",
-      observationsText: "Observations",
-      priorDailyText: "Prior",
-      preferencesText: "{}",
-      preferredOutputLanguage: "Japanese"
-    )
-
-    let data = try JSONEncoder().encode(request)
-    let jsonObject = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
-
-    XCTAssertEqual(jsonObject["preferred_output_language"] as? String, "Japanese")
-  }
-
   func testSourceResolverAllowsFridayForMondayWhenWeekendHasNoActivity() throws {
     let mondayStart = try dayStart("2026-06-01")
     let sourceDay = DailyRecapSourceDayResolver.sourceDay(
@@ -119,7 +103,7 @@ final class DailyRecapGeneratorTests: XCTestCase {
       tasks: [DailyBulletItem(text: "Ship it.")],
       blockersTitle: "Blockers",
       blockersBody: "",
-      generation: DailyStandupGenerationMetadata(provider: .dayflow, sourceDay: sourceDay)
+      generation: DailyStandupGenerationMetadata(provider: .gemini, sourceDay: sourceDay)
     )
     let data = try JSONEncoder().encode(draft)
     let payload = try XCTUnwrap(String(data: data, encoding: .utf8))
