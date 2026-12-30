@@ -307,11 +307,7 @@ extension MainView {
         .transition(.opacity.combined(with: .scale(scale: 0.98)))
     } else {
       VStack(spacing: 0) {
-        GettingStartedChecklistCard(onOpenTab: { tab in
-          withAnimation(.spring(response: 0.35, dampingFraction: 0.9)) {
-            selectedIcon = tab
-          }
-        })
+        GettingStartedChecklistCard()
 
         daySummary(reviewPromptCount: reviewPromptCount)
       }

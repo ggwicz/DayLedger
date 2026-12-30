@@ -10,6 +10,16 @@ enum DayGoalCategoryKind: String, CaseIterable, Sendable {
 enum DayGoalPreferences {
   static let showDailyGoalPopupsKey = "showDailyGoalPopups"
 
+  /// The daily goal prompt stays hidden until this many distinct days of
+  /// recorded activity exist (excluding today), so new users see real stats
+  /// before being asked to set targets.
+  static let requiredActiveDays = 3
+
+  /// After this many consecutive skipped prompts, stop auto-prompting.
+  /// Confirming a goal (e.g. via "Set goals" in the day summary) breaks the
+  /// streak and prompting resumes.
+  static let maxConsecutiveSkips = 5
+
   static var showDailyGoalPopups: Bool {
     get {
       UserDefaults.standard.object(forKey: showDailyGoalPopupsKey) as? Bool ?? true

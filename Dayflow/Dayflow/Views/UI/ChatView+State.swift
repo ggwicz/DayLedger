@@ -7,26 +7,8 @@ extension ChatView {
     DashboardChatProvider.fromStoredValue(selectedProviderRaw)
   }
 
-  var isUnlocked: Bool {
-    hasBetaAccepted && hasChatMinimumAccess
-  }
-
   var anyRuntimeAvailable: Bool {
     geminiConfigured || codexDetected || claudeDetected
-  }
-
-  var hasChatMinimumAccess: Bool {
-    FeatureAccessRequirements.hasRequiredBatches(
-      completedAccessBatchCount,
-      requiredBatchCount: FeatureAccessRequirements.chatRequiredBatchCount
-    )
-  }
-
-  var chatAccessProgressText: String {
-    FeatureAccessRequirements.progressText(
-      completedBatchCount: completedAccessBatchCount,
-      requiredHours: FeatureAccessRequirements.chatRequiredHours
-    )
   }
 
   var selectedProviderAvailable: Bool {

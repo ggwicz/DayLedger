@@ -151,7 +151,7 @@ enum DailyStandupPlaceholder {
     "Daily data has not been generated yet. If this is unexpected, please report a bug."
   static let todayNotGeneratedMessage = "Today's daily recap will be generated tomorrow morning."
   static let insufficientHistoryMessage =
-    "Not enough captured activity in the previous 3 days to generate a standup."
+    "No captured activity in the previous 3 days to generate a standup."
   static let noProviderSelectedMessage =
     "No Daily provider is selected. Click the gear button above, then choose a provider to turn recap generation back on."
 }
@@ -287,7 +287,28 @@ enum DailyRecapSourceDayResolver {
     before targetStart: Date,
     lookbackWindowDays: Int,
     consumedSourceDays: Set<String>,
-    hasMinimumActivity: (String) -> Bool
+    hasMinimumActivity: (String) -> Bool,
+    hasAnyActivity: (String) -> Bool
+  ) -> DailyRecapSourceDayCandidate? {
+    latestUnusedDay(
+      before: targetStart,
+      lookbackWindowDays: lookbackWindowDays,
+      consumedSourceDays: consumedSourceDays,
+      matches: hasMinimumActivity
+    )
+      ?? latestUnusedDay(
+        before: targetStart,
+        lookbackWindowDays: lookbackWindowDays,
+        consumedSourceDays: consumedSourceDays,
+        matches: hasAnyActivity
+      )
+  }
+
+  private static func latestUnusedDay(
+    before targetStart: Date,
+    lookbackWindowDays: Int,
+    consumedSourceDays: Set<String>,
+    matches: (String) -> Bool
   ) -> DailyRecapSourceDayCandidate? {
     guard lookbackWindowDays > 0 else { return nil }
 
@@ -301,7 +322,7 @@ enum DailyRecapSourceDayResolver {
 
       let dayString = DateFormatter.yyyyMMdd.string(from: sourceStart)
       guard !consumedSourceDays.contains(dayString),
-        hasMinimumActivity(dayString),
+        matches(dayString),
         let sourceEnd = calendar.date(byAdding: .day, value: 1, to: sourceStart)
       else {
         continue

@@ -5,10 +5,6 @@ import SwiftUI
 extension ChatView {
   // MARK: - Actions
 
-  func refreshChatAccessProgress() {
-    completedAccessBatchCount = FeatureAccessRequirements.completedBatchCount()
-  }
-
   func submitCurrentInputIfAllowed() {
     guard canSubmitCurrentInput else { return }
     sendMessage(trimmedInputText)
@@ -137,6 +133,7 @@ extension ChatView {
       claudeDetected = detection.1
       geminiConfigured = isGeminiConfigured()
       normalizeSelectedProviderIfNeeded()
+      didFinishRuntimeCheck = true
     }
   }
 

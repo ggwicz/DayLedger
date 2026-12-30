@@ -67,21 +67,13 @@ struct WeeklyView: View {
   @Environment(\.scenePhase) private var scenePhase
   @Environment(\.stylePreviewAfter) private var stylePreviewAfter
 
-  @AppStorage("weeklyAccessManuallyLocked") private var isManuallyLocked = false
-
   @State private var weekRange: WeeklyDateRange
   @State private var dashboardSnapshot: WeeklyDashboardSnapshot
   @State private var isLoading = true
-  @State private var selectedWeekRecordedMinutes: Int?
-  @State private var weeklyAccessProgress: WeeklyAccessProgressSnapshot
-  @State private var notificationState: WeeklyAccessNotificationState = .idle
   @State private var weeklyLoadGeneration = 0
 
   init() {
     let initialWeekRange = WeeklyDateRange.containing(Date())
-    let initialAccessProgress = WeeklyAccessProgressSnapshot(
-      completedBatchCount: StorageManager.shared.countCompletedAnalysisBatchesForWeeklyAccess()
-    )
 
     _weekRange = State(initialValue: initialWeekRange)
     _dashboardSnapshot = State(
@@ -92,51 +84,29 @@ struct WeeklyView: View {
         weekRange: initialWeekRange
       )
     )
-    _weeklyAccessProgress = State(initialValue: initialAccessProgress)
   }
 
   var body: some View {
-    Group {
-      if isWeeklyAccessUnlocked {
-        weeklyDashboard
-          .transition(.opacity)
-          .task(id: weekRange) {
-            await loadWeeklyData(for: weekRange, categories: categoryStore.categories)
-          }
-          .onChange(of: categoryStore.categories) { _, categories in
-            Task {
-              await loadWeeklyData(for: weekRange, categories: categories)
-            }
-          }
-          .onChange(of: scenePhase) { _, phase in
-            guard phase == .active else { return }
-            Task {
-              await loadWeeklyData(for: weekRange, categories: categoryStore.categories)
-            }
-          }
-      } else {
-        WeeklyAccessLockedView(
-          accessProgress: weeklyAccessProgress,
-          notificationState: notificationState,
-          onNotify: handleWeeklyNotifyAction
-        )
-        .transition(.opacity)
+    weeklyDashboard
+      .task(id: weekRange) {
+        await loadWeeklyData(for: weekRange, categories: categoryStore.categories)
       }
-    }
-    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-    .background(WeeklyPalette.canvas)
-    .animation(.easeInOut(duration: 0.22), value: isWeeklyAccessUnlocked)
-    .onAppear {
-      refreshWeeklyAccessState()
-      selectDefaultWeekOnEntry()
-    }
-    .onReceive(Timer.publish(every: 30, on: .main, in: .common).autoconnect()) { _ in
-      refreshWeeklyAccessState()
-    }
-    .onChange(of: scenePhase) { _, phase in
-      guard phase == .active else { return }
-      refreshWeeklyAccessState()
-    }
+      .onChange(of: categoryStore.categories) { _, categories in
+        Task {
+          await loadWeeklyData(for: weekRange, categories: categories)
+        }
+      }
+      .onChange(of: scenePhase) { _, phase in
+        guard phase == .active else { return }
+        Task {
+          await loadWeeklyData(for: weekRange, categories: categoryStore.categories)
+        }
+      }
+      .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+      .background(WeeklyPalette.canvas)
+      .onAppear {
+        selectDefaultWeekOnEntry()
+      }
   }
 
   private var weeklyDashboard: some View {
@@ -157,86 +127,78 @@ struct WeeklyView: View {
           .padding(.bottom, layout.headerBottomPadding)
 
           VStack(spacing: layout.sectionSpacing) {
-            if shouldShowWeeklyDataGate {
-              WeeklyDataRequirementView(
-                recordedMinutes: selectedWeekRecordedMinutes ?? 0,
-                targetMinutes: Self.weeklyDataRequirementMinutes
+            topSummarySection(layout: layout)
+
+            WeeklyExportableGraphic(
+              layout: layout,
+              title: String(localized: "Weekly workflow"),
+              headerTitle: dashboardSnapshot.workflow.title,
+              downloadButtonOrigin: CGPoint(x: 79, y: 16),
+              fileName: exportFileName("weekly-workflow"),
+              exportWidth: WeeklyWorkflowSection.exportWidth(for: dashboardSnapshot.workflow),
+              displayHeight: stylePreviewAfter ? nil : WeeklyAdaptiveLayout.workflowHeight,
+              exportHeight: WeeklyAdaptiveLayout.workflowHeight,
+              watermarkPlacement: .bottomTrailing
+            ) { width in
+              WeeklyWorkflowSection(snapshot: dashboardSnapshot.workflow, width: width)
+            } exportContent: { width in
+              WeeklyWorkflowSection(
+                snapshot: dashboardSnapshot.workflow,
+                width: width,
+                usesScrollContainers: false
               )
-              .frame(width: layout.contentWidth, height: WeeklyAdaptiveLayout.dataGateHeight)
-            } else {
-              topSummarySection(layout: layout)
+            }
 
-              WeeklyExportableGraphic(
-                layout: layout,
-                title: String(localized: "Weekly workflow"),
-                headerTitle: dashboardSnapshot.workflow.title,
-                downloadButtonOrigin: CGPoint(x: 79, y: 16),
-                fileName: exportFileName("weekly-workflow"),
-                exportWidth: WeeklyWorkflowSection.exportWidth(for: dashboardSnapshot.workflow),
-                displayHeight: stylePreviewAfter ? nil : WeeklyAdaptiveLayout.workflowHeight,
-                exportHeight: WeeklyAdaptiveLayout.workflowHeight,
-                watermarkPlacement: .bottomTrailing
-              ) { width in
-                WeeklyWorkflowSection(snapshot: dashboardSnapshot.workflow, width: width)
-              } exportContent: { width in
-                WeeklyWorkflowSection(
-                  snapshot: dashboardSnapshot.workflow,
-                  width: width,
-                  usesScrollContainers: false
-                )
-              }
+            WeeklyExportableGraphic(
+              layout: layout,
+              title: String(localized: "Focus heatmap"),
+              headerTitle: dashboardSnapshot.heatmap.title,
+              downloadButtonOrigin: CGPoint(x: 44, y: 34),
+              fileName: exportFileName("focus-heatmap"),
+              exportWidth: WeeklyFocusHeatmapSection.exportWidth(for: dashboardSnapshot.heatmap),
+              displayHeight: WeeklyAdaptiveLayout.heatmapHeight,
+              exportHeight: WeeklyAdaptiveLayout.heatmapHeight,
+              watermarkPlacement: .bottomTrailing
+            ) { width in
+              WeeklyFocusHeatmapSection(snapshot: dashboardSnapshot.heatmap, width: width)
+            } exportContent: { width in
+              WeeklyFocusHeatmapSection(
+                snapshot: dashboardSnapshot.heatmap,
+                width: width,
+                usesScrollContainers: false
+              )
+            }
 
-              WeeklyExportableGraphic(
-                layout: layout,
-                title: String(localized: "Focus heatmap"),
-                headerTitle: dashboardSnapshot.heatmap.title,
-                downloadButtonOrigin: CGPoint(x: 44, y: 34),
-                fileName: exportFileName("focus-heatmap"),
-                exportWidth: WeeklyFocusHeatmapSection.exportWidth(for: dashboardSnapshot.heatmap),
-                displayHeight: WeeklyAdaptiveLayout.heatmapHeight,
-                exportHeight: WeeklyAdaptiveLayout.heatmapHeight,
-                watermarkPlacement: .bottomTrailing
-              ) { width in
-                WeeklyFocusHeatmapSection(snapshot: dashboardSnapshot.heatmap, width: width)
-              } exportContent: { width in
-                WeeklyFocusHeatmapSection(
-                  snapshot: dashboardSnapshot.heatmap,
-                  width: width,
-                  usesScrollContainers: false
-                )
-              }
+            WeeklyExportableGraphic(
+              layout: layout,
+              title: String(localized: "Focus breakdown"),
+              headerTitle: dashboardSnapshot.treemap.title,
+              downloadButtonOrigin: CGPoint(x: 40, y: 34),
+              fileName: exportFileName("focus-breakdown"),
+              displayHeight: WeeklyAdaptiveLayout.treemapHeight,
+              exportHeight: WeeklyAdaptiveLayout.treemapHeight,
+              watermarkPlacement: .bottomTrailing
+            ) { width in
+              WeeklyTreemapSection(snapshot: dashboardSnapshot.treemap, width: width)
+            }
 
-              WeeklyExportableGraphic(
-                layout: layout,
-                title: String(localized: "Focus breakdown"),
-                headerTitle: dashboardSnapshot.treemap.title,
-                downloadButtonOrigin: CGPoint(x: 40, y: 34),
-                fileName: exportFileName("focus-breakdown"),
-                displayHeight: WeeklyAdaptiveLayout.treemapHeight,
-                exportHeight: WeeklyAdaptiveLayout.treemapHeight,
-                watermarkPlacement: .bottomTrailing
-              ) { width in
-                WeeklyTreemapSection(snapshot: dashboardSnapshot.treemap, width: width)
-              }
-
-              WeeklyExportableGraphic(
-                layout: layout,
-                title: String(localized: "Weekly breakdown"),
-                downloadButtonOrigin: CGPoint(
-                  x: layout.contentWidth * 72 / 1748,
-                  y: layout.contentWidth * 64 / 1748
-                ),
-                fileName: exportFileName("weekly-breakdown"),
-                displayHeight: layout.sankeyHeight,
-                exportHeight: WeeklyAdaptiveLayout.designSankeyHeight,
-                watermarkPlacement: .bottomLeading
-              ) { width in
-                WeeklySankeySection(
-                  snapshot: dashboardSnapshot.sankey,
-                  showsControls: false,
-                  width: width
-                )
-              }
+            WeeklyExportableGraphic(
+              layout: layout,
+              title: String(localized: "Weekly breakdown"),
+              downloadButtonOrigin: CGPoint(
+                x: layout.contentWidth * 72 / 1748,
+                y: layout.contentWidth * 64 / 1748
+              ),
+              fileName: exportFileName("weekly-breakdown"),
+              displayHeight: layout.sankeyHeight,
+              exportHeight: WeeklyAdaptiveLayout.designSankeyHeight,
+              watermarkPlacement: .bottomLeading
+            ) { width in
+              WeeklySankeySection(
+                snapshot: dashboardSnapshot.sankey,
+                showsControls: false,
+                width: width
+              )
             }
           }
           .frame(width: layout.contentWidth, alignment: .top)
@@ -309,31 +271,10 @@ struct WeeklyView: View {
     }
   }
 
-  private static let weeklyDataRequirementMinutes = 15 * 60
+  private static let preferredDefaultWeekMinutes = 15 * 60
   private static let defaultWeekSearchLimit = 52
 
-  private var shouldShowWeeklyDataGate: Bool {
-    guard let selectedWeekRecordedMinutes else { return false }
-    return selectedWeekRecordedMinutes < Self.weeklyDataRequirementMinutes
-  }
-
-  private var isWeeklyAccessUnlocked: Bool {
-    weeklyAccessProgress.isComplete && !isManuallyLocked
-  }
-
-  private func refreshWeeklyAccessState() {
-    weeklyAccessProgress = WeeklyAccessProgressSnapshot(
-      completedBatchCount: StorageManager.shared.countCompletedAnalysisBatchesForWeeklyAccess()
-    )
-
-    guard weeklyAccessProgress.isComplete, !isManuallyLocked else { return }
-
-    NotificationService.shared.cancelWeeklyUnlockNotification()
-  }
-
   private func selectDefaultWeekOnEntry() {
-    guard isWeeklyAccessUnlocked else { return }
-
     let defaultRange = defaultWeekRangeOnEntry()
     guard defaultRange != weekRange else { return }
 
@@ -352,7 +293,7 @@ struct WeeklyView: View {
         ).rounded(.down)
       )
 
-      if recordedMinutes >= Self.weeklyDataRequirementMinutes {
+      if recordedMinutes >= Self.preferredDefaultWeekMinutes {
         return range
       }
 
@@ -364,71 +305,6 @@ struct WeeklyView: View {
     }
 
     return fallbackRangeWithData ?? WeeklyDateRange.containing(Date())
-  }
-
-  private func handleWeeklyNotifyAction() {
-    if weeklyAccessProgress.isComplete {
-      NotificationService.shared.cancelWeeklyUnlockNotification()
-      notificationState = .idle
-      withAnimation(.easeInOut(duration: 0.22)) {
-        isManuallyLocked = false
-      }
-      return
-    }
-
-    if notificationState == .denied {
-      openNotificationSettings()
-      return
-    }
-
-    guard notificationState != .requesting else { return }
-
-    notificationState = .requesting
-
-    Task {
-      let result = await NotificationService.shared.scheduleWeeklyUnlockNotification(
-        at: weeklyAccessProgress.estimatedUnlockDate(from: Date())
-      )
-
-      await MainActor.run {
-        switch result {
-        case .scheduled:
-          notificationState = .scheduled
-        case .denied:
-          notificationState = .denied
-        case .failed:
-          notificationState = .failed
-        }
-      }
-    }
-  }
-
-  private func openNotificationSettings() {
-    let bundleID = Bundle.main.bundleIdentifier ?? "ai.dayflow.Dayflow"
-    let settingsURLString =
-      "x-apple.systempreferences:com.apple.preference.notifications?id=\(bundleID)"
-
-    if let settingsURL = URL(string: settingsURLString) {
-      _ = NSWorkspace.shared.open(settingsURL)
-      return
-    }
-
-    if let fallbackURL = URL(string: "x-apple.systempreferences:com.apple.preference.notifications")
-    {
-      _ = NSWorkspace.shared.open(fallbackURL)
-    }
-  }
-
-  private func lockWeeklyAccess() {
-    NotificationService.shared.cancelWeeklyUnlockNotification()
-    notificationState = .idle
-    weeklyAccessProgress = WeeklyAccessProgressSnapshot(
-      completedBatchCount: StorageManager.shared.countCompletedAnalysisBatchesForWeeklyAccess()
-    )
-
-    withAnimation(.easeInOut(duration: 0.22)) {
-      isManuallyLocked = true
-    }
   }
 
   private func exportFileName(_ graphicSlug: String) -> String {
@@ -459,9 +335,8 @@ struct WeeklyView: View {
     let loadGeneration = weeklyLoadGeneration
 
     isLoading = true
-    selectedWeekRecordedMinutes = nil
 
-    let loadResult = await Task.detached(priority: .userInitiated) {
+    let snapshot = await Task.detached(priority: .userInitiated) {
       let previousRange = range.shifted(byWeeks: -1)
       let cards = StorageManager.shared.fetchTimelineCardsByTimeRange(
         from: range.weekStart,
@@ -471,164 +346,19 @@ struct WeeklyView: View {
         from: previousRange.weekStart,
         to: previousRange.weekEnd
       )
-      let snapshot = WeeklyDashboardBuilder.build(
+      return WeeklyDashboardBuilder.build(
         cards: cards,
         previousWeekCards: previousCards,
         categories: categories,
         weekRange: range
       )
-      let recordedMinutes = Int(
-        StorageManager.shared.fetchTotalMinutesTracked(
-          from: range.weekStart,
-          to: range.weekEnd
-        ).rounded(.down)
-      )
-
-      return (snapshot: snapshot, selectedWeekRecordedMinutes: recordedMinutes)
     }.value
 
     guard !Task.isCancelled, range == weekRange, loadGeneration == weeklyLoadGeneration else {
       return
     }
-    dashboardSnapshot = loadResult.snapshot
-    selectedWeekRecordedMinutes = loadResult.selectedWeekRecordedMinutes
+    dashboardSnapshot = snapshot
     isLoading = false
-  }
-}
-
-private struct WeeklyDataRequirementView: View {
-  let recordedMinutes: Int
-  let targetMinutes: Int
-
-  private var progress: Double {
-    guard targetMinutes > 0 else { return 1 }
-    return min(max(Double(recordedMinutes) / Double(targetMinutes), 0), 1)
-  }
-
-  private var recordedTimeText: String {
-    "\(durationText(recordedMinutes)) / \(durationText(targetMinutes))"
-  }
-
-  private var remainingText: String {
-    let remainingMinutes = max(targetMinutes - recordedMinutes, 0)
-    return String(localized: "\(durationText(remainingMinutes)) more to unlock this week")
-  }
-
-  var body: some View {
-    ZStack {
-      RoundedRectangle(cornerRadius: 10, style: .continuous)
-        .fill(WeeklyPalette.cardFillStrong)
-        .overlay(
-          RoundedRectangle(cornerRadius: 10, style: .continuous)
-            .stroke(WeeklyPalette.cardInnerStroke, lineWidth: 1)
-        )
-        .shadow(color: Color(hex: "80450D").opacity(0.12), radius: 12, x: 0, y: 2)
-
-      VStack(spacing: 18) {
-        VStack(spacing: 5) {
-          Text("Keep recording to unlock this week")
-            .font(.custom("InstrumentSerif-Regular", size: 24))
-            .foregroundStyle(WeeklyPalette.text)
-
-          Text("Weekly insights need at least 15 hours of recorded activity for the selected week.")
-            .font(.custom("Figtree-Regular", size: 14))
-            .foregroundStyle(WeeklyPalette.secondaryText)
-            .multilineTextAlignment(.center)
-            .lineLimit(2)
-        }
-
-        WeeklyDataRequirementPill(text: recordedTimeText)
-
-        WeeklyDataRequirementProgressBar(progress: progress)
-
-        Text(remainingText)
-          .font(.custom("Figtree-Medium", size: 13))
-          .foregroundStyle(WeeklyPalette.secondaryText)
-      }
-      .padding(.horizontal, 28)
-      .frame(maxWidth: 540)
-    }
-  }
-
-  private func durationText(_ minutes: Int) -> String {
-    let hours = minutes / 60
-    let remainingMinutes = minutes % 60
-
-    if minutes <= 0 {
-      return String(localized: "0h")
-    }
-
-    if hours == 0 {
-      return String(localized: "\(remainingMinutes)m")
-    }
-
-    if remainingMinutes == 0 {
-      return String(localized: "\(hours)h")
-    }
-
-    return String(localized: "\(hours)h \(remainingMinutes)m")
-  }
-}
-
-private struct WeeklyDataRequirementPill: View {
-  let text: String
-
-  var body: some View {
-    Text(text)
-      .font(.custom("InstrumentSerif-Regular", size: 22))
-      .foregroundStyle(Color(hex: "FF7856"))
-      .lineLimit(1)
-      .minimumScaleFactor(0.75)
-      .padding(.horizontal, 24)
-      .frame(height: 58)
-      .background(
-        Capsule(style: .continuous)
-          .fill(WeeklyPalette.highlightChipFill)
-      )
-      .overlay(
-        Capsule(style: .continuous)
-          .stroke(Color(hex: "FF8904").opacity(0.5), lineWidth: 1)
-      )
-      .shadow(color: WeeklyPalette.shadow, radius: 8, x: 0, y: 2)
-  }
-}
-
-private struct WeeklyDataRequirementProgressBar: View {
-  let progress: Double
-
-  var body: some View {
-    GeometryReader { geometry in
-      let clampedProgress = min(max(progress, 0), 1)
-      let filledWidth = geometry.size.width * clampedProgress
-
-      ZStack(alignment: .leading) {
-        Capsule(style: .continuous)
-          .fill(WeeklyPalette.rowFill)
-
-        LinearGradient(
-          colors: [Color(hex: "C6D9FF"), Color(hex: "FF9A78")],
-          startPoint: .leading,
-          endPoint: .trailing
-        )
-        .frame(width: filledWidth)
-        .clipShape(Capsule(style: .continuous))
-
-        Circle()
-          .fill(Color(hex: "FF6E00"))
-          .frame(width: 24, height: 24)
-          .overlay(
-            Image("DayflowLogo")
-              .renderingMode(.template)
-              .resizable()
-              .scaledToFit()
-              .foregroundStyle(Color.white)
-              .frame(width: 13.5, height: 13.5)
-          )
-          .shadow(color: Color(hex: "FF6E00").opacity(0.18), radius: 5, x: 0, y: 2)
-          .offset(x: max(0, min(geometry.size.width - 24, filledWidth - 12)))
-      }
-    }
-    .frame(width: 420, height: 24)
   }
 }
 
@@ -641,7 +371,6 @@ private struct WeeklyAdaptiveLayout {
   static let suggestionsHeight: CGFloat = 328
   static let treemapHeight: CGFloat = 549
   static let heatmapHeight: CGFloat = 238
-  static let dataGateHeight: CGFloat = 360
   static let designSankeyHeight: CGFloat = designContentWidth * 933 / 1748
   static let maximumContentWidth: CGFloat = 1500
 

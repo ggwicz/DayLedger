@@ -2,7 +2,7 @@
 //  NotificationService.swift
 //  Dayflow
 //
-//  Main orchestrator for Daily and Weekly notifications.
+//  Main orchestrator for Daily notifications.
 //  Handles scheduling, permission requests, and notification tap responses.
 //
 
@@ -12,12 +12,6 @@ import Foundation
 
 private let providerProblemSignInAction = "provider.problem.signIn"
 private let providerProblemLaterAction = "provider.problem.later"
-
-enum WeeklyUnlockNotificationScheduleResult {
-  case scheduled
-  case denied
-  case failed
-}
 
 @MainActor
 final class NotificationService: NSObject, ObservableObject {
@@ -255,33 +249,6 @@ final class NotificationService: NSObject, ObservableObject {
     }
   }
 
-  func scheduleWeeklyUnlockNotification(at unlockDate: Date) async
-    -> WeeklyUnlockNotificationScheduleResult
-  {
-    var settings = await center.notificationSettings()
-    var status = settings.authorizationStatus
-
-    if status == .notDetermined {
-      _ = await requestPermission()
-      settings = await center.notificationSettings()
-      status = settings.authorizationStatus
-    }
-
-    guard Self.canScheduleNotifications(for: status) else {
-      print(
-        "[NotificationService] Skipping weekly unlock notification: "
-          + "permission_status=\(Self.authorizationStatusName(status))"
-      )
-      return .denied
-    }
-
-    return await enqueueWeeklyUnlockNotification(at: unlockDate, settings: settings)
-  }
-
-  func cancelWeeklyUnlockNotification() {
-    center.removePendingNotificationRequests(withIdentifiers: ["weekly.unlock"])
-  }
-
   // MARK: - Private Methods
 
   private func checkPermissionStatus() async {
@@ -329,46 +296,6 @@ final class NotificationService: NSObject, ObservableObject {
 
       Task { @MainActor in
         NotificationBadgeManager.shared.registerDailyRecapReady(forDay: day)
-      }
-    }
-  }
-
-  private func enqueueWeeklyUnlockNotification(
-    at unlockDate: Date,
-    settings: UNNotificationSettings
-  ) async -> WeeklyUnlockNotificationScheduleResult {
-    let identifier = "weekly.unlock"
-    let interval = max(1, unlockDate.timeIntervalSinceNow)
-
-    center.removePendingNotificationRequests(withIdentifiers: [identifier])
-
-    let content = UNMutableNotificationContent()
-    content.title = String(localized: "Weekly view is ready")
-    content.body = String(localized: "Tap to open your weekly review.")
-    content.sound = .default
-    content.categoryIdentifier = "weekly_unlock"
-
-    let request = UNNotificationRequest(
-      identifier: identifier,
-      content: content,
-      trigger: UNTimeIntervalNotificationTrigger(timeInterval: interval, repeats: false)
-    )
-
-    return await withCheckedContinuation { continuation in
-      center.add(request) { error in
-        if let error {
-          print("[NotificationService] Failed to schedule weekly unlock notification: \(error)")
-          continuation.resume(returning: .failed)
-          return
-        }
-
-        print(
-          "[NotificationService] Scheduled weekly unlock notification "
-            + "identifier=\(identifier) seconds=\(Int(interval.rounded())) "
-            + "alert_setting=\(Self.notificationSettingName(settings.alertSetting)) "
-            + "sound_setting=\(Self.notificationSettingName(settings.soundSetting))"
-        )
-        continuation.resume(returning: .scheduled)
       }
     }
   }
@@ -439,7 +366,6 @@ extension NotificationService: UNUserNotificationCenterDelegate {
     )
 
     let isDailyRecapNotification = identifier.hasPrefix("daily.")
-    let isWeeklyUnlockNotification = identifier.hasPrefix("weekly.")
 
     let isGettingStartedNotification = identifier.hasPrefix("gettingStarted.")
     let isProviderProblemNotification = identifier.hasPrefix("provider.")
@@ -448,8 +374,7 @@ extension NotificationService: UNUserNotificationCenterDelegate {
       (response.notification.request.content.userInfo["sign_in_provider"]
       as? String).flatMap(LLMProviderID.init(rawValue:))
     guard
-      isDailyRecapNotification || isWeeklyUnlockNotification || isGettingStartedNotification
-        || isProviderProblemNotification
+      isDailyRecapNotification || isGettingStartedNotification || isProviderProblemNotification
     else {
       completionHandler()
       return
@@ -484,13 +409,6 @@ extension NotificationService: UNUserNotificationCenterDelegate {
         }
 
         activateAppForNotificationTap()
-      } else {
-        AppDelegate.pendingNotificationNavigationDestination = .weekly
-        activateAppForNotificationTap()
-        print(
-          "[NotificationService] didReceive weekly unlock notification handled "
-            + "identifier=\(identifier)"
-        )
       }
     }
 
@@ -508,12 +426,6 @@ extension NotificationService: UNUserNotificationCenterDelegate {
     print("[NotificationService] willPresent identifier=\(identifier) day=\(day ?? "nil")")
 
     if identifier.hasPrefix("daily.") {
-      print("[NotificationService] willPresent options=banner,sound identifier=\(identifier)")
-      completionHandler([.banner, .sound])
-      return
-    }
-
-    if identifier.hasPrefix("weekly.") {
       print("[NotificationService] willPresent options=banner,sound identifier=\(identifier)")
       completionHandler([.banner, .sound])
       return

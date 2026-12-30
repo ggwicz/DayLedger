@@ -19,21 +19,21 @@ final class PendingNotificationNavigationTests: XCTestCase {
     var postCount = 0
     observeChanges { postCount += 1 }
 
-    AppDelegate.pendingNotificationNavigationDestination = .weekly
+    AppDelegate.pendingNotificationNavigationDestination = .timeline
     XCTAssertEqual(postCount, 1)
 
     AppDelegate.pendingNotificationNavigationDestination = nil
   }
 
   func testClearingTheDestinationPostsNothing() {
-    AppDelegate.pendingNotificationNavigationDestination = .weekly
+    AppDelegate.pendingNotificationNavigationDestination = .timeline
     var postCount = 0
     observeChanges { postCount += 1 }
 
     AppDelegate.pendingNotificationNavigationDestination = nil
     XCTAssertEqual(postCount, 0)
 
-    AppDelegate.pendingNotificationNavigationDestination = .weekly
+    AppDelegate.pendingNotificationNavigationDestination = .timeline
     XCTAssertEqual(postCount, 1)
 
     AppDelegate.pendingNotificationNavigationDestination = nil

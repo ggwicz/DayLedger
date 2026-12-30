@@ -425,6 +425,19 @@ extension ChatView {
             Spacer(minLength: 0)
           }
 
+          if didFinishRuntimeCheck && !anyRuntimeAvailable {
+            VStack(alignment: .leading, spacing: 2) {
+              Text("Gemini API key or CLI required")
+                .font(.custom("Figtree", size: 13).weight(.semibold))
+                .foregroundColor(theme.textPrimary)
+
+              Text("Configure Gemini key or install Codex/Claude CLI")
+                .font(.custom("Figtree", size: 12))
+                .foregroundColor(theme.textSecondary)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+          }
+
           VStack(alignment: .leading, spacing: 10) {
             Text("Try one of these")
               .font(.custom("Figtree", size: 12).weight(.bold))
@@ -459,184 +472,6 @@ extension ChatView {
     }
     .frame(maxWidth: .infinity, minHeight: 420, alignment: .top)
     .padding(.bottom, 24)
-  }
-
-  // MARK: - Beta Lock Screen
-
-  var betaLockScreen: some View {
-    VStack(spacing: 16) {
-      Spacer()
-
-      // Header: "Unlock Beta" with BETA badge
-      HStack(alignment: .top, spacing: 4) {
-        Text("Unlock Beta")
-          .font(.custom("InstrumentSerif-Italic", size: 38))
-          .foregroundColor(theme.textPrimary)
-
-        Text("BETA")
-          .font(.custom("Figtree-Bold", size: 11))
-          .foregroundColor(.white)
-          .padding(.horizontal, 8)
-          .padding(.vertical, 4)
-          .background(
-            RoundedRectangle(cornerRadius: 6)
-              .fill(Color(hex: "F98D3D"))
-          )
-          .rotationEffect(.degrees(-12))
-          .offset(x: -4, y: -4)
-      }
-
-      // Feature description (below title)
-      VStack(spacing: 6) {
-        Text(
-          "Chat lets you ask questions about your Dayflow activity and get summaries, comparisons, and insights."
-        )
-        .font(.custom("Figtree-Regular", size: 14))
-        .foregroundColor(theme.textSecondary)
-        .multilineTextAlignment(.center)
-        .frame(maxWidth: 600)
-
-        Text("Please send feedback if you see any bugs or weird behavior!")
-          .font(.custom("Figtree-SemiBold", size: 14))
-          .foregroundColor(theme.textPrimary)
-          .multilineTextAlignment(.center)
-      }
-
-      // Main content card
-      VStack(spacing: 16) {
-        // Runtime requirement section
-        VStack(spacing: 12) {
-          Image(
-            systemName: hasChatMinimumAccess && anyRuntimeAvailable
-              ? "checkmark.circle.fill"
-              : "bolt.horizontal.circle"
-          )
-          .font(.system(size: 32))
-          .foregroundColor(
-            hasChatMinimumAccess && anyRuntimeAvailable
-              ? Color(hex: "34C759") : Color(hex: "F98D3D")
-          )
-          .contentTransition(.symbolEffect(.replace))
-          .animation(.easeOut(duration: 0.2), value: anyRuntimeAvailable)
-          .animation(.easeOut(duration: 0.2), value: hasChatMinimumAccess)
-
-          if !hasChatMinimumAccess {
-            Text("10 hours of timeline data required")
-              .font(.custom("Figtree-SemiBold", size: 15))
-              .foregroundColor(theme.textPrimary)
-
-            Text(
-              "Chat unlocks after Dayflow has analyzed enough activity. \(chatAccessProgressText)"
-            )
-            .font(.custom("Figtree-Regular", size: 13))
-            .foregroundColor(theme.textSecondary)
-            .multilineTextAlignment(.center)
-          } else if anyRuntimeAvailable {
-            Text("Gemini key or CLI runtime detected")
-              .font(.custom("Figtree-SemiBold", size: 15))
-              .foregroundColor(Color(hex: "34C759"))
-              .transition(.opacity.combined(with: .scale(scale: 0.95)))
-          } else {
-            Text("Gemini API key or CLI required")
-              .font(.custom("Figtree-SemiBold", size: 15))
-              .foregroundColor(theme.textPrimary)
-
-            Text(
-              "Unlock chat by either adding a Gemini API key in Settings or installing Codex/Claude CLI."
-            )
-            .font(.custom("Figtree-Regular", size: 13))
-            .foregroundColor(theme.textSecondary)
-            .multilineTextAlignment(.center)
-          }
-        }
-        .animation(.easeOut(duration: 0.25), value: anyRuntimeAvailable)
-        .animation(.easeOut(duration: 0.25), value: hasChatMinimumAccess)
-
-        // Continue button
-        Button(action: {
-          refreshChatAccessProgress()
-          guard hasChatMinimumAccess && anyRuntimeAvailable else { return }
-
-          withAnimation(.easeOut(duration: 0.25)) {
-            hasBetaAccepted = true
-          }
-        }) {
-          Text(chatUnlockButtonTitle)
-            .font(.custom("Figtree-SemiBold", size: 15))
-            .foregroundColor(
-              hasChatMinimumAccess && anyRuntimeAvailable
-                ? theme.primaryButtonText
-                : theme.textMuted
-            )
-            .padding(.horizontal, 28)
-            .padding(.vertical, 12)
-            .background(
-              Capsule()
-                .fill(
-                  hasChatMinimumAccess && anyRuntimeAvailable
-                    ? theme.primaryButtonFill
-                    : theme.secondaryButtonFill
-                )
-                .overlay(
-                  Capsule()
-                    .stroke(
-                      hasChatMinimumAccess && anyRuntimeAvailable
-                        ? theme.primaryButtonBorder
-                        : theme.secondaryButtonBorder,
-                      lineWidth: 1
-                    )
-                )
-            )
-        }
-        .buttonStyle(BetaButtonStyle(isEnabled: hasChatMinimumAccess && anyRuntimeAvailable))
-        .disabled(!hasChatMinimumAccess || !anyRuntimeAvailable)
-      }
-      .padding(20)
-      .background(
-        RoundedRectangle(cornerRadius: 20, style: .continuous)
-          .fill(theme.summaryCardFill)
-          .overlay(
-            RoundedRectangle(cornerRadius: 20, style: .continuous)
-              .stroke(theme.summaryCardBorder, lineWidth: 1)
-          )
-          .shadow(color: Color.black.opacity(0.08), radius: 20, x: 0, y: 8)
-      )
-      .frame(maxWidth: 420)
-
-      // Privacy Note (at bottom)
-      VStack(spacing: 4) {
-        Text("Privacy Note")
-          .font(.custom("Figtree-SemiBold", size: 12))
-          .foregroundColor(theme.textMuted)
-
-        Text(
-          "During the beta, your questions are logged to help improve the product. Responses are not logged, so your privacy is maintained."
-        )
-        .font(.custom("Figtree-Regular", size: 12))
-        .foregroundColor(theme.textMuted)
-        .multilineTextAlignment(.center)
-        .frame(maxWidth: 600)
-      }
-      .padding(.top, 4)
-
-      Spacer()
-    }
-    .padding(.horizontal)
-    .padding(.vertical, 12)
-    .frame(maxWidth: .infinity, maxHeight: .infinity)
-    .background(theme.chatBackground)
-  }
-
-  var chatUnlockButtonTitle: String {
-    if !hasChatMinimumAccess {
-      return String(localized: "Keep recording to unlock")
-    }
-
-    if !anyRuntimeAvailable {
-      return String(localized: "Configure a runtime to continue")
-    }
-
-    return String(localized: "Unlock Beta")
   }
 
   // MARK: - Input Area

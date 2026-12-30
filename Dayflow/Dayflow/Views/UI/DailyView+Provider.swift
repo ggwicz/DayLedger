@@ -4,13 +4,6 @@ import SwiftUI
 import UserNotifications
 
 extension DailyView {
-  var canFinishDailyProviderOnboarding: Bool {
-    guard !(isRefreshingProviderAvailability && providerAvailability.isEmpty) else {
-      return false
-    }
-
-    return selectedProviderAvailability.isAvailable
-  }
   var selectedProviderAvailability: DailyRecapProviderAvailability {
     providerAvailability[dailyRecapProvider]
       ?? DailyRecapProviderAvailability(

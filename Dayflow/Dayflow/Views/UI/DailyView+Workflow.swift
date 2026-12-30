@@ -4,7 +4,7 @@ import SwiftUI
 import UserNotifications
 
 extension DailyView {
-  var unlockedContent: some View {
+  var dailyContent: some View {
     GeometryReader { geometry in
       let maxLayoutWidth: CGFloat = 1320
       let availableWidth = max(320, geometry.size.width)
@@ -394,6 +394,9 @@ extension DailyView {
             forDay: dayString,
             minimumMinutes: minimumMinutes
           )
+        },
+        hasAnyActivity: { dayString in
+          StorageManager.shared.hasMinimumTimelineActivity(forDay: dayString, minimumMinutes: 1)
         })
     else {
       return nil

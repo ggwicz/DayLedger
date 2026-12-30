@@ -59,7 +59,7 @@ enum GettingStarted {
     defaults.set(Date(), forKey: Keys.startedAt)
     defaults.set(false, forKey: Keys.checklistDismissed)
     defaults.set(false, forKey: Keys.checklistCollapsed)
-    if FeatureAccessRequirements.completedBatchCount() > 0 {
+    if StorageManager.shared.countCompletedAnalysisBatches() > 0 {
       defaults.set(true, forKey: Keys.firstCardsReady)
     }
 

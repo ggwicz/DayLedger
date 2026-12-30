@@ -15,16 +15,12 @@ struct GettingStartedChecklistCard: View {
   @Environment(\.dayflowTheme) private var theme
   @EnvironmentObject private var appState: AppState
 
-  /// Switches the main sidebar tab (Daily, Chat).
-  let onOpenTab: (SidebarIcon) -> Void
-
   @AppStorage(GettingStarted.Keys.isActive) private var isActive = false
   @AppStorage(GettingStarted.Keys.checklistDismissed) private var isDismissed = false
   @AppStorage(GettingStarted.Keys.checklistCollapsed) private var isCollapsed = false
   @AppStorage(GettingStarted.Keys.openedCard) private var hasOpenedCard = false
   @AppStorage(GettingStarted.Keys.firstCardsReady) private var firstCardsFlag = false
 
-  @State private var completedBatchCount = 0
   @State private var notificationsEnabled = false
 
   var body: some View {
@@ -51,16 +47,8 @@ struct GettingStartedChecklistCard: View {
     firstCardsFlag
   }
 
-  private var dailyUnlocked: Bool {
-    completedBatchCount >= FeatureAccessRequirements.dailyRequiredBatchCount
-  }
-
-  private var chatUnlocked: Bool {
-    completedBatchCount >= FeatureAccessRequirements.chatRequiredBatchCount
-  }
-
   private var completedSteps: [Bool] {
-    [hasFirstCards, hasOpenedCard, notificationsEnabled, dailyUnlocked, chatUnlocked]
+    [hasFirstCards, hasOpenedCard, notificationsEnabled]
   }
 
   private var completedStepCount: Int {
@@ -85,20 +73,6 @@ struct GettingStartedChecklistCard: View {
             firstCardsRow
             openCardRow
             notificationsRow
-            unlockRow(
-              title: String(localized: "Unlock your Daily recap"),
-              requiredHours: FeatureAccessRequirements.dailyRequiredHours,
-              requiredBatches: FeatureAccessRequirements.dailyRequiredBatchCount,
-              isUnlocked: dailyUnlocked,
-              tab: .daily
-            )
-            unlockRow(
-              title: String(localized: "Unlock Chat"),
-              requiredHours: FeatureAccessRequirements.chatRequiredHours,
-              requiredBatches: FeatureAccessRequirements.chatRequiredBatchCount,
-              isUnlocked: chatUnlocked,
-              tab: .chat
-            )
           }
         }
         .padding(.top, 10)
@@ -207,37 +181,11 @@ struct GettingStartedChecklistCard: View {
     }
   }
 
-  private func unlockRow(
-    title: String,
-    requiredHours: Int,
-    requiredBatches: Int,
-    isUnlocked: Bool,
-    tab: SidebarIcon
-  ) -> some View {
-    let progress = min(Double(completedBatchCount) / Double(max(requiredBatches, 1)), 1)
-    let progressText = FeatureAccessRequirements.progressText(
-      completedBatchCount: completedBatchCount, requiredHours: requiredHours)
-
-    return ChecklistRow(
-      status: isUnlocked ? .done : .progress(progress),
-      title: title,
-      subtitle: isUnlocked
-        ? String(localized: "Ready to open")
-        : String(localized: "\(progressText) recorded")
-    ) {
-      if isUnlocked {
-        rowButton(title: String(localized: "Open")) {
-          onOpenTab(tab)
-        }
-      }
-    }
-  }
-
   private var allDoneRow: some View {
     ChecklistRow(
       status: .done,
       title: String(localized: "You're all set"),
-      subtitle: String(localized: "You've unlocked everything Dayflow does. Enjoy your timeline.")
+      subtitle: String(localized: "Click any card to see its summary and timelapse")
     ) {
       rowButton(title: String(localized: "Done")) {
         withAnimation(.easeOut(duration: 0.2)) {
@@ -282,7 +230,6 @@ struct GettingStartedChecklistCard: View {
   // MARK: - Actions
 
   private func refresh() {
-    completedBatchCount = FeatureAccessRequirements.completedBatchCount()
     Task {
       let status = await NotificationService.shared.authorizationStatus()
       notificationsEnabled = status == .authorized || status == .provisional
@@ -315,7 +262,6 @@ extension ChecklistRow where Trailing == EmptyView {
 private enum ChecklistStatus: Equatable {
   case todo
   case working
-  case progress(Double)
   case done
 }
 
@@ -377,16 +323,6 @@ private struct ChecklistRow<Trailing: View>: View {
       ProgressView()
         .controlSize(.small)
         .scaleEffect(0.75)
-    case .progress(let value):
-      ZStack {
-        Circle()
-          .stroke(theme.targetsTrackFill, lineWidth: 2.5)
-        Circle()
-          .trim(from: 0, to: max(value, 0.02))
-          .stroke(theme.accent, style: StrokeStyle(lineWidth: 2.5, lineCap: .round))
-          .rotationEffect(.degrees(-90))
-      }
-      .padding(1.5)
     case .todo:
       Circle()
         .strokeBorder(theme.textMuted.opacity(0.6), lineWidth: 1.5)

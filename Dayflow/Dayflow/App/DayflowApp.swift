@@ -211,8 +211,6 @@ struct DayflowApp: App {
         NotificationCenter.default.post(name: .navigateToDaily, object: nil)
       case .timeline:
         NotificationCenter.default.post(name: .navigateToTimeline, object: nil)
-      case .weekly:
-        NotificationCenter.default.post(name: .navigateToWeekly, object: nil)
       }
     }
   }
@@ -223,7 +221,6 @@ struct DayflowApp: App {
 extension Notification.Name {
   static let showGettingStartedTour = Notification.Name("showGettingStartedTour")
   static let navigateToDaily = Notification.Name("navigateToDaily")
-  static let navigateToWeekly = Notification.Name("navigateToWeekly")
   static let timelineDataUpdated = Notification.Name("timelineDataUpdated")
   static let showTimelineFailureToast = Notification.Name("showTimelineFailureToast")
   static let hideTimelineFailureToast = Notification.Name("hideTimelineFailureToast")

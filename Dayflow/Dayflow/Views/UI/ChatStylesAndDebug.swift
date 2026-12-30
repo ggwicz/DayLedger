@@ -2,24 +2,7 @@ import AppKit
 import Charts
 import SwiftUI
 
-// MARK: - Beta Button Style (hover + press animations)
-
 struct PressScaleButtonStyle: ButtonStyle {
-  let isEnabled: Bool
-
-  func makeBody(configuration: Configuration) -> some View {
-    configuration.label
-      .dayflowPressScale(
-        configuration.isPressed,
-        enabled: isEnabled,
-        pressedScale: 0.97,
-        animation: .easeOut(duration: 0.15)
-      )
-      .pointingHandCursor(enabled: isEnabled)
-  }
-}
-
-struct BetaButtonStyle: ButtonStyle {
   let isEnabled: Bool
 
   func makeBody(configuration: Configuration) -> some View {

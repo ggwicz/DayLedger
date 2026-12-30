@@ -2,10 +2,9 @@
 //  GettingStartedTourView.swift
 //  Dayflow
 //
-//  Four-page welcome tour shown once, right after onboarding. It explains
-//  what happens in the background, what a timeline card is, what unlocks
-//  over time, and that it's fine to close the window while the first cards
-//  are being made.
+//  Three-page welcome tour shown once, right after onboarding. It explains
+//  what happens in the background, what a timeline card is, and that it's
+//  fine to close the window while the first cards are being made.
 //
 
 import SwiftUI
@@ -35,14 +34,12 @@ struct GettingStartedTourOverlay: View {
 private enum TourPage: Int, CaseIterable {
   case recording
   case cards
-  case unlocks
   case closeWindow
 
   var analyticsName: String {
     switch self {
     case .recording: return "recording"
     case .cards: return "cards"
-    case .unlocks: return "unlocks"
     case .closeWindow: return "close_window"
     }
   }
@@ -53,8 +50,6 @@ private enum TourPage: Int, CaseIterable {
       return String(localized: "Dayflow is running in the background")
     case .cards:
       return String(localized: "Every 15 minutes, your day writes itself")
-    case .unlocks:
-      return String(localized: "The longer it runs, the more it can tell you")
     case .closeWindow:
       return String(localized: "You can close this window now")
     }
@@ -71,11 +66,6 @@ private enum TourPage: Int, CaseIterable {
       return String(
         localized:
           "Your AI turns each stretch of screen time into timeline cards: what you worked on, the apps you used, and when you got pulled away. Click any card to see the full summary and a timelapse, or to fix its category."
-      )
-    case .unlocks:
-      return String(
-        localized:
-          "Some views need enough of your day to say something useful, so they unlock as Dayflow records. Here's what's on the way."
       )
     case .closeWindow:
       return String(
@@ -155,8 +145,6 @@ struct GettingStartedTourView: View {
         TourRecordingIllustration()
       case .cards:
         TourCardsIllustration()
-      case .unlocks:
-        TourUnlocksIllustration()
       case .closeWindow:
         TourNotificationIllustration()
       }
@@ -532,78 +520,6 @@ private struct TourCardsIllustration: View {
       RoundedRectangle(cornerRadius: 8, style: .continuous)
         .strokeBorder(theme.cardBorder, lineWidth: 1)
     )
-  }
-}
-
-/// The unlock ladder: what becomes available after how much recorded time.
-private struct TourUnlocksIllustration: View {
-  @Environment(\.dayflowTheme) private var theme
-
-  private struct Milestone {
-    let badge: String
-    let title: String
-    let symbol: String
-  }
-
-  private var milestones: [Milestone] {
-    [
-      Milestone(
-        badge: String(localized: "~15 min"),
-        title: String(localized: "First cards on your timeline"),
-        symbol: "rectangle.stack"),
-      Milestone(
-        badge: String(localized: "\(FeatureAccessRequirements.dailyRequiredHours) hours"),
-        title: String(localized: "Daily recap and standup notes"),
-        symbol: "sun.max"),
-      Milestone(
-        badge: String(localized: "\(FeatureAccessRequirements.chatRequiredHours) hours"),
-        title: String(localized: "Chat: ask anything about your day"),
-        symbol: "bubble.left.and.bubble.right"),
-      Milestone(
-        badge: String(localized: "\(WeeklyAccessProgressSnapshot.recordedHourTarget) hours"),
-        title: String(localized: "Weekly review"),
-        symbol: "calendar"),
-    ]
-  }
-
-  var body: some View {
-    VStack(alignment: .leading, spacing: 0) {
-      ForEach(Array(milestones.enumerated()), id: \.offset) { index, milestone in
-        HStack(spacing: 12) {
-          Text(milestone.badge)
-            .font(.custom("Figtree", size: 11))
-            .fontWeight(.semibold)
-            .foregroundColor(index == 0 ? theme.accentText : theme.textSecondary)
-            .frame(width: 64, alignment: .trailing)
-
-          ZStack {
-            Circle()
-              .fill(index == 0 ? theme.accent : theme.chipFill)
-              .frame(width: 28, height: 28)
-              .overlay(Circle().strokeBorder(theme.chipBorder, lineWidth: index == 0 ? 0 : 1))
-            Image(systemName: milestone.symbol)
-              .font(.system(size: 11, weight: .semibold))
-              .foregroundColor(index == 0 ? .white : theme.textSecondary)
-          }
-
-          Text(milestone.title)
-            .font(.custom("Figtree", size: 13))
-            .fontWeight(index == 0 ? .semibold : .regular)
-            .foregroundColor(theme.textPrimary)
-
-          Spacer()
-        }
-        .frame(height: 28)
-
-        if index < milestones.count - 1 {
-          Rectangle()
-            .fill(theme.chipBorder)
-            .frame(width: 1.5, height: 16)
-            .padding(.leading, 64 + 12 + 13)
-        }
-      }
-    }
-    .padding(.horizontal, 70)
   }
 }
 

@@ -69,7 +69,7 @@ extension MainView {
     // before asking them to set targets. Not marked handled, so the prompt
     // starts appearing the day the threshold is crossed.
     let activeDays = StorageManager.shared.countDistinctTimelineDays(excludingDay: promptDay)
-    guard activeDays >= FeatureAccessRequirements.dayGoalRequiredActiveDays else {
+    guard activeDays >= DayGoalPreferences.requiredActiveDays else {
       return
     }
 
@@ -77,9 +77,9 @@ extension MainView {
     // Confirming a goal later (via "Set goals") breaks the streak and resumes.
     let skipStreak = StorageManager.shared.consecutiveSkippedDayGoalCount(
       before: promptDay,
-      limit: FeatureAccessRequirements.dayGoalMaxConsecutiveSkips
+      limit: DayGoalPreferences.maxConsecutiveSkips
     )
-    guard skipStreak < FeatureAccessRequirements.dayGoalMaxConsecutiveSkips else {
+    guard skipStreak < DayGoalPreferences.maxConsecutiveSkips else {
       return
     }
 

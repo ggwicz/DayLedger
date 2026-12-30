@@ -75,10 +75,6 @@ final class DailyRecapScheduler: @unchecked Sendable {
       }
     }
 
-    guard UserDefaults.standard.bool(forKey: "isDailyUnlocked") else {
-      return
-    }
-
     let now = Date()
     let hour = Calendar.current.component(.hour, from: now)
 
@@ -175,6 +171,9 @@ final class DailyRecapScheduler: @unchecked Sendable {
             forDay: dayString,
             minimumMinutes: minimumActivityMinutes
           )
+        },
+        hasAnyActivity: { dayString in
+          StorageManager.shared.hasMinimumTimelineActivity(forDay: dayString, minimumMinutes: 1)
         })
     else {
       return nil

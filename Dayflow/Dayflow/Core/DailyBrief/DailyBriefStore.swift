@@ -54,7 +54,7 @@ final class DailyBriefStore: ObservableObject {
 
   private static let userEnabledKey = "dailyBriefEnabled"
 
-  /// The brief is built from a day with at least this much recorded activity.
+  /// The brief prefers a day with at least this much recorded activity, and settles for any.
   static let minimumSourceMinutes: Double = 60
   /// How many days back to look for such a day, so a weekend or a short break doesn't skip the brief.
   static let maxSourceDaysBack = 7
@@ -213,16 +213,27 @@ final class DailyBriefStore: ObservableObject {
 
   /// The most recent logical day before `startOfDay` with enough recorded activity: yesterday
   /// when they worked, otherwise the last day they did (Friday, on a Monday after a weekend
-  /// off). nil when no day in the lookback window has enough.
+  /// off). When no day in the lookback window has enough, the most recent one with any activity;
+  /// nil when none has any.
   private static func latestSourceDay(before startOfDay: Date) -> String? {
+    latestSourceDay(before: startOfDay) { day in
+      // By stored day, the same way the brief then fetches that day's cards.
+      StorageManager.shared.fetchTotalMinutesTracked(forDay: day)
+    }
+  }
+
+  static func latestSourceDay(
+    before startOfDay: Date, recordedMinutes: (String) -> Double
+  ) -> String? {
+    var latestActiveDay: String?
     var day = previousDay(before: startOfDay)
     for _ in 0..<maxSourceDaysBack {
-      // By stored day, the same way the brief then fetches that day's cards.
-      let recordedMinutes = StorageManager.shared.fetchTotalMinutesTracked(forDay: day.dayString)
-      if recordedMinutes >= minimumSourceMinutes { return day.dayString }
+      let minutes = recordedMinutes(day.dayString)
+      if minutes >= minimumSourceMinutes { return day.dayString }
+      if latestActiveDay == nil, minutes > 0 { latestActiveDay = day.dayString }
       day = previousDay(before: day.startOfDay)
     }
-    return nil
+    return latestActiveDay
   }
 
   // MARK: - Files

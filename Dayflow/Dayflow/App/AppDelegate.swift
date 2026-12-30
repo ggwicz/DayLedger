@@ -12,7 +12,6 @@ import ServiceManagement
 class AppDelegate: NSObject, NSApplicationDelegate {
   enum PendingNotificationNavigationDestination: Equatable {
     case daily(day: String?)
-    case weekly
     case timeline
   }
 
@@ -126,7 +125,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     // Start inactivity monitoring for idle reset
     InactivityMonitor.shared.start()
 
-    // Start Daily and Weekly notifications and retire legacy Journal reminders
+    // Start Daily notifications and retire legacy Journal reminders
     NotificationService.shared.start()
 
     // Start daily recap generation scheduler (checks every 5 minutes)

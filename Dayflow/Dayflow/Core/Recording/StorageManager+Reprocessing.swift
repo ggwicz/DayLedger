@@ -224,8 +224,8 @@ extension StorageManager {
       }) ?? []
   }
 
-  func countCompletedAnalysisBatchesForWeeklyAccess() -> Int {
-    (try? timedRead("countCompletedAnalysisBatchesForWeeklyAccess") { db in
+  func countCompletedAnalysisBatches() -> Int {
+    (try? timedRead("countCompletedAnalysisBatches") { db in
       try Int.fetchOne(
         db,
         sql: """
