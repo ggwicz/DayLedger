@@ -186,7 +186,7 @@ final class DailyBriefMenuBarNotice {
       return
     }
 
-    // Step below any other Dayflow card already floating there (e.g. Flow's early-bird card).
+    // Step below any other Dayflow card already floating there.
     let proposed = NSRect(origin: origin, size: size).insetBy(dx: Self.margin, dy: Self.margin)
     for window in NSApp.windows where window !== panel && window.isVisible && window is NSPanel {
       if window.level >= .floating, window.frame.intersects(proposed) {

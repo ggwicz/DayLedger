@@ -87,8 +87,7 @@ final class ActiveDisplayTracker: ObservableObject {
 
   /// The display under the mouse right now, preferring a screen whose frame
   /// (inset by `hysteresisInset`) contains the cursor so a cursor resting on a
-  /// border doesn't flap between two screens. Also used by Flow's agent, which
-  /// asks once per check and needs no debounce.
+  /// border doesn't flap between two screens.
   nonisolated static func displayIDUnderMouse(hysteresisInset inset: CGFloat = 10)
     -> CGDirectDisplayID?
   {

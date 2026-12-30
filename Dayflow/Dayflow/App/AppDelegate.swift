@@ -13,8 +13,6 @@ class AppDelegate: NSObject, NSApplicationDelegate {
   enum PendingNotificationNavigationDestination: Equatable {
     case daily(day: String?)
     case weekly
-    case support
-    case flow
     case timeline
   }
 
@@ -65,9 +63,6 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     // Block termination by default; only specific flows enable it.
     AppDelegate.allowTermination = false
     applySavedDockIconPreference()
-    #if DEBUG
-      if #available(macOS 15.0, *) { FlowDebugRecorder.shared.install() }
-    #endif
 
     // Configure crash reporting (Sentry) from shared telemetry preference.
     SentryHelper.setEnabled(AnalyticsService.shared.isOptedIn)
@@ -187,15 +182,10 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     DayflowAuthManager.shared.loadStoredSessionIfNeeded()
     // Turns on once the account's Pro or Plus plan loads, if the user switched it on.
     PrivacyShield.shared.start()
-    SupportChatSession.shared.start()
-    SupportChatSession.startFlowWaitlistMonitoring()
 
     // Start daily recap generation scheduler (checks every 5 minutes)
     DailyRecapScheduler.shared.start()
 
-    // Flow desktop overlay (creature toasts/nudges) tracks the session mirror
-    FlowOverlayController.shared.start()
-    FlowEarlyBirdController.shared.start()
     DailyBriefMenuBarNotice.shared.start()
 
     // Observe recording state

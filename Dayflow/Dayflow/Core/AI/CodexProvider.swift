@@ -51,7 +51,7 @@ final class CodexProvider: AgentCLISupporting {
 /// Codex keeps every session it runs in its sessions folder forever, with attached screenshots
 /// stored inline as base64. One-off runs avoid that with `--ephemeral` (see
 /// `ChatCLIProcessRunner.run`), but a conversation Dayflow resumes has to be saved, so one
-/// that sends screenshots (Flow) removes its file when it ends. Codex names the file
+/// that sends screenshots removes its file when it ends. Codex names the file
 /// `sessions/YYYY/MM/DD/rollout-<time>-<thread id>.jsonl`.
 struct CodexSessionCleanup {
   private let threadID: String

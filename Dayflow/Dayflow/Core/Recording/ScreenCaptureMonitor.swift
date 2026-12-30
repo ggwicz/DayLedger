@@ -9,7 +9,7 @@
 //  match the existing grant and show the "would like to record this computer's
 //  screen" prompt even though access is on. This type:
 //  - tracks whether the screen is locked / asleep / showing the screensaver,
-//    so the recorder and Flow can skip captures while it is,
+//    so the recorder can skip captures while it is,
 //  - counts ScreenCaptureKit requests for the hourly heartbeat,
 //  - reports failures that happen while the grant looks intact, and bursts of
 //    SCShareableContent fetches, so we can see how often this hits users.
@@ -27,7 +27,6 @@ final class ScreenCaptureMonitor: @unchecked Sendable {
     case recorderSetup = "recorder_setup"
     case recorderRefresh = "recorder_refresh"
     case recorderCapture = "recorder_capture"
-    case flow
   }
 
   enum Request {

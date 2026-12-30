@@ -45,57 +45,6 @@ final class NotificationService: NSObject, ObservableObject {
     }
   }
 
-  func clearSupportReplyNotification() {
-    center.removeDeliveredNotifications(withIdentifiers: ["support.reply"])
-    center.removePendingNotificationRequests(withIdentifiers: ["support.reply"])
-  }
-
-  func notifySupportReply() {
-    notifyChatReply()
-  }
-
-  func clearFlowWaitlistReplyNotification() {
-    center.removeDeliveredNotifications(withIdentifiers: ["flow.waitlist.reply"])
-    center.removePendingNotificationRequests(withIdentifiers: ["flow.waitlist.reply"])
-  }
-
-  func notifyFlowWaitlistReply(sessionKey: String) {
-    notifyChatReply(flowSessionKey: sessionKey)
-  }
-
-  private func notifyChatReply(flowSessionKey: String? = nil) {
-    Task {
-      var status = await authorizationStatus()
-      if status == .notDetermined {
-        await requestPermission()
-        status = await authorizationStatus()
-      }
-      guard Self.canScheduleNotifications(for: status) else { return }
-      let badges = NotificationBadgeManager.shared
-      if let flowSessionKey {
-        guard badges.flowWaitlistSessionKey == flowSessionKey, badges.flowWaitlistUnreadCount > 0
-        else { return }
-      } else {
-        guard badges.supportUnreadCount > 0 else { return }
-      }
-      let isFlow = flowSessionKey != nil
-      let identifier = isFlow ? "flow.waitlist.reply" : "support.reply"
-      let content = UNMutableNotificationContent()
-      content.title = String(localized: "New reply from Dayflow")
-      content.body =
-        isFlow
-        ? String(localized: "You have a new reply about Flow. Open Flow to read it.")
-        : String(localized: "You have a new support reply. Open Support to read it.")
-      content.sound = .default
-      do {
-        try await center.add(
-          UNNotificationRequest(identifier: identifier, content: content, trigger: nil))
-      } catch {
-        print("[NotificationService] Chat notification failed (\(identifier)): \(error)")
-      }
-    }
-  }
-
   // MARK: - Provider problems
 
   private static let providerProblemIdentifier = "provider.problem"
@@ -538,8 +487,6 @@ extension NotificationService: UNUserNotificationCenterDelegate {
     let isDailyRecapNotification = identifier.hasPrefix("daily.")
     let isWeeklyUnlockNotification = identifier.hasPrefix("weekly.")
 
-    let isSupportNotification = identifier.hasPrefix("support.")
-    let isFlowNotification = identifier == "flow.waitlist.reply"
     let isGettingStartedNotification = identifier.hasPrefix("gettingStarted.")
     let isProviderProblemNotification = identifier.hasPrefix("provider.")
     let actionIdentifier = response.actionIdentifier
@@ -547,8 +494,8 @@ extension NotificationService: UNUserNotificationCenterDelegate {
       (response.notification.request.content.userInfo["sign_in_provider"]
       as? String).flatMap(LLMProviderID.init(rawValue:))
     guard
-      isDailyRecapNotification || isWeeklyUnlockNotification || isSupportNotification
-        || isFlowNotification || isGettingStartedNotification || isProviderProblemNotification
+      isDailyRecapNotification || isWeeklyUnlockNotification || isGettingStartedNotification
+        || isProviderProblemNotification
     else {
       completionHandler()
       return
@@ -575,12 +522,6 @@ extension NotificationService: UNUserNotificationCenterDelegate {
       } else if isGettingStartedNotification {
         AnalyticsService.shared.capture("getting_started_first_cards_notification_clicked")
         AppDelegate.pendingNotificationNavigationDestination = .timeline
-        activateAppForNotificationTap()
-      } else if isFlowNotification {
-        AppDelegate.pendingNotificationNavigationDestination = .flow
-        activateAppForNotificationTap()
-      } else if isSupportNotification {
-        AppDelegate.pendingNotificationNavigationDestination = .support
         activateAppForNotificationTap()
       } else if isDailyRecapNotification {
         AppDelegate.pendingNotificationNavigationDestination = .daily(day: day)
@@ -627,11 +568,6 @@ extension NotificationService: UNUserNotificationCenterDelegate {
 
     if identifier.hasPrefix("daily.") {
       print("[NotificationService] willPresent options=banner,sound identifier=\(identifier)")
-      completionHandler([.banner, .sound])
-      return
-    }
-
-    if identifier.hasPrefix("support.") || identifier == "flow.waitlist.reply" {
       completionHandler([.banner, .sound])
       return
     }
