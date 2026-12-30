@@ -141,8 +141,6 @@ struct GettingStartedTourView: View {
     )
     .shadow(color: Color.black.opacity(0.18), radius: 30, x: 0, y: 14)
     .onAppear {
-      AnalyticsService.shared.capture("getting_started_tour_shown", ["replay": isReplay])
-      trackPageViewed(page)
       loadNotificationState()
     }
   }
@@ -293,7 +291,6 @@ struct GettingStartedTourView: View {
     withAnimation(.spring(response: 0.38, dampingFraction: 0.88)) {
       page = next
     }
-    trackPageViewed(next)
   }
 
   private func goBack() {
@@ -306,17 +303,12 @@ struct GettingStartedTourView: View {
   private func skip() {
     guard !didFinish else { return }
     didFinish = true
-    AnalyticsService.shared.capture(
-      "getting_started_tour_skipped", ["page": page.analyticsName, "replay": isReplay])
     onFinish()
   }
 
   private func finish(notificationChoice: String) {
     guard !didFinish else { return }
     didFinish = true
-    AnalyticsService.shared.capture(
-      "getting_started_tour_completed",
-      ["notification_choice": notificationChoice, "replay": isReplay])
     onFinish()
   }
 
@@ -341,14 +333,6 @@ struct GettingStartedTourView: View {
         notificationState = .notDetermined
       }
     }
-  }
-
-  private func trackPageViewed(_ viewedPage: TourPage) {
-    AnalyticsService.shared.capture(
-      "getting_started_tour_step_viewed",
-      [
-        "page": viewedPage.analyticsName, "page_index": viewedPage.rawValue, "replay": isReplay,
-      ])
   }
 }
 

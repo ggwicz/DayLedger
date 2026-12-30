@@ -9,7 +9,6 @@ import AVFoundation
 import AVKit
 import AppKit
 import Foundation
-import Sentry
 import SwiftUI
 
 struct MainView: View {
@@ -65,12 +64,6 @@ struct MainView: View {
   // Categories the user turned off in the chip row (keys from categoryFilterKey).
   // Session-only on purpose: their cards are dimmed, not hidden.
   @State var mutedCategoryKeys: Set<String> = []
-  @State var feedbackModalVisible = false
-  @State var feedbackMessage: String = ""
-  @State var feedbackShareLogs = true
-  @State var feedbackDirection: TimelineRatingDirection? = nil
-  @State var feedbackActivitySnapshot: TimelineActivity? = nil
-  @State var feedbackMode: TimelineFeedbackMode = .form
   @State var copyTimelineState: TimelineCopyState = .idle
   @State var copyTimelineTask: Task<Void, Never>? = nil
   @State var deleteTimelineTask: Task<Void, Never>? = nil
@@ -137,17 +130,10 @@ struct MainView: View {
 
   @discardableResult
   func consumePendingDailyRecapOpenIfNeeded(source: String) -> Bool {
-    guard let pendingContext = NotificationBadgeManager.shared.consumePendingDailyRecapContext()
-    else {
+    guard NotificationBadgeManager.shared.consumePendingDailyRecapContext() != nil else {
       return false
     }
 
-    AnalyticsService.shared.capture(
-      "daily_opened_after_recap_ready",
-      [
-        "target_day": pendingContext.targetDay ?? "unknown",
-        "source": source,
-      ])
     return true
   }
 }

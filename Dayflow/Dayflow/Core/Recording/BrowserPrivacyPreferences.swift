@@ -87,8 +87,7 @@ enum BrowserPrivacyPreferences {
   }
 
   /// The decision for one window, given the user's settings. Carries a reason
-  /// for the redaction card and for analytics — a category name at most,
-  /// never the URL.
+  /// for the redaction card — a category name at most, never the URL.
   static func decision(
     privacy: BrowserWindowPrivacy,
     urlString: String?,
@@ -154,7 +153,7 @@ enum BrowserPrivacyReason: Equatable, Sendable {
     }
   }
 
-  /// Safe to send to analytics: a reason name, never a URL or a domain.
+  /// A reason name for log lines, never a URL or a domain.
   var analyticsName: String {
     switch self {
     case .privateWindow: return "private_window"

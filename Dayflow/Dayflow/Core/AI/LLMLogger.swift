@@ -37,24 +37,6 @@ enum LLMLogger {
     let record = makeRecord(
       ctx: ctx, http: http, status: .success, latencyMs: latencyMs, error: nil)
     StorageManager.shared.insertLLMCall(record)
-    let usage = usageProperties(http)
-    Task { @MainActor in
-      var props: [String: Any] = [
-        "provider": ctx.provider,
-        "model": ctx.model ?? "unknown",
-        "latency_ms": latencyMs,
-        "outcome": "success",
-        "operation": ctx.operation,
-        "attempt": ctx.attempt,
-      ]
-
-      if let batchId = ctx.batchId { props["batch_id"] = batchId }
-      if let groupId = ctx.callGroupId { props["group_id"] = groupId }
-      if let providerID = ctx.providerID { props["provider_id"] = providerID }
-      props.merge(usage) { _, new in new }
-
-      AnalyticsService.shared.capture("llm_api_call", props)
-    }
   }
 
   static func logFailure(
@@ -67,49 +49,9 @@ enum LLMLogger {
       ctx: ctx, http: http, status: .failure, latencyMs: latencyMs,
       error: (errorDomain, errorCode, errorMessage))
     StorageManager.shared.insertLLMCall(record)
-    let usage = usageProperties(http)
-    Task { @MainActor in
-      var props: [String: Any] = [
-        "provider": ctx.provider,
-        "model": ctx.model ?? "unknown",
-        "latency_ms": latencyMs,
-        "outcome": "error",
-        "operation": ctx.operation,
-        "attempt": ctx.attempt,
-      ]
-
-      if let batchId = ctx.batchId { props["batch_id"] = batchId }
-      if let groupId = ctx.callGroupId { props["group_id"] = groupId }
-      if let providerID = ctx.providerID { props["provider_id"] = providerID }
-      if let errorDomain, !errorDomain.isEmpty { props["error_domain"] = errorDomain }
-      if let errorCode { props["error_code"] = errorCode }
-      if let errorMessage {
-        props["error_message_length"] = errorMessage.count
-        if let sanitizedMessage = TelemetryErrorSanitizer.sanitize(errorMessage) {
-          props["error_message"] = sanitizedMessage
-          props["error_message_sanitized"] = true
-        }
-      }
-      props.merge(
-        TelemetryErrorSanitizer.failureOutputProperties(failureStdout, prefix: "stdout")
-      ) { _, new in new }
-      props.merge(
-        TelemetryErrorSanitizer.failureOutputProperties(failureStderr, prefix: "stderr")
-      ) { _, new in new }
-      if let httpStatus = http?.httpStatus { props["http_status"] = httpStatus }
-      props.merge(usage) { _, new in new }
-      if let body = http?.responseBody {
-        props["has_response_body"] = true
-        props["response_body_bytes"] = body.count
-      } else {
-        props["has_response_body"] = false
-      }
-
-      AnalyticsService.shared.capture("llm_api_call", props)
-    }
   }
 
-  /// Token counts for the analytics event, stored the way Claude reports them: input without
+  /// Token counts, stored the way Claude reports them: input without
   /// the cached part, cached input, cache writes, and output (thinking included).
   /// CLI providers pass them as x-usage-* headers; HTTP providers return them in the body.
   private static func usageProperties(_ http: LLMHTTPInfo?) -> [String: Int] {

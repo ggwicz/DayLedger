@@ -187,14 +187,13 @@ final class StatusBarController: NSObject, NSMenuDelegate {
     if PauseManager.shared.isPaused {
       PauseManager.shared.resume(source: .userClickedMenuBar)
     } else {
-      RecordingControl.start(reason: "user_menu_bar")
+      RecordingControl.start()
     }
   }
 
   /// Opens Dayflow on the fix-it card, starting the browser sign-in when that is the fix.
   @objc private func fixProviderProblem() {
     guard let problem = ProviderProblemCenter.shared.problem else { return }
-    AnalyticsService.shared.capture("provider_problem_menu_item_clicked", problem.analyticsProps)
     openDayflow()
     NotificationCenter.default.post(name: .navigateToTimeline, object: nil)
     if let provider = problem.signInProviderID {
@@ -211,9 +210,6 @@ final class StatusBarController: NSObject, NSMenuDelegate {
       let backup = problem.backupOfferProviderID
     else { return }
     let saved = ProviderProblemCenter.shared.acceptBackupOffer(backup, source: "menu_bar_offer")
-    var props = problem.analyticsProps
-    props["saved"] = saved
-    AnalyticsService.shared.capture("provider_problem_menu_backup_clicked", props)
     // Saving failed, so show the card, which can take the user to Settings.
     if !saved {
       openDayflow()
@@ -238,7 +234,7 @@ final class StatusBarController: NSObject, NSMenuDelegate {
   }
 
   @objc private func quitDayflow() {
-    AppDelegate.permitTermination(reason: "menu_bar_quit")
+    AppDelegate.permitTermination()
     NSApp.terminate(nil)
   }
 }

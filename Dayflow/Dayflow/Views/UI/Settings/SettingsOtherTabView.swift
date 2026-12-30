@@ -19,8 +19,7 @@ struct SettingsOtherTabView: View {
 
   private var appPreferencesSection: some View {
     SettingsSection(
-      title: String(localized: "App preferences"),
-      subtitle: String(localized: "General toggles and telemetry settings.")
+      title: String(localized: "App preferences")
     ) {
       VStack(alignment: .leading, spacing: 0) {
         SettingsRow(
@@ -54,10 +53,6 @@ struct SettingsOtherTabView: View {
           .pickerStyle(.segmented)
           .labelsHidden()
           .frame(width: 210)
-          .onChange(of: appearance) { _, newValue in
-            AnalyticsService.shared.capture(
-              "appearance_changed", ["appearance": newValue.rawValue])
-          }
         }
 
         SettingsRow(
@@ -92,10 +87,6 @@ struct SettingsOtherTabView: View {
               .frame(width: 78)
             }
           }
-        }
-
-        SettingsRow(label: String(localized: "Share crash reports and anonymous usage data")) {
-          SettingsToggle(isOn: $viewModel.analyticsEnabled)
         }
 
         SettingsRow(

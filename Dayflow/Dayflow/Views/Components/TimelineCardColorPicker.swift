@@ -501,7 +501,6 @@ struct ColorOrganizerRoot: View {
 
         SetupContinueButton(title: String(localized: "Next"), isEnabled: !categories.isEmpty) {
           commitPendingEditsIfNeeded()
-          trackDetailsCompletion()
           categoryStore.persist()
           withAnimation(.easeInOut(duration: 0.25)) {
             stage = .colors
@@ -522,7 +521,6 @@ struct ColorOrganizerRoot: View {
         SetupContinueButton(
           title: completionButtonTitle ?? String(localized: "Next"), isEnabled: !categories.isEmpty
         ) {
-          trackColorsCompletion()
           categoryStore.persist()
           onDismiss?()
         }
@@ -707,13 +705,6 @@ struct ColorOrganizerRoot: View {
       categoryStore.markOnboardingCategoriesCustomized()
       categoryStore.addCategory(name: candidate)
       addCount += 1
-      captureOnboardingEvent(
-        "onboarding_category_added",
-        [
-          "category_name": candidate,
-          "total_count": categoryStore.editableCategories.count,
-          "stage": CategorySetupStage.details.rawValue,
-        ])
       let editable = categoryStore.editableCategories
       if let newlyCreated = editable.last {
         editingCategoryID = newlyCreated.id
@@ -742,8 +733,6 @@ struct ColorOrganizerRoot: View {
     let trimmedName = draftName.trimmingCharacters(in: .whitespacesAndNewlines)
     let didRename = !trimmedName.isEmpty && trimmedName != category.name
     let didUpdateDetails = draftDetails != category.details
-    let previousName = category.name
-    let previousDetails = category.details
 
     if didRename || didUpdateDetails {
       categoryStore.markOnboardingCategoriesCustomized()
@@ -752,25 +741,10 @@ struct ColorOrganizerRoot: View {
     if didRename {
       categoryStore.renameCategory(id: category.id, to: trimmedName)
       renameCount += 1
-      captureOnboardingEvent(
-        "onboarding_category_renamed",
-        [
-          "category_name": trimmedName,
-          "previous_name": previousName,
-          "stage": CategorySetupStage.details.rawValue,
-        ])
     }
     categoryStore.updateDetails(draftDetails, for: category.id)
     if didUpdateDetails {
       detailsUpdateCount += 1
-      captureOnboardingEvent(
-        "onboarding_category_details_updated",
-        [
-          "category_name": didRename ? trimmedName : previousName,
-          "details_length": draftDetails.count,
-          "had_previous_details": previousDetails.isEmpty == false,
-          "stage": CategorySetupStage.details.rawValue,
-        ])
     }
     endEditing()
   }
@@ -783,13 +757,6 @@ struct ColorOrganizerRoot: View {
       categoryStore.markOnboardingCategoriesCustomized()
       categoryStore.removeCategory(id: category.id)
       deleteCount += 1
-      captureOnboardingEvent(
-        "onboarding_category_deleted",
-        [
-          "category_name": category.name,
-          "remaining_count": categoryStore.editableCategories.count,
-          "stage": stage.rawValue,
-        ])
     }
   }
 
@@ -801,14 +768,6 @@ struct ColorOrganizerRoot: View {
     guard hex != previousHex else { return }
 
     colorChangeCount += 1
-    captureOnboardingEvent(
-      "onboarding_category_color_changed",
-      [
-        "category_name": category.name,
-        "color_hex": hex,
-        "previous_color_hex": previousHex,
-        "stage": CategorySetupStage.colors.rawValue,
-      ])
   }
 
   private func updatePaletteRadius(_ newRadius: Double) {
@@ -830,52 +789,6 @@ struct ColorOrganizerRoot: View {
     guard trackedStages.contains(stage) == false else { return }
 
     trackedStages.insert(stage)
-    AnalyticsService.shared.screen("onboarding_categories_\(stage.rawValue)")
-  }
-
-  private func trackDetailsCompletion() {
-    captureOnboardingEvent(
-      "onboarding_categories_details_completed",
-      [
-        "stage": CategorySetupStage.details.rawValue,
-        "added_count": addCount,
-        "renamed_count": renameCount,
-        "details_updated_count": detailsUpdateCount,
-        "deleted_count": deleteCount,
-      ])
-  }
-
-  private func trackColorsCompletion() {
-    captureOnboardingEvent(
-      "onboarding_categories_colors_completed",
-      [
-        "stage": CategorySetupStage.colors.rawValue,
-        "added_count": addCount,
-        "renamed_count": renameCount,
-        "details_updated_count": detailsUpdateCount,
-        "deleted_count": deleteCount,
-        "color_changed_count": colorChangeCount,
-        "did_adjust_palette": didAdjustPalette,
-        "palette_radius": normalizedRadius,
-        "palette_angle": currentAngle,
-      ])
-  }
-
-  private func captureOnboardingEvent(_ name: String, _ extra: [String: Any]) {
-    guard isOnboardingAnalyticsEnabled else { return }
-
-    var payload: [String: Any] = [
-      "surface": analyticsSurface ?? "unknown",
-      "role": onboardingRole,
-      "preset": onboardingPreset,
-      "category_count": categories.count,
-    ]
-
-    extra.forEach { key, value in
-      payload[key] = value
-    }
-
-    AnalyticsService.shared.capture(name, payload)
   }
 
   private func commitPendingEditsIfNeeded() {

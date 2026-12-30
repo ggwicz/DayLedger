@@ -12,7 +12,6 @@ import Combine
 import CoreGraphics
 import Foundation
 @preconcurrency import ScreenCaptureKit
-import Sentry
 
 // MARK: - Configuration
 // Capture interval and resolution live in `ScreenshotConfig` (RecordingPreferences.swift).
@@ -207,17 +206,6 @@ final class ScreenRecorder: NSObject, @unchecked Sendable {
       context.map { "\(oldState.description) → \(newState.description) (\($0))" }
       ?? "\(oldState.description) → \(newState.description)"
     dbg("State: \(message)")
-
-    let breadcrumb = Breadcrumb(level: .info, category: "recorder_state")
-    breadcrumb.message = message
-    breadcrumb.data = [
-      "old_state": oldState.description,
-      "new_state": newState.description,
-    ]
-    if let ctx = context {
-      breadcrumb.data?["context"] = ctx
-    }
-    SentryHelper.addBreadcrumb(breadcrumb)
   }
 
   // MARK: - Start/Stop
@@ -336,12 +324,6 @@ final class ScreenRecorder: NSObject, @unchecked Sendable {
         self.captureTick()
       }
 
-      Task { @MainActor in
-        AnalyticsService.shared.withSampling(probability: 0.01) {
-          AnalyticsService.shared.capture("recording_started", ["mode": "screenshot"])
-        }
-      }
-
     } catch {
       dbg("setupCapture failed – \(error.localizedDescription)")
 
@@ -356,7 +338,6 @@ final class ScreenRecorder: NSObject, @unchecked Sendable {
         monitor.recordFailure(error, source: .recorderSetup)
       }
 
-      let nsError = error as NSError
       q.async { [weak self] in
         guard let self else { return }
         // stop() or a sleep/lock pause may have landed while we were waiting.
@@ -364,15 +345,6 @@ final class ScreenRecorder: NSObject, @unchecked Sendable {
         self.transition(to: .idle, context: "setupCapture failed")
         self.setupFailureCount += 1
 
-        if self.setupFailureCount == 1 {
-          AnalyticsService.shared.capture(
-            "recording_startup_failed",
-            [
-              "attempt": self.setupFailureCount,
-              "error_domain": nsError.domain,
-              "error_code": nsError.code,
-            ])
-        }
         guard isCaptureKitFailure else {
           self.scheduleSetupRetry()
           return
@@ -396,7 +368,6 @@ final class ScreenRecorder: NSObject, @unchecked Sendable {
     setupFailureCount = 0
     setupFailingSince = nil
     captureFailingSince = nil
-    AnalyticsService.shared.capture("recording_gave_up_while_granted")
     handleMissingScreenRecordingPermission(
       reason: ScreenRecordingPermissionNotice.captureFailingReason)
   }
@@ -473,13 +444,6 @@ final class ScreenRecorder: NSObject, @unchecked Sendable {
 
     case .succeeded:
       guard captureFailureCount > 0 else { return }
-      let downSeconds = firstCaptureFailureAt.map { Date().timeIntervalSince($0) } ?? 0
-      AnalyticsService.shared.capture(
-        "recording_capture_recovered",
-        [
-          "failure_count": captureFailureCount,
-          "down_duration_bucket": AnalyticsService.shared.secondsBucket(downSeconds),
-        ])
       captureFailureCount = 0
       firstCaptureFailureAt = nil
       lastCaptureFailureReason = nil
@@ -517,21 +481,6 @@ final class ScreenRecorder: NSObject, @unchecked Sendable {
       Self.backoffDelay(Self.captureBackoffDelays, failureCount: captureFailureCount), maxDelay)
     captureTimer?.schedule(deadline: .now() + delay, repeating: ScreenshotConfig.interval)
     dbg("capture failed (\(reason)) #\(captureFailureCount) – next attempt in \(delay)s")
-
-    // One event per step while the delay is still growing, so a Mac that stays
-    // broken all day doesn't send one every 10 minutes.
-    guard captureFailureCount <= Self.captureBackoffDelays.count else { return }
-    var props: [String: Any] = [
-      "reason": reason,
-      "failure_count": captureFailureCount,
-      "delay_s": Int(delay),
-    ]
-    if let error {
-      let nsError = error as NSError
-      props["error_domain"] = nsError.domain
-      props["error_code"] = nsError.code
-    }
-    AnalyticsService.shared.capture("recording_capture_backoff", props)
   }
 
   // MARK: - Browser privacy
@@ -551,8 +500,8 @@ final class ScreenRecorder: NSObject, @unchecked Sendable {
     return BrowserWindowInspector.shared.blockedBrowser(app: app, settings: settings)
   }
 
-  /// One event per reason per hour, so a long private session doesn't send
-  /// thousands. Carries the reason only — never a URL or a domain.
+  /// Notes when each reason was last seen, at most once per reason per hour. Holds the
+  /// reason only — never a URL or a domain.
   private func noteBrowserRedaction(_ reason: BrowserPrivacyReason) {
     let name = reason.analyticsName
     let now = Date()
@@ -560,7 +509,6 @@ final class ScreenRecorder: NSObject, @unchecked Sendable {
       return
     }
     lastBrowserRedactionReport[name] = now
-    AnalyticsService.shared.capture("recording_browser_redacted", ["reason": name])
   }
 
   // MARK: - Screenshot Capture
@@ -818,7 +766,6 @@ final class ScreenRecorder: NSObject, @unchecked Sendable {
       if AppState.shared.isRecording {
         AppState.shared.setRecording(
           false,
-          analyticsReason: "permission_missing",
           persistPreference: false
         )
       }
@@ -911,11 +858,6 @@ final class ScreenRecorder: NSObject, @unchecked Sendable {
         }
       }
       self.stop()
-      Task { @MainActor in
-        AnalyticsService.shared.withSampling(probability: 0.01) {
-          AnalyticsService.shared.capture("recording_stopped", ["stop_reason": "system_sleep"])
-        }
-      }
     }
 
     // System did wake
@@ -952,11 +894,6 @@ final class ScreenRecorder: NSObject, @unchecked Sendable {
         }
       }
       self.stop()
-      Task { @MainActor in
-        AnalyticsService.shared.withSampling(probability: 0.01) {
-          AnalyticsService.shared.capture("recording_stopped", ["stop_reason": "lock"])
-        }
-      }
     }
 
     // Screen unlocked
@@ -993,11 +930,6 @@ final class ScreenRecorder: NSObject, @unchecked Sendable {
         }
       }
       self.stop()
-      Task { @MainActor in
-        AnalyticsService.shared.withSampling(probability: 0.01) {
-          AnalyticsService.shared.capture("recording_stopped", ["stop_reason": "screensaver"])
-        }
-      }
     }
 
     // Screensaver stopped

@@ -387,36 +387,16 @@ extension MainView {
         }
       )
       .frame(maxWidth: .infinity, maxHeight: .infinity)
-      .allowsHitTesting(!feedbackModalVisible)
       .padding(.bottom, rateSummaryFooterHeight)
 
-      if !feedbackModalVisible {
-        TimelineRateSummaryView(
-          activityID: activity.id,
-          onRate: handleTimelineRating,
-          onDelete: handleTimelineDelete
-        )
-        .frame(maxWidth: .infinity)
-        .allowsHitTesting(!feedbackModalVisible)
-        .transition(.move(edge: .bottom).combined(with: .opacity))
-      }
+      TimelineRateSummaryView(
+        activityID: activity.id,
+        onDelete: handleTimelineDelete
+      )
+      .frame(maxWidth: .infinity)
+      .transition(.move(edge: .bottom).combined(with: .opacity))
     }
     .frame(maxWidth: .infinity, maxHeight: .infinity)
-    .overlay(alignment: .bottomLeading) {
-      if let direction = feedbackDirection, feedbackModalVisible {
-        TimelineFeedbackModal(
-          message: $feedbackMessage,
-          shareLogs: $feedbackShareLogs,
-          direction: direction,
-          mode: feedbackMode,
-          content: .timeline,
-          onSubmit: handleFeedbackSubmit,
-          onClose: { dismissFeedbackModal() }
-        )
-        .padding(.leading, 24)
-        .transition(.move(edge: .bottom).combined(with: .opacity))
-      }
-    }
   }
 
   private var weeklyHoursText: some View {

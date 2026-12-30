@@ -278,15 +278,6 @@ class ProviderSetupState: ObservableObject {
     guard geminiModel != lastSavedGeminiModel else { return }
     lastSavedGeminiModel = geminiModel
 
-    Task { @MainActor in
-      AnalyticsService.shared.capture(
-        "gemini_model_selected",
-        [
-          "source": source,
-          "model": geminiModel.rawValue,
-        ])
-    }
-
     // Changing models should prompt the user to re-run the connection test
     hasTestedConnection = false
     testSuccessful = false
@@ -328,7 +319,6 @@ class ProviderSetupState: ObservableObject {
         self.claudeCLIStatus = claudeResult.state
         self.isCheckingCLIStatus = false
         self.ensurePreferredCLIToolIsValid()
-        self.captureChatCLIDetectionChecked(source: source)
       }
     }
   }
@@ -379,7 +369,6 @@ class ProviderSetupState: ObservableObject {
     guard preferredCLITool != tool else { return }
     preferredCLITool = tool
     switchChatCLIProvider(to: tool == .claude ? .claude : .chatGPT)
-    captureChatCLIToolSelected(tool)
   }
 
   func ensurePreferredCLIToolIsValid() {
@@ -393,26 +382,6 @@ class ProviderSetupState: ObservableObject {
     } else if isToolAvailable(.claude) {
       preferredCLITool = .claude
     }
-  }
-
-  func captureChatCLIDetectionChecked(source: String) {
-    AnalyticsService.shared.capture(
-      "chat_cli_detection_checked",
-      chatCLIDetectionAnalyticsProperties(
-        source: source,
-        selectedTool: preferredCLITool
-      )
-    )
-  }
-
-  func captureChatCLIToolSelected(_ tool: CLITool) {
-    AnalyticsService.shared.capture(
-      "chat_cli_tool_selected",
-      chatCLIDetectionAnalyticsProperties(
-        source: "detection_step",
-        selectedTool: tool
-      )
-    )
   }
 
   func chatCLIDetectionAnalyticsProperties(
@@ -508,15 +477,6 @@ extension ProviderSetupState {
     let defaultModel = LocalModelPreferences.defaultModelId(
       for: engine == .custom ? .ollama : engine)
     localModelId = defaultModel
-
-    // Track local engine selection for analytics
-    AnalyticsService.shared.capture(
-      "local_engine_selected",
-      [
-        "engine": engine.rawValue,
-        "default_model": defaultModel,
-        "has_api_key": !localAPIKey.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
-      ])
   }
 
   var localCurlCommand: String {

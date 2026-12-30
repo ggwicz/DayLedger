@@ -44,7 +44,7 @@ struct ScreenRecordingPermissionView: View {
       if screenRecordingGranted {
         AppDelegate.allowTermination = false
       } else {
-        AppDelegate.permitTermination(reason: "screen_permission_step")
+        AppDelegate.permitTermination()
       }
     }
     .onChange(of: screenRecordingGranted) { _, granted in
@@ -232,7 +232,7 @@ struct ScreenRecordingPermissionView: View {
   }
 
   private func grantScreenRecording() {
-    AppDelegate.permitTermination(reason: "screen_permission_step")
+    AppDelegate.permitTermination()
     permissions.grantScreenRecording()
   }
 }

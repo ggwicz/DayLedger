@@ -54,20 +54,6 @@ extension ChatView {
     return .timingCurve(0.16, 1, 0.3, 1, duration: 0.42)
   }
 
-  var feedbackStateAnimation: Animation {
-    if reduceMotion {
-      return .easeOut(duration: 0.01)
-    }
-    return .easeOut(duration: 0.18)
-  }
-
-  var feedbackModalAnimation: Animation {
-    if reduceMotion {
-      return .easeOut(duration: 0.01)
-    }
-    return .spring(response: 0.28, dampingFraction: 0.88)
-  }
-
   func welcomeSuggestionAnimation(at index: Int) -> Animation {
     if reduceMotion {
       return .easeOut(duration: 0.01)

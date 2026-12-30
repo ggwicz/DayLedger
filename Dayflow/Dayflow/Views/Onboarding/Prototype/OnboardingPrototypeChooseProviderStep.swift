@@ -51,8 +51,6 @@ private struct ComparisonProvider: Identifiable {
 
 struct OnboardingPrototypeChooseProviderStep: View {
   @Environment(\.stylePreviewAfter) private var stylePreviewAfter
-  let flowID: String
-  let flowVariant: String
   let onSelect: (LLMProviderID) -> Void
 
   @State private var isCodexCLIInstalled = false

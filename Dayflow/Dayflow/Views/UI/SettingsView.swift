@@ -105,9 +105,7 @@ struct SettingsView: View {
     }
     .onAppear {
       providersViewModel.handleOnAppear()
-      otherViewModel.refreshAnalyticsState()
       storageViewModel.refreshStorageIfNeeded(isStorageTab: selectedTab == .storage)
-      AnalyticsService.shared.capture("settings_opened")
       launchAtLoginManager.refreshStatus()
     }
     .onChange(of: selectedTab) { _, newValue in

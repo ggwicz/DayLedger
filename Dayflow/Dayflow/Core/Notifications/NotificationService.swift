@@ -95,10 +95,7 @@ final class NotificationService: NSObject, ObservableObject {
     Task {
       var status = await authorizationStatus()
       if status == .notDetermined {
-        let granted = await requestPermission()
-        var props = payload.analyticsProps
-        props["granted"] = granted
-        AnalyticsService.shared.capture("provider_problem_notification_permission_asked", props)
+        await requestPermission()
         status = await authorizationStatus()
       }
       guard Self.canScheduleNotifications(for: status) else {
@@ -136,8 +133,6 @@ final class NotificationService: NSObject, ObservableObject {
         try await center.add(
           UNNotificationRequest(
             identifier: Self.providerProblemIdentifier, content: content, trigger: nil))
-        AnalyticsService.shared.capture(
-          "provider_problem_notification_sent", payload.analyticsProps)
       } catch {
         print("[NotificationService] Provider problem notification failed: \(error)")
       }
@@ -155,10 +150,6 @@ final class NotificationService: NSObject, ObservableObject {
     skippedDayByKind[payload.failureKind] = day
     UserDefaults.standard.set(
       skippedDayByKind, forKey: Self.providerProblemLastSkippedDayByKindKey)
-
-    var props = payload.analyticsProps
-    props["reason"] = reason
-    AnalyticsService.shared.capture("provider_problem_notification_skipped", props)
   }
 
   func clearProviderProblemNotification() {
@@ -181,7 +172,6 @@ final class NotificationService: NSObject, ObservableObject {
         try await center.add(
           UNNotificationRequest(
             identifier: "gettingStarted.firstCards", content: content, trigger: nil))
-        AnalyticsService.shared.capture("getting_started_first_cards_notification_sent")
       } catch {
         print("[NotificationService] First cards notification failed: \(error)")
       }
@@ -251,14 +241,6 @@ final class NotificationService: NSObject, ObservableObject {
           "[NotificationService] daily recap permission prompt result day=\(trimmedDay) "
             + "granted=\(granted) final_status=\(Self.authorizationStatusName(status))"
         )
-
-        AnalyticsService.shared.capture(
-          "daily_auto_generation_notification_permission_prompt_result",
-          [
-            "target_day": trimmedDay,
-            "granted": granted,
-            "authorization_status": Self.authorizationStatusName(status),
-          ])
       }
 
       guard Self.canScheduleNotifications(for: status) else {
@@ -266,13 +248,6 @@ final class NotificationService: NSObject, ObservableObject {
           "[NotificationService] Skipping daily recap notification (\(trimmedDay)): "
             + "permission_status=\(Self.authorizationStatusName(status))"
         )
-        AnalyticsService.shared.capture(
-          "daily_auto_generation_notification_skipped",
-          [
-            "target_day": trimmedDay,
-            "reason": "permission_not_authorized",
-            "authorization_status": Self.authorizationStatusName(status),
-          ])
         return
       }
 
@@ -341,22 +316,10 @@ final class NotificationService: NSObject, ObservableObject {
       trigger: UNTimeIntervalNotificationTrigger(timeInterval: 1, repeats: false)
     )
 
-    let authStatus = Self.authorizationStatusName(settings.authorizationStatus)
-    let alertSetting = Self.notificationSettingName(settings.alertSetting)
-    let soundSetting = Self.notificationSettingName(settings.soundSetting)
     center.add(request) { error in
       if let error {
         print(
           "[NotificationService] Failed to schedule daily recap notification (\(day)): \(error)")
-        AnalyticsService.shared.capture(
-          "daily_auto_generation_notification_failed",
-          [
-            "target_day": day,
-            "error_message": String(error.localizedDescription.prefix(500)),
-            "authorization_status": authStatus,
-            "alert_setting": alertSetting,
-            "sound_setting": soundSetting,
-          ])
         return
       }
       print(
@@ -367,15 +330,6 @@ final class NotificationService: NSObject, ObservableObject {
       Task { @MainActor in
         NotificationBadgeManager.shared.registerDailyRecapReady(forDay: day)
       }
-
-      AnalyticsService.shared.capture(
-        "daily_auto_generation_notification_scheduled",
-        [
-          "target_day": day,
-          "authorization_status": authStatus,
-          "alert_setting": alertSetting,
-          "sound_setting": soundSetting,
-        ])
     }
   }
 
@@ -503,8 +457,6 @@ extension NotificationService: UNUserNotificationCenterDelegate {
 
     Task { @MainActor in
       if isProviderProblemNotification {
-        AnalyticsService.shared.capture(
-          "provider_problem_notification_clicked", ["action": actionIdentifier])
         guard actionIdentifier != providerProblemLaterAction,
           actionIdentifier != UNNotificationDismissActionIdentifier
         else { return }
@@ -520,25 +472,14 @@ extension NotificationService: UNUserNotificationCenterDelegate {
         // If the main window is still opening, it picks the request up when it appears.
         ProviderProblemCenter.shared.showCardAgain()
       } else if isGettingStartedNotification {
-        AnalyticsService.shared.capture("getting_started_first_cards_notification_clicked")
         AppDelegate.pendingNotificationNavigationDestination = .timeline
         activateAppForNotificationTap()
       } else if isDailyRecapNotification {
         AppDelegate.pendingNotificationNavigationDestination = .daily(day: day)
 
         if let day, !day.isEmpty {
-          AnalyticsService.shared.capture(
-            "daily_auto_generation_notification_clicked",
-            [
-              "target_day": day
-            ])
           print("[NotificationService] didReceive daily notification navigation target_day=\(day)")
         } else {
-          AnalyticsService.shared.capture(
-            "daily_auto_generation_notification_clicked",
-            [
-              "target_day": "unknown"
-            ])
           print("[NotificationService] didReceive daily notification navigation target_day=unknown")
         }
 

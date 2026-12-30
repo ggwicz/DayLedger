@@ -47,16 +47,8 @@ func runMCPServer() -> Never {
       let params = message["params"] as? [String: Any] ?? [:]
       let name = params["name"] as? String ?? ""
       let toolArguments = params["arguments"] as? [String: Any] ?? [:]
-      let startedAt = ProcessInfo.processInfo.systemUptime
       var result = callTool(name: name, arguments: toolArguments)
-      let failureCategory = result.removeValue(forKey: "_telemetry_failure_category") as? String
-      let isError = result["isError"] as? Bool == true
-      AgentUsageTelemetry.recordMCP(
-        operation: name,
-        outcome: isError ? "failure" : "success",
-        failureCategory: failureCategory,
-        duration: ProcessInfo.processInfo.systemUptime - startedAt
-      )
+      result.removeValue(forKey: "_telemetry_failure_category")
       reply(id: id, result: result)
     default:
       if id != nil {

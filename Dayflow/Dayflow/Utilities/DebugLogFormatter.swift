@@ -1,6 +1,6 @@
 import Foundation
 
-/// A freshly built debug log plus the counts we report to analytics.
+/// A freshly built debug log plus its counts.
 struct DebugLogSnapshot {
   let text: String
   let analyticsProperties: [String: Any]

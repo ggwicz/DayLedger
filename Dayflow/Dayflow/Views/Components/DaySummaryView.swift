@@ -169,14 +169,6 @@ struct DaySummaryView: View {
         .padding(.top, Design.topPadding)
         .padding(.bottom, Design.bottomPadding)
         .padding(.horizontal, Design.horizontalPadding)
-        .onScrollStart(panelName: "day_summary") { direction in
-          AnalyticsService.shared.capture(
-            "right_panel_scrolled",
-            [
-              "panel": "day_summary",
-              "direction": direction,
-            ])
-        }
       }
       .scrollIndicators(.never)
     }
@@ -401,7 +393,6 @@ struct DaySummaryView: View {
         )
       )
     let plan = effectiveGoalPlan
-    let hadExistingPlan = hasExplicitDayGoalPlan
 
     onShowGoalFlow(
       DayGoalFlowPresentation(
@@ -412,32 +403,10 @@ struct DaySummaryView: View {
         initialScreen: resolvedInitialScreen,
         onSkip: skipGoalPlan,
         onConfirm: confirmGoalPlan,
-        onSetupStarted: {
-          trackGoalSetupStarted(source: "goal_flow", entryPoint: "review_continue")
-        },
-        onCategoryToggled: { kind, action, draft in
-          trackGoalCategoryToggled(
-            kind: kind,
-            action: action,
-            source: "goal_flow",
-            plan: normalizedPlan(draft),
-            hadExistingPlan: hadExistingPlan
-          )
-        }
+        onSetupStarted: {},
+        onCategoryToggled: { kind, action, draft in }
       )
     )
-    trackGoalFlowOpened(
-      initialScreen: resolvedInitialScreen,
-      source: source,
-      plan: plan,
-      reviewDay: review.day,
-      hadExistingPlan: hadExistingPlan
-    )
-    if resolvedInitialScreen == .review {
-      trackGoalReviewShown(source: source, reviewDay: review.day, hadExistingPlan: hadExistingPlan)
-    } else {
-      trackGoalSetupStarted(source: source, entryPoint: "initial_screen")
-    }
     markYesterdayGoalReviewShownIfNeeded(initialScreen: resolvedInitialScreen)
   }
 
@@ -624,17 +593,10 @@ struct DaySummaryView: View {
       )
       action = "added"
     }
-    let result = saveGoalPlan(
+    saveGoalPlan(
       plan,
       updateSource: "right_panel",
       updateKind: "focus_category_\(action)"
-    )
-    trackGoalCategoryToggled(
-      kind: .focus,
-      action: action,
-      source: "right_panel",
-      plan: result.plan,
-      hadExistingPlan: result.hadExistingPlan
     )
   }
 
@@ -651,17 +613,10 @@ struct DaySummaryView: View {
       )
       action = "added"
     }
-    let result = saveGoalPlan(
+    saveGoalPlan(
       plan,
       updateSource: "right_panel",
       updateKind: "distraction_category_\(action)"
-    )
-    trackGoalCategoryToggled(
-      kind: .distraction,
-      action: action,
-      source: "right_panel",
-      plan: result.plan,
-      hadExistingPlan: result.hadExistingPlan
     )
   }
 
@@ -675,12 +630,7 @@ struct DaySummaryView: View {
   }
 
   private func confirmGoalPlan(_ plan: DayGoalPlan) {
-    let result = saveGoalPlan(plan, updateSource: "goal_flow", updateKind: "confirmed")
-    trackGoalPlanConfirmed(
-      result.plan,
-      source: "goal_flow",
-      hadExistingPlan: result.hadExistingPlan
-    )
+    saveGoalPlan(plan, updateSource: "goal_flow", updateKind: "confirmed")
   }
 
   @discardableResult
@@ -694,12 +644,6 @@ struct DaySummaryView: View {
     applyGoalPlan(normalized)
     hasExplicitDayGoalPlan = true
     recomputeCachedStatsForCategoryChange()
-    trackGoalPlanUpdated(
-      normalized,
-      source: updateSource,
-      updateKind: updateKind,
-      hadExistingPlan: hadExistingPlan
-    )
 
     let storageManager = storageManager
     Task.detached(priority: .utility) {
@@ -717,12 +661,7 @@ struct DaySummaryView: View {
     }
     skipped.updatedAt = now
     skipped.isSkipped = true
-    let result = saveGoalPlan(skipped, updateSource: "goal_flow", updateKind: "skipped")
-    trackGoalPlanSkipped(
-      result.plan,
-      source: "goal_flow",
-      hadExistingPlan: result.hadExistingPlan
-    )
+    saveGoalPlan(skipped, updateSource: "goal_flow", updateKind: "skipped")
   }
 
   private func normalizedPlan(_ plan: DayGoalPlan) -> DayGoalPlan {
@@ -746,112 +685,6 @@ struct DaySummaryView: View {
       )
     }
     return copy
-  }
-
-  private func trackGoalFlowOpened(
-    initialScreen: DayGoalFlowInitialScreen,
-    source: String,
-    plan: DayGoalPlan,
-    reviewDay: String,
-    hadExistingPlan: Bool
-  ) {
-    var payload = goalAnalyticsPayload(
-      for: plan,
-      source: source,
-      hadExistingPlan: hadExistingPlan
-    )
-    payload["initial_screen"] = initialScreen.rawValue
-    payload["review_day"] = reviewDay
-    AnalyticsService.shared.capture("day_goal_flow_opened", payload)
-  }
-
-  private func trackGoalReviewShown(
-    source: String,
-    reviewDay: String,
-    hadExistingPlan: Bool
-  ) {
-    var payload = goalAnalyticsPayload(
-      for: effectiveGoalPlan,
-      source: source,
-      hadExistingPlan: hadExistingPlan
-    )
-    payload["review_day"] = reviewDay
-    AnalyticsService.shared.capture("day_goal_review_shown", payload)
-  }
-
-  private func trackGoalSetupStarted(source: String, entryPoint: String) {
-    var payload = goalAnalyticsPayload(
-      for: effectiveGoalPlan,
-      source: source,
-      hadExistingPlan: hasExplicitDayGoalPlan
-    )
-    payload["entry_point"] = entryPoint
-    AnalyticsService.shared.capture("day_goal_setup_started", payload)
-  }
-
-  private func trackGoalPlanConfirmed(
-    _ plan: DayGoalPlan,
-    source: String,
-    hadExistingPlan: Bool
-  ) {
-    AnalyticsService.shared.capture(
-      "day_goal_plan_confirmed",
-      goalAnalyticsPayload(for: plan, source: source, hadExistingPlan: hadExistingPlan)
-    )
-    AnalyticsService.shared.setPersonProperties([
-      "has_used_day_goals": true,
-      "has_confirmed_day_goal": true,
-      "last_day_goal_action": "confirmed",
-      "last_day_goal_target_day": plan.day,
-    ])
-  }
-
-  private func trackGoalPlanSkipped(
-    _ plan: DayGoalPlan,
-    source: String,
-    hadExistingPlan: Bool
-  ) {
-    AnalyticsService.shared.capture(
-      "day_goal_plan_skipped",
-      goalAnalyticsPayload(for: plan, source: source, hadExistingPlan: hadExistingPlan)
-    )
-    AnalyticsService.shared.setPersonProperties([
-      "has_used_day_goals": true,
-      "last_day_goal_action": "skipped",
-      "last_day_goal_target_day": plan.day,
-    ])
-  }
-
-  private func trackGoalPlanUpdated(
-    _ plan: DayGoalPlan,
-    source: String,
-    updateKind: String,
-    hadExistingPlan: Bool
-  ) {
-    var payload = goalAnalyticsPayload(
-      for: plan,
-      source: source,
-      hadExistingPlan: hadExistingPlan
-    )
-    payload["update_kind"] = updateKind
-    AnalyticsService.shared.capture("day_goal_plan_updated", payload)
-  }
-
-  private func trackGoalCategoryToggled(
-    kind: DayGoalCategoryKind,
-    action: String,
-    source: String,
-    plan: DayGoalPlan,
-    hadExistingPlan: Bool
-  ) {
-    var payload = goalAnalyticsPayload(
-      for: plan,
-      source: source,
-      hadExistingPlan: hadExistingPlan
-    )
-    payload["category_kind"] = kind.rawValue
-    payload["action"] = action
-    AnalyticsService.shared.capture("day_goal_category_toggled", payload)
   }
 
   private func goalAnalyticsPayload(

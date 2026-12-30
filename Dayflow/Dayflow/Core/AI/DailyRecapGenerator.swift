@@ -417,16 +417,6 @@ final class DailyRecapGenerator {
     } catch {
       if error is CancellationError { throw error }
       try Task.checkCancellation()
-      AnalyticsService.shared.capture(
-        "llm_model_fallback",
-        [
-          "provider": "chat_cli",
-          "provider_id": LLMProviderID.chatGPT.rawValue,
-          "operation": "daily_recap",
-          "from_model": "gpt-6.1-sol",
-          "to_model": "gpt-5.6-sol",
-          "reason": "generation_failed",
-        ])
       return try await generate(model: "gpt-5.6-sol")
     }
   }

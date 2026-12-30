@@ -10,9 +10,9 @@
 //  screen" prompt even though access is on. This type:
 //  - tracks whether the screen is locked / asleep / showing the screensaver,
 //    so the recorder can skip captures while it is,
-//  - counts ScreenCaptureKit requests for the hourly heartbeat,
-//  - reports failures that happen while the grant looks intact, and bursts of
-//    SCShareableContent fetches, so we can see how often this hits users.
+//  - counts ScreenCaptureKit requests,
+//  - counts failures that happen while the grant looks intact, and notes bursts of
+//    SCShareableContent fetches.
 //
 
 import AppKit
@@ -50,7 +50,7 @@ final class ScreenCaptureMonitor: @unchecked Sendable {
   private var lastUnlockAt: Date?
   private var lastWakeAt: Date?
 
-  // Heartbeat counters (guarded by `lock`, reset on each heartbeat)
+  // Counters (guarded by `lock`)
   private var shareableContentCalls = 0
   private var screenshotCalls = 0
   private var failuresWhileGranted = 0
@@ -129,7 +129,6 @@ final class ScreenCaptureMonitor: @unchecked Sendable {
   /// Call right before every ScreenCaptureKit request.
   func recordRequest(_ request: Request, source: Source) {
     let now = Date()
-    var burstProps: [String: Any]?
 
     lock.withLock {
       switch request {
@@ -144,37 +143,22 @@ final class ScreenCaptureMonitor: @unchecked Sendable {
           lastBurstEventAt.map { now.timeIntervalSince($0) >= burstEventInterval } ?? true
         if recentContentFetches.count >= burstThreshold, canSendBurst {
           lastBurstEventAt = now
-          var props: [String: Any] = ["calls_last_minute": recentContentFetches.count]
-          for source in Source.allCases {
-            props["calls_\(source.rawValue)"] =
-              recentContentFetches.filter {
-                $0.source == source
-              }.count
-          }
-          props.merge(timingProperties(now: now)) { _, new in new }
-          burstProps = props
         }
       }
     }
-
-    if let burstProps {
-      AnalyticsService.shared.capture("screen_capture_burst", burstProps)
-    }
   }
 
-  // MARK: - Failure reporting
+  // MARK: - Failure counting
 
   /// Call when a ScreenCaptureKit request throws. Only failures that happen
-  /// while the Screen Recording grant still looks intact are reported: those
+  /// while the Screen Recording grant still looks intact are counted: those
   /// are the ones that line up with the spurious system prompt.
   func recordFailure(_ error: Error, source: Source) {
     guard CGPreflightScreenCaptureAccess() else { return }
-    // A capture cut off by the screen locking isn't the bug we're measuring.
+    // A capture cut off by the screen locking isn't one of those failures.
     guard !isCaptureBlocked else { return }
 
     let now = Date()
-    let nsError = error as NSError
-    var eventProps: [String: Any]?
 
     lock.withLock {
       failuresWhileGranted += 1
@@ -188,29 +172,13 @@ final class ScreenCaptureMonitor: @unchecked Sendable {
       }
 
       lastFailureEventAt[source] = now
-      var props: [String: Any] = [
-        "source": source.rawValue,
-        "error_domain": nsError.domain,
-        "error_code": nsError.code,
-        "user_declined": nsError.domain == SCStreamErrorDomain
-          && nsError.code == SCStreamError.Code.userDeclined.rawValue,
-        "suppressed_count": suppressedFailures[source] ?? 0,
-        "capture_interval_s": Int(ScreenshotConfig.interval),
-        "display_count": NSScreen.screens.count,
-      ]
-      props.merge(timingProperties(now: now)) { _, new in new }
       suppressedFailures[source] = 0
-      eventProps = props
-    }
-
-    if let eventProps {
-      AnalyticsService.shared.capture("screen_capture_denied_while_granted", eventProps)
     }
   }
 
-  // MARK: - Heartbeat
+  // MARK: - Counts
 
-  /// Counts since the previous heartbeat, then resets them.
+  /// Counts since the previous call, then resets them.
   func heartbeatPropertiesAndReset() -> [String: Any] {
     lock.withLock {
       let props: [String: Any] = [
@@ -223,21 +191,5 @@ final class ScreenCaptureMonitor: @unchecked Sendable {
       failuresWhileGranted = 0
       return props
     }
-  }
-
-  // MARK: - Helpers
-
-  /// Must be called with `lock` held.
-  private func timingProperties(now: Date) -> [String: Any] {
-    var props: [String: Any] = [:]
-    if let lastUnlockAt {
-      props["since_unlock_bucket"] = AnalyticsService.shared.secondsBucket(
-        now.timeIntervalSince(lastUnlockAt))
-    }
-    if let lastWakeAt {
-      props["since_wake_bucket"] = AnalyticsService.shared.secondsBucket(
-        now.timeIntervalSince(lastWakeAt))
-    }
-    return props
   }
 }

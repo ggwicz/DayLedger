@@ -8,7 +8,7 @@ final class LaunchAtLoginManager: ObservableObject {
 
   @Published private(set) var isEnabled: Bool = false
 
-  /// Last known login-item status, reported on every heartbeat.
+  /// Last known login-item status.
   /// One of: enabled, not_registered, requires_approval, not_found, unknown.
   private(set) var statusName: String = "unknown"
 
@@ -76,18 +76,10 @@ final class LaunchAtLoginManager: ObservableObject {
       }
       isEnabled = enabled
       logger.info("Launch at login \(enabled ? "enabled" : "disabled") successfully")
-      AnalyticsService.shared.capture(
-        "launch_at_login_changed", ["enabled": enabled, "source": "settings", "success": true])
     } catch {
       logger.error(
         "Failed to \(enabled ? "enable" : "disable") launch at login: \(error.localizedDescription, privacy: .public)"
       )
-      AnalyticsService.shared.capture(
-        "launch_at_login_changed",
-        [
-          "enabled": enabled, "source": "settings", "success": false,
-          "error": error.localizedDescription,
-        ])
     }
     refreshStatusInBackground()
   }
@@ -120,13 +112,6 @@ final class LaunchAtLoginManager: ObservableObject {
 
       await refreshStatusAsync()
 
-      var props: [String: Any] = [
-        "source": source, "result": result.0, "status_after": statusName,
-      ]
-      if let error = result.1 {
-        props["error"] = error
-      }
-      AnalyticsService.shared.capture("launch_at_login_default_applied", props)
       logger.info("Launch at login default applied: \(result.0, privacy: .public)")
     }
   }

@@ -49,20 +49,14 @@ struct OnboardingFlow: View {
             categoryStore.setOnboardingRole(selectedRole)
             // Onboarding no longer has a category step, so apply the role's preset here.
             categoryStore.applyOnboardingPresetIfNeeded()
-            AnalyticsService.shared.capture("onboarding_role_selected", ["role": selectedRole])
             advance(selectedRole: selectedRole)
           }
         )
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .transition(.opacity)
-        .onAppear {
-          AnalyticsService.shared.screen("onboarding_role_selection")
-        }
 
       case .llmSelection:
         OnboardingPrototypeChooseProviderStep(
-          flowID: flowID,
-          flowVariant: "production_onboarding",
           onSelect: { providerID in
             selectedProviderIDRawValue = providerID.rawValue
 
@@ -74,14 +68,10 @@ struct OnboardingFlow: View {
               let localEngine = UserDefaults.standard.string(forKey: "llmLocalEngine") ?? "ollama"
               props["local_engine"] = localEngine
             }
-            AnalyticsService.shared.capture("llm_provider_selected", props)
             advance(extraProps: props)
           }
         )
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .onAppear {
-          AnalyticsService.shared.screen("onboarding_llm_selection")
-        }
 
       case .llmSetup:
         // COMPLETELY STANDALONE - no parent constraints!
@@ -96,15 +86,11 @@ struct OnboardingFlow: View {
             }
             // Keep the stored selection in sync if the user switched CLI tools mid-setup
             selectedProviderIDRawValue = configuredProviderID.rawValue
-            recordCurrentProvider(configuredProviderID)
             advance()
             return true
           }
         )
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .onAppear {
-          AnalyticsService.shared.screen("onboarding_llm_setup")
-        }
 
       case .screen:
         ScreenRecordingPermissionView(
@@ -115,28 +101,15 @@ struct OnboardingFlow: View {
           onNext: { advance() }
         )
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .onAppear {
-          AnalyticsService.shared.screen("onboarding_screen_recording")
-        }
 
       case .personalGoal:
         OnboardingPersonalGoalStep(
           onContinue: { goal in
             let trimmedGoal = String(goal.prefix(OnboardingPersonalGoalStep.maxCharacters))
-            let payload: [String: Any] = [
-              "goal": trimmedGoal,
-              "character_count": trimmedGoal.count,
-              "skipped": trimmedGoal.isEmpty,
-              "surface": "onboarding_personal_goal",
-            ]
-            AnalyticsService.shared.capture("onboarding_personal_goal", payload)
             advance(extraProps: ["skipped": trimmedGoal.isEmpty])
           }
         )
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .onAppear {
-          AnalyticsService.shared.screen("onboarding_personal_goal")
-        }
 
       case .completion:
         CompletionView(
@@ -146,18 +119,11 @@ struct OnboardingFlow: View {
             GettingStarted.begin()
             LaunchAtLoginManager.shared.enableByDefaultIfNeeded(source: "onboarding")
 
-            markStepCompleted(.completion)
             didOnboard = true
             savedStepRawValue = 0
-            AnalyticsService.shared.capture("onboarding_completed")
-            AnalyticsService.shared.setPersonProperties(["onboarding_status": "completed"])
-            AnalyticsService.shared.flush()
           }
         )
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .onAppear {
-          AnalyticsService.shared.screen("onboarding_completion")
-        }
       }
 
       // Progress ring — bottom-left, always in tree (opacity toggle preserves @State)
@@ -208,23 +174,8 @@ struct OnboardingFlow: View {
         routingSaveErrorMessage = String(
           localized: "Dayflow couldn't save this provider. Please try again.")
       }
-      AnalyticsService.shared.capture(
-        "llm_provider_routing_save_failed",
-        [
-          "provider_id": providerID.rawValue,
-          "surface": "onboarding",
-        ]
-      )
       return false
     }
-  }
-
-  private func recordCurrentProvider(_ providerID: LLMProviderID) {
-    AnalyticsService.shared.setPersonProperties([
-      "current_llm_provider": providerID.analyticsName,
-      "current_llm_provider_id": providerID.rawValue,
-    ])
-    CLIVersionTelemetry.refresh()
   }
 
   private func restoreSavedStep() {
@@ -242,37 +193,20 @@ struct OnboardingFlow: View {
     savedStepRawValue = newStep.rawValue
   }
 
-  private func markStepCompleted(
-    _ completedStep: OnboardingStep,
-    extraProps: [String: Any] = [:]
-  ) {
-    var props: [String: Any] = ["step": completedStep.analyticsName]
-    extraProps.forEach { key, value in
-      props[key] = value
-    }
-    AnalyticsService.shared.capture("onboarding_step_completed", props)
-  }
-
   private func advance(selectedRole: String? = nil, extraProps: [String: Any] = [:]) {
     switch step {
     case .roleSelection:
-      let extraProps = selectedRole.map { ["role": $0] } ?? [:]
-      markStepCompleted(step, extraProps: extraProps)
       step.next()
       savedStepRawValue = step.rawValue
     case .llmSelection:
-      markStepCompleted(step, extraProps: extraProps)
       setStep(.llmSetup)
     case .llmSetup:
-      markStepCompleted(step)
       setStep(.screen)
     case .personalGoal:
-      markStepCompleted(step, extraProps: extraProps)
       step.next()
       savedStepRawValue = step.rawValue
     case .screen:
       // Permission request is handled by ScreenRecordingPermissionView itself
-      markStepCompleted(step)
       step.next()
       savedStepRawValue = step.rawValue
 
@@ -280,7 +214,7 @@ struct OnboardingFlow: View {
       // (No SCShareableContent probe: the recorder retries if capture can't start.)
       if CGPreflightScreenCaptureAccess() {
         Task { @MainActor in
-          AppState.shared.setRecording(true, analyticsReason: "onboarding")
+          AppState.shared.setRecording(true)
         }
       }
     case .completion:

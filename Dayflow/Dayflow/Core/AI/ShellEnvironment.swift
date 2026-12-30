@@ -431,25 +431,13 @@ final class ShellEnvironment: @unchecked Sendable {
     return entries.isEmpty ? nil : entries.joined(separator: ":")
   }
 
-  // MARK: - Telemetry
+  // MARK: - Logging
 
-  /// Sends `cli_not_found` when Claude or Codex is missing even after a fresh shell read.
-  func reportCLINotFound(_ cli: String) {
-    var properties = Self.analyticsProperties(current())
-    properties["cli"] = cli
-    AnalyticsService.shared.capture("cli_not_found", properties)
-  }
-
-  /// Logs every read, but only sends analytics when the read failed.
+  /// Logs every read.
   private static func report(_ snapshot: Snapshot, trigger: String) {
     print(
       "[ShellEnvironment] Read \(snapshot.shellPath) (\(trigger)): \(snapshot.outcome.rawValue) "
         + "in \(snapshot.durationMs)ms, PATH from \(snapshot.pathSource)")
-
-    guard !snapshot.usesCapturedEnvironment else { return }
-    var properties = analyticsProperties(snapshot)
-    properties["trigger"] = trigger
-    AnalyticsService.shared.capture("shell_environment_read_failed", properties)
   }
 
   private static func analyticsProperties(_ snapshot: Snapshot) -> [String: Any] {

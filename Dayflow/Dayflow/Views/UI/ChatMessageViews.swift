@@ -126,25 +126,10 @@ struct MessageBubble: View {
   }
 }
 
-struct ChatFeedbackTarget: Identifiable {
-  let messageID: UUID
-  let content: String
-  let direction: TimelineRatingDirection
-
-  var id: UUID { messageID }
-
-  var message: ChatMessage {
-    ChatMessage(id: messageID, role: .assistant, content: content)
-  }
-}
-
 struct ChatMessageRow: View {
   let message: ChatMessage
   let showsAssistantFooter: Bool
-  let selectedDirection: TimelineRatingDirection?
-  let showsThanks: Bool
   let onCopy: () -> Void
-  let onRate: (TimelineRatingDirection) -> Void
 
   var body: some View {
     VStack(alignment: .leading, spacing: 6) {
@@ -153,10 +138,7 @@ struct ChatMessageRow: View {
       if showsAssistantFooter {
         HStack(spacing: 0) {
           AssistantMessageFeedbackRow(
-            selectedDirection: selectedDirection,
-            showsThanks: showsThanks,
-            onCopy: onCopy,
-            onRate: onRate
+            onCopy: onCopy
           )
           .padding(.leading, 10)
 
@@ -170,19 +152,7 @@ struct ChatMessageRow: View {
 struct AssistantMessageFeedbackRow: View {
   @Environment(\.dayflowTheme) private var theme
 
-  let selectedDirection: TimelineRatingDirection?
-  let showsThanks: Bool
   let onCopy: () -> Void
-  let onRate: (TimelineRatingDirection) -> Void
-
-  @Environment(\.accessibilityReduceMotion) var reduceMotion
-
-  var thanksTransition: AnyTransition {
-    if reduceMotion {
-      return .opacity
-    }
-    return .opacity.combined(with: .move(edge: .leading))
-  }
 
   var body: some View {
     HStack(spacing: 8) {
@@ -191,17 +161,6 @@ struct AssistantMessageFeedbackRow: View {
         accessibilityLabel: String(localized: "Copy answer"),
         action: onCopy
       )
-
-      ThumbRatingButtons(selectedDirection: selectedDirection) { direction in
-        onRate(direction)
-      }
-
-      if showsThanks {
-        Text("Thanks")
-          .font(.custom("Figtree", size: 11).weight(.semibold))
-          .foregroundColor(theme.textSecondary)
-          .transition(thanksTransition)
-      }
     }
     .padding(.vertical, 2)
   }

@@ -254,7 +254,7 @@ private struct DailyBriefRiseIn: ViewModifier {
   }
 }
 
-/// Tells the store the first time a part of the page scrolls into view, for analytics.
+/// Tells the store the first time a part of the page scrolls into view.
 /// A part counts as seen once its top is 120pt above the bottom of the window, enough
 /// to show its heading and first row. Parts with nothing to show have no height and
 /// are never counted. A new visit (`visitNumber`) re-reports parts already on screen,

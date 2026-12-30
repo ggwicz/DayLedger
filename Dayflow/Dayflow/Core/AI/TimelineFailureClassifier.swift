@@ -389,7 +389,7 @@ struct TimelineFailureClassification {
     provider == "Claude" || provider == "ChatGPT"
   }
 
-  /// Provider labels arrive as lowercase analytics names ("gemini",
+  /// Provider labels arrive as lowercase names ("gemini",
   /// "chatgpt", "local"); map them to names fit for user-facing copy.
   private func displayName(forProviderLabel label: String?) -> String? {
     switch label?.lowercased() {

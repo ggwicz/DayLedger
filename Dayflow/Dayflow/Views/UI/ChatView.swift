@@ -48,13 +48,6 @@ struct ChatView: View {
   @State var memoryDraft = ""
   @State var storedMemoryBlob = ""
   @State var memoryUpdatedAt: Date?
-  @State var chatVoteSelections: [UUID: TimelineRatingDirection] = [:]
-  @State var thankedMessageIDs: Set<UUID> = []
-  @State var thankResetTasks: [UUID: Task<Void, Never>] = [:]
-  @State var chatFeedbackTarget: ChatFeedbackTarget?
-  @State var chatFeedbackMessage = ""
-  @State var chatFeedbackShareLogs = true
-  @State var chatFeedbackMode: TimelineFeedbackMode = .form
   @Environment(\.accessibilityReduceMotion) var reduceMotion
 
   var body: some View {
@@ -79,25 +72,7 @@ struct ChatView: View {
             debugPanel
           }
         }
-        .allowsHitTesting(chatFeedbackTarget == nil)
         .transition(.opacity)
-
-        if let chatFeedbackTarget {
-          TimelineFeedbackModal(
-            message: $chatFeedbackMessage,
-            shareLogs: $chatFeedbackShareLogs,
-            direction: chatFeedbackTarget.direction,
-            mode: chatFeedbackMode,
-            content: .chat,
-            onSubmit: submitChatFeedback,
-            onClose: { dismissChatFeedback() }
-          )
-          .padding(.leading, 20)
-          .padding(.bottom, 16)
-          .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
-          .transition(.move(edge: .bottom).combined(with: .opacity))
-          .zIndex(2)
-        }
       } else {
         betaLockScreen
           .transition(.opacity.combined(with: .move(edge: .bottom)))
@@ -121,10 +96,6 @@ struct ChatView: View {
     .onDisappear {
       cliDetectionTask?.cancel()
       cliDetectionTask = nil
-      for task in thankResetTasks.values {
-        task.cancel()
-      }
-      thankResetTasks.removeAll()
     }
     .onChange(of: chatService.messages.count) { _, _ in
       syncMemoryFromStoreIfNeeded()

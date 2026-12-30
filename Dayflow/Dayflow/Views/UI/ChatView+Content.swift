@@ -77,7 +77,6 @@ extension ChatView {
           showMemoryPanel.toggle()
           if showMemoryPanel {
             syncMemoryFromStoreIfNeeded()
-            AnalyticsService.shared.capture("chat_memory_panel_opened")
           }
         }
       ) {
@@ -125,7 +124,6 @@ extension ChatView {
     .onChange(of: chatService.messages.isEmpty) { _, isEmpty in
       if isEmpty {
         didAnimateWelcome = false
-        resetChatFeedbackState()
         scrollModel.resetForNewConversation()
       }
     }
@@ -230,10 +228,7 @@ extension ChatView {
     ChatMessageRow(
       message: message,
       showsAssistantFooter: shouldShowAssistantFeedbackFooter(for: message),
-      selectedDirection: chatVoteSelections[message.id],
-      showsThanks: thankedMessageIDs.contains(message.id),
-      onCopy: { copyAssistantMessage(message) },
-      onRate: { direction in handleAssistantRating(direction, for: message) }
+      onCopy: { copyAssistantMessage(message) }
     )
     .id(message.id)
     .chatRowFrame(id: message.id)

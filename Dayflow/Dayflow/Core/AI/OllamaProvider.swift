@@ -38,7 +38,7 @@ final class OllamaProvider {
     return trimmed.isEmpty ? nil : trimmed
   }
 
-  // Get the actual local engine type for analytics tracking
+  // The local engine type in use
   var localEngine: String {
     if let injectedRuntimeConfiguration {
       return injectedRuntimeConfiguration.analyticsProvider

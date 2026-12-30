@@ -2,15 +2,10 @@
 //  TimelineRateSummaryView.swift
 //  Dayflow
 //
-//  Lightweight footer for rating a generated summary.
+//  Lightweight footer that holds the Delete button for the selected card.
 //
 
 import SwiftUI
-
-enum TimelineRatingDirection: String, Codable, Sendable {
-  case up
-  case down
-}
 
 private enum TimelineDeleteButtonState: Equatable {
   case idle
@@ -18,71 +13,15 @@ private enum TimelineDeleteButtonState: Equatable {
   case deleting
 }
 
-struct ThumbRatingButtons: View {
-  var selectedDirection: TimelineRatingDirection?
-  var isEnabled: Bool = true
-  var onRate: (TimelineRatingDirection) -> Void
-
-  @Environment(\.dayflowTheme) private var theme
-  @Environment(\.stylePreviewAfter) private var stylePreviewAfter
-
-  private var usesDarkChrome: Bool { stylePreviewAfter && theme.isDark }
-
-  var body: some View {
-    HStack(spacing: 0) {
-      rateButton(for: .up)
-      rateButton(for: .down)
-    }
-  }
-
-  @ViewBuilder
-  private func rateButton(for direction: TimelineRatingDirection) -> some View {
-    let isSelected = selectedDirection == direction
-    Button(action: {
-      guard isEnabled else { return }
-      onRate(direction)
-    }) {
-      Image("ThumbsUp")
-        .renderingMode(usesDarkChrome ? .template : .original)
-        .resizable()
-        .scaledToFit()
-        .frame(width: 14, height: 14)
-        .scaleEffect(x: direction == .down ? -1 : 1, y: direction == .down ? -1 : 1)
-        .foregroundColor(usesDarkChrome ? Color.white.opacity(0.75) : nil)
-        .padding(4)
-        .frame(width: 22, height: 22)
-        .background(
-          Circle()
-            .fill(
-              isSelected
-                ? (usesDarkChrome ? Color.white.opacity(0.2) : Color.white)
-                : Color.clear
-            )
-            .shadow(
-              color: isSelected && !usesDarkChrome ? Color.black.opacity(0.08) : Color.clear,
-              radius: 6, x: 0, y: 3)
-        )
-    }
-    .buttonStyle(.plain)
-    .contentShape(Rectangle())
-    .hoverScaleEffect(enabled: isEnabled, scale: 1.02)
-    .pointingHandCursorOnHover(enabled: isEnabled, reassertOnPressEnd: true)
-    .accessibilityLabel(direction == .up ? Text("Thumbs up") : Text("Thumbs down"))
-  }
-}
-
 struct TimelineRateSummaryView: View {
 
-  var title: String = String(localized: "Rate this summary")
   var isEnabled: Bool = true
   var activityID: String? = nil
-  var onRate: ((TimelineRatingDirection) -> Void)? = nil
   var onDelete: (() -> Void)? = nil
 
   @Environment(\.dayflowTheme) private var theme
   @Environment(\.stylePreviewAfter) private var stylePreviewAfter
 
-  @State private var selectedDirection: TimelineRatingDirection? = nil
   @State private var deleteButtonState: TimelineDeleteButtonState = .idle
   @State private var deleteResetTask: Task<Void, Never>? = nil
 
@@ -94,25 +33,6 @@ struct TimelineRateSummaryView: View {
 
   var body: some View {
     HStack(alignment: .center, spacing: 0) {
-      HStack(spacing: 8) {
-        Text(title)
-          .font(Font.custom("Figtree", size: 12).weight(.medium))
-          .foregroundColor(
-            (usesDarkChrome
-              ? Color.white.opacity(0.9)
-              : Color(red: 0.49, green: 0.47, blue: 0.46))
-              .opacity(isEnabled ? 0.95 : 0.45)
-          )
-
-        ThumbRatingButtons(selectedDirection: selectedDirection, isEnabled: isEnabled) {
-          direction in
-          withAnimation(.spring(response: 0.25, dampingFraction: 0.8)) {
-            selectedDirection = direction
-          }
-          onRate?(direction)
-        }
-      }
-
       Spacer(minLength: 0)
 
       if onDelete != nil {
@@ -143,7 +63,6 @@ struct TimelineRateSummaryView: View {
     )
     .opacity(isEnabled ? 1 : 0.6)
     .onChange(of: activityID) {
-      selectedDirection = nil
       deleteResetTask?.cancel()
       deleteButtonState = .idle
     }

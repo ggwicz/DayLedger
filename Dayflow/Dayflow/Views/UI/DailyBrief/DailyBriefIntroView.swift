@@ -49,7 +49,6 @@ struct DailyBriefIntroLayer: View {
     switch command {
     case .step(let index):
       store.introStep = index
-      AnalyticsService.shared.capture("daily_brief_intro_step", ["step": index + 1])
     case .finish:
       store.finishIntro("finished", step: store.introStep)
     case .skip:

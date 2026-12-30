@@ -23,27 +23,12 @@ final class DailyBriefMenuBarNotice {
   private var panel: NSPanel?
   private var cancellables: Set<AnyCancellable> = []
 
-  /// When the card appeared, so every event says how long it had been up.
+  /// When the card appeared.
   private var shownAt: Date?
-  /// Set once the card is opened or dismissed, so going away on its own (the brief
-  /// was opened from the Timeline instead) isn't counted as either.
+  /// Set once the card is opened or dismissed.
   private var wasActedOn = false
 
   private init() {}
-
-  /// What every event on this card carries: which wording the test showed, how many
-  /// tasks there were (the "tasks" wording falls back to the control's with none), and
-  /// how many seconds the card had been on screen.
-  private func noticeProperties(_ action: String) -> [String: Any] {
-    var properties: [String: Any] = [
-      "action": action, "copy": DailyBriefNoticeCopy.analyticsName,
-      "task_count": DailyBriefStore.shared.docketItems.count,
-    ]
-    if let shownAt {
-      properties["seconds_shown"] = Int(Date().timeIntervalSince(shownAt))
-    }
-    return properties
-  }
 
   /// Call once at app launch, after the status bar exists.
   func start() {
@@ -67,9 +52,6 @@ final class DailyBriefMenuBarNotice {
   /// `target` is what the click landed on: the "button" or the "card" behind it.
   private func open(target: String) {
     wasActedOn = true
-    var properties = noticeProperties("open")
-    properties["target"] = target
-    AnalyticsService.shared.capture("daily_brief_menu_bar_notice", properties)
 
     let showDockIcon = UserDefaults.standard.object(forKey: "showDockIcon") as? Bool ?? true
     if showDockIcon {
@@ -86,15 +68,12 @@ final class DailyBriefMenuBarNotice {
 
   private func close() {
     wasActedOn = true
-    AnalyticsService.shared.capture("daily_brief_menu_bar_notice", noticeProperties("close"))
     DailyBriefStore.shared.dismissReadyNotice()
   }
 
   // MARK: - Panel
 
   private func show() {
-    // Before the card draws, so it draws in its test wording from the first frame.
-    if panel?.isVisible != true { DailyBriefNoticeCopy.resolve() }
     let panel = self.panel ?? makePanel()
     self.panel = panel
     position(panel)
@@ -102,7 +81,6 @@ final class DailyBriefMenuBarNotice {
 
     shownAt = Date()
     wasActedOn = false
-    AnalyticsService.shared.capture("daily_brief_menu_bar_notice", noticeProperties("shown"))
     panel.alphaValue = 0
     panel.orderFrontRegardless()
     NSAnimationContext.runAnimationGroup { context in
@@ -113,11 +91,6 @@ final class DailyBriefMenuBarNotice {
 
   private func hide() {
     guard let panel, panel.isVisible else { return }
-    // The card went away without being clicked or dismissed, so the brief was opened
-    // some other way (the Timeline's sun button) or the run was superseded.
-    if !wasActedOn {
-      AnalyticsService.shared.capture("daily_brief_menu_bar_notice", noticeProperties("passed_by"))
-    }
     shownAt = nil
     NSAnimationContext.runAnimationGroup(
       { context in
@@ -197,39 +170,18 @@ final class DailyBriefMenuBarNotice {
   }
 }
 
-// MARK: - Wording test
+// MARK: - Wording
 
-/// The A/B test on this card's wording. Each variant is one idea about what makes
-/// someone open the brief: `control` says it's ready, `morning` greets them with the
-/// date, and `tasks` leads with how many jobs their agents could take today.
+/// This card's wordings: `control` says the brief is ready, `morning` greets the reader
+/// with the date, and `tasks` leads with how many jobs their agents could take today.
 @MainActor
 enum DailyBriefNoticeCopy: String {
   case control
   case morning
   case tasks
 
-  /// PostHog multivariate flag. Its variant keys are these raw values; anything
-  /// else, a missing flag, or analytics being off all show the control wording.
-  static let flagKey = "daily-brief-notice-copy"
-
-  /// nil until PostHog has answered.
-  private static var resolved: DailyBriefNoticeCopy?
-
-  /// Asks PostHog for this user's variant, once it has an answer. Called as the card
-  /// appears, so the wording can't change while it's on screen.
-  static func resolve() {
-    guard resolved == nil,
-      let name = AnalyticsService.shared.featureFlagValue(flagKey) as? String
-    else { return }
-    resolved = DailyBriefNoticeCopy(rawValue: name) ?? .control
-  }
-
-  /// The wording to show: the control's until PostHog has answered.
-  static var current: DailyBriefNoticeCopy { resolved ?? .control }
-
-  /// The variant name for analytics. "unassigned" means PostHog hadn't answered and the
-  /// control wording was shown; leave those out of the test's numbers.
-  static var analyticsName: String { resolved?.rawValue ?? "unassigned" }
+  /// The wording to show.
+  static var current: DailyBriefNoticeCopy { .control }
 
   /// The serif line. Two lines at most in the card's 123pt column, so about 29
   /// characters; a task count that isn't there falls back to the control line.

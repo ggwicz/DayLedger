@@ -88,7 +88,7 @@ final class PauseManager: ObservableObject {
   /// True if user selected indefinite pause (∞). Separate from timed pause.
   @Published private(set) var isPausedIndefinitely: Bool = false
 
-  /// The duration that was selected (for analytics)
+  /// The duration that was selected
   private var currentPauseDuration: PauseDuration?
 
   /// Convenience: true if any kind of user-initiated pause is active
@@ -133,7 +133,7 @@ final class PauseManager: ObservableObject {
   func pause(for duration: PauseDuration, source: PauseSource) {
     clearPauseState()
 
-    // Store for analytics
+    // Store the selected duration
     currentPauseDuration = duration
 
     if let interval = duration.timeInterval {
@@ -150,38 +150,17 @@ final class PauseManager: ObservableObject {
     // Stop recording
     AppState.shared.setRecording(
       false,
-      analyticsReason: source.rawValue,
       persistPreference: duration == .indefinite
     )
-
-    // Send analytics
-    AnalyticsService.shared.capture(
-      "recording_paused",
-      [
-        "source": source.rawValue,
-        "pause_type": duration.analyticsValue,
-      ])
   }
 
   /// Resume recording immediately from a specific source.
   /// - Parameter source: What triggered the resume
   func resume(source: ResumeSource) {
-    let wasTimed = pauseEndTime != nil
-    let pauseType = currentPauseDuration?.analyticsValue ?? "unknown"
-
     clearPauseState()
 
     // Start recording
-    AppState.shared.setRecording(true, analyticsReason: source.rawValue)
-
-    // Send analytics
-    AnalyticsService.shared.capture(
-      "recording_resumed",
-      [
-        "source": source.rawValue,
-        "was_timed": wasTimed,
-        "original_pause_type": pauseType,
-      ])
+    AppState.shared.setRecording(true)
   }
 
   // MARK: - Timer Management

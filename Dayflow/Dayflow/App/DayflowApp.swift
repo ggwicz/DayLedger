@@ -178,7 +178,7 @@ struct DayflowApp: App {
           UserDefaults.standard.removeObject(forKey: "onboardingSelectedProviderID")
           // Force quit and restart the app to show onboarding
           Task { @MainActor in
-            AppDelegate.permitTermination(reason: "reset_onboarding")
+            AppDelegate.permitTermination()
             NSApp.terminate(nil)
           }
         }
@@ -221,7 +221,6 @@ struct DayflowApp: App {
 // MARK: - Notification Names
 
 extension Notification.Name {
-  static let analyticsPreferenceChanged = Notification.Name("analyticsPreferenceChanged")
   static let showGettingStartedTour = Notification.Name("showGettingStartedTour")
   static let navigateToDaily = Notification.Name("navigateToDaily")
   static let navigateToWeekly = Notification.Name("navigateToWeekly")
