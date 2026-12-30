@@ -56,7 +56,6 @@ class AppDelegate: NSObject, NSApplicationDelegate {
   private var analyticsConfigured = false
 
   override init() {
-    UserDefaultsMigrator.migrateIfNeeded()
     // Before any window exists, so no SwiftUI text layer predates it.
     FlippedTextLayerWorkaround.install()
     super.init()
