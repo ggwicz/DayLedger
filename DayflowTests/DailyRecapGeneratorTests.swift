@@ -34,7 +34,8 @@ final class DailyRecapGeneratorTests: XCTestCase {
       before: mondayStart,
       lookbackWindowDays: 3,
       consumedSourceDays: [],
-      hasMinimumActivity: { $0 == "2026-05-29" }
+      hasMinimumActivity: { $0 == "2026-05-29" },
+      hasAnyActivity: { $0 == "2026-05-29" }
     )
 
     XCTAssertEqual(sourceDay?.dayString, "2026-05-29")
@@ -46,7 +47,8 @@ final class DailyRecapGeneratorTests: XCTestCase {
       before: targetStart,
       lookbackWindowDays: 3,
       consumedSourceDays: ["2026-05-26"],
-      hasMinimumActivity: { $0 == "2026-05-26" }
+      hasMinimumActivity: { $0 == "2026-05-26" },
+      hasAnyActivity: { $0 == "2026-05-26" }
     )
 
     XCTAssertNil(sourceDay)
