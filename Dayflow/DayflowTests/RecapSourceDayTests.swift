@@ -1,3 +1,4 @@
+import GRDB
 import XCTest
 
 @testable import Dayflow
@@ -34,6 +35,33 @@ final class RecapSourceDayTests: XCTestCase {
 
     let lastDayInWindow = try recapSourceDay(minutesByDay: ["2026-06-01": 300])
     XCTAssertEqual(lastDayInWindow?.dayString, "2026-06-01")
+  }
+
+  func testRecapFallbackIgnoresFailedProcessingCards() throws {
+    let database = try DatabaseQueue()
+    try database.write { db in
+      try db.execute(
+        sql: """
+          CREATE TABLE timeline_cards (
+            day TEXT NOT NULL, category TEXT NOT NULL, start_ts INTEGER, end_ts INTEGER,
+            is_deleted INTEGER NOT NULL DEFAULT 0
+          );
+          INSERT INTO timeline_cards (day, category, start_ts, end_ts) VALUES
+            ('2026-06-03', 'System', 0, 3600),
+            ('2026-06-02', 'System', 0, 3600),
+            ('2026-06-02', 'Work', 3600, 4500);
+          """)
+    }
+
+    let sourceDay = try database.read { db in
+      let minutesByDay = try ["2026-06-03", "2026-06-02"].reduce(into: [String: Int]()) {
+        $0[$1] = Int(try StorageManager.minutesTracked(forDay: $1, in: db))
+      }
+      XCTAssertEqual(minutesByDay, ["2026-06-03": 0, "2026-06-02": 15])
+      return try recapSourceDay(minutesByDay: minutesByDay)
+    }
+
+    XCTAssertEqual(sourceDay?.dayString, "2026-06-02")
   }
 
   @MainActor

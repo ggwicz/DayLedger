@@ -173,7 +173,7 @@ final class DailyRecapScheduler: @unchecked Sendable {
           )
         },
         hasAnyActivity: { dayString in
-          StorageManager.shared.hasMinimumTimelineActivity(forDay: dayString, minimumMinutes: 1)
+          StorageManager.shared.fetchTotalMinutesTracked(forDay: dayString) >= 1
         })
     else {
       return nil

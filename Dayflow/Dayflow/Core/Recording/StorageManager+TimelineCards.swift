@@ -586,19 +586,25 @@ extension StorageManager {
 
   /// Minutes of tracked activity on a stored day, counted the same way as the time-range version.
   func fetchTotalMinutesTracked(forDay day: String) -> Double {
-    let totalSeconds: Double? = try? timedRead("fetchTotalMinutesTracked(forDay:)") { db in
-      try Double.fetchOne(
-        db,
-        sql: """
-              SELECT COALESCE(SUM(end_ts - start_ts), 0)
-              FROM timeline_cards
-              WHERE day = ?
-              AND is_deleted = 0
-              AND category != 'System'
-          """,
-        arguments: [day]
-      )
+    let totalMinutes: Double? = try? timedRead("fetchTotalMinutesTracked(forDay:)") { db in
+      try Self.minutesTracked(forDay: day, in: db)
     }
+
+    return totalMinutes ?? 0
+  }
+
+  static func minutesTracked(forDay day: String, in db: Database) throws -> Double {
+    let totalSeconds = try Double.fetchOne(
+      db,
+      sql: """
+            SELECT COALESCE(SUM(end_ts - start_ts), 0)
+            FROM timeline_cards
+            WHERE day = ?
+            AND is_deleted = 0
+            AND category != 'System'
+        """,
+      arguments: [day]
+    )
 
     return (totalSeconds ?? 0) / 60.0
   }
