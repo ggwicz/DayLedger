@@ -71,7 +71,6 @@ protocol StorageManaging: Sendable {
   // NEW: Observations Storage
   func saveObservations(batchId: Int64, observations: [Observation])
   func fetchObservations(batchId: Int64) -> [Observation]
-  func fetchObservations(startTs: Int, endTs: Int) -> [Observation]
   func fetchObservationsByTimeRange(from: Date, to: Date) -> [Observation]
 
   // Helper for GeminiService – map file paths → timestamps

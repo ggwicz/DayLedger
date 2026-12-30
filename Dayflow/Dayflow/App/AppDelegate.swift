@@ -4,7 +4,6 @@
 //
 
 import AppKit
-import Combine
 import ScreenCaptureKit
 import ServiceManagement
 
@@ -72,7 +71,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     // People who onboarded before launch at login became the default get it turned on once.
     // New users get it when they finish onboarding instead.
     if didOnboard {
-      LaunchAtLoginManager.shared.enableByDefaultIfNeeded(source: "existing_user")
+      LaunchAtLoginManager.shared.enableByDefaultIfNeeded()
     }
 
     // Seed recording flag low, then create recorder so the first

@@ -104,7 +104,6 @@ extension OllamaProvider {
           callGroupId: callGroupId,
           attempt: attempt + 1,
           provider: localEngine,  // Track actual engine: ollama, lmstudio, or custom
-          providerID: providerID.rawValue,
           model: request.model,
           operation: operation,
           requestMethod: urlRequest.httpMethod,
@@ -222,7 +221,6 @@ extension OllamaProvider {
               callGroupId: callGroupId,
               attempt: attempt + 1,
               provider: localEngine,  // Track actual engine: ollama, lmstudio, or custom
-              providerID: providerID.rawValue,
               model: request.model,
               operation: operation,
               requestMethod: "POST",

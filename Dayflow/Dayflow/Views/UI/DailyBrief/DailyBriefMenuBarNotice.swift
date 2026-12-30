@@ -23,11 +23,6 @@ final class DailyBriefMenuBarNotice {
   private var panel: NSPanel?
   private var cancellables: Set<AnyCancellable> = []
 
-  /// When the card appeared.
-  private var shownAt: Date?
-  /// Set once the card is opened or dismissed.
-  private var wasActedOn = false
-
   private init() {}
 
   /// Call once at app launch, after the status bar exists.
@@ -49,10 +44,7 @@ final class DailyBriefMenuBarNotice {
 
   // MARK: - Actions
 
-  /// `target` is what the click landed on: the "button" or the "card" behind it.
-  private func open(target: String) {
-    wasActedOn = true
-
+  private func open() {
     let showDockIcon = UserDefaults.standard.object(forKey: "showDockIcon") as? Bool ?? true
     if showDockIcon {
       NSApp.setActivationPolicy(.regular)
@@ -63,11 +55,10 @@ final class DailyBriefMenuBarNotice {
 
     // The brief lives over the Timeline, so switch there first.
     NotificationCenter.default.post(name: .navigateToTimeline, object: nil)
-    DailyBriefStore.shared.present(source: "menu_bar_notice")
+    DailyBriefStore.shared.present()
   }
 
   private func close() {
-    wasActedOn = true
     DailyBriefStore.shared.dismissReadyNotice()
   }
 
@@ -79,8 +70,6 @@ final class DailyBriefMenuBarNotice {
     position(panel)
     guard !panel.isVisible else { return }
 
-    shownAt = Date()
-    wasActedOn = false
     panel.alphaValue = 0
     panel.orderFrontRegardless()
     NSAnimationContext.runAnimationGroup { context in
@@ -91,7 +80,6 @@ final class DailyBriefMenuBarNotice {
 
   private func hide() {
     guard let panel, panel.isVisible else { return }
-    shownAt = nil
     NSAnimationContext.runAnimationGroup(
       { context in
         context.duration = 0.2
@@ -123,7 +111,7 @@ final class DailyBriefMenuBarNotice {
     panel.hidesOnDeactivate = false
 
     let card = DailyBriefMenuBarNoticeCard(
-      onOpen: { [weak self] target in self?.open(target: target) },
+      onOpen: { [weak self] in self?.open() },
       onClose: { [weak self] in self?.close() }
     )
     .padding(Self.margin)
@@ -217,8 +205,7 @@ enum DailyBriefNoticeCopy: String {
 struct DailyBriefMenuBarNoticeCard: View {
   static let size = CGSize(width: 266, height: 145)
 
-  /// Called with what the click landed on: "button" or "card".
-  let onOpen: (String) -> Void
+  let onOpen: () -> Void
   let onClose: () -> Void
 
   /// The panel is built once and reused on later days, so the card watches the store
@@ -278,7 +265,7 @@ struct DailyBriefMenuBarNoticeCard: View {
       color: Color(red: 26 / 255, green: 31 / 255, blue: 31 / 255).opacity(0.25), radius: 8, y: 4
     )
     .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-    .onTapGesture { onOpen("card") }
+    .onTapGesture { onOpen() }
     .onHover { hovering in
       withAnimation(.easeOut(duration: 0.15)) { isHovering = hovering }
     }
@@ -287,7 +274,7 @@ struct DailyBriefMenuBarNoticeCard: View {
 
   private var rundownButton: some View {
     Button {
-      onOpen("button")
+      onOpen()
     } label: {
       Text("Read it")
         .font(.custom("Figtree", size: 12).weight(.medium))

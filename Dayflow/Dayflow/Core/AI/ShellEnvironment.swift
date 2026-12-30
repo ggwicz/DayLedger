@@ -440,32 +440,6 @@ final class ShellEnvironment: @unchecked Sendable {
         + "in \(snapshot.durationMs)ms, PATH from \(snapshot.pathSource)")
   }
 
-  private static func analyticsProperties(_ snapshot: Snapshot) -> [String: Any] {
-    let pathEntryCount = (snapshot.launchEnvironment["PATH"] ?? "")
-      .split(separator: ":").count
-    return [
-      "outcome": snapshot.outcome.rawValue,
-      "duration_ms": snapshot.durationMs,
-      "login_shell": URL(fileURLWithPath: snapshot.shellPath).lastPathComponent,
-      "exit_code": Int(snapshot.exitCode ?? -1),
-      "path_source": snapshot.pathSource,
-      "path_entry_count": pathEntryCount,
-      "found_names": diagnosticNames.filter { snapshot.shellValues[$0] != nil }
-        .joined(separator: ","),
-      "shell_variable_count": snapshot.shellValues.count,
-      "extra_output": extraOutputKind(snapshot.extraOutput),
-      "launch_mode": snapshot.usesCapturedEnvironment
-        ? "captured_environment" : "login_shell_fallback",
-    ]
-  }
-
-  /// Names the kind of shell noise without sending the text, which can hold host names.
-  private static func extraOutputKind(_ text: String) -> String {
-    if text.isEmpty { return "none" }
-    if text.contains("]1337;") { return "iterm2" }
-    return "other"
-  }
-
   /// Makes escape codes readable in the debug log, e.g. ESC becomes \x1B.
   private static func visible(_ text: String) -> String {
     var result = ""

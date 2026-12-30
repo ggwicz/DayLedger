@@ -47,10 +47,6 @@ enum TimelineFailureKind: String {
   }
 }
 
-enum TimelineFailureToastDestination: String {
-  case providers
-}
-
 struct TimelineFailureToastContent {
   /// The provider the card is about ("Claude", "ChatGPT", "Gemini"...),
   /// used to pick the logo.
@@ -62,7 +58,6 @@ struct TimelineFailureToastContent {
   /// shows a settings button instead.
   let steps: [String]
   let command: String?
-  let destination: TimelineFailureToastDestination
 }
 
 struct TimelineFailureClassification {
@@ -173,8 +168,7 @@ struct TimelineFailureClassification {
           body:
             "Sign in again from provider settings so Dayflow can turn your activity into cards.",
           steps: [],
-          command: nil,
-          destination: .providers
+          command: nil
         )
       }
       return TimelineFailureToastContent(
@@ -182,8 +176,7 @@ struct TimelineFailureClassification {
         body:
           "Your \(provider) login expired, so recent activity hasn't been turned into cards yet.",
         steps: fix.steps,
-        command: fix.command,
-        destination: .providers
+        command: fix.command
       )
 
     case .cliNotInstalled:
@@ -193,16 +186,14 @@ struct TimelineFailureClassification {
           body:
             "Dayflow couldn't find \(provider)'s command-line tool on this Mac. Reinstall it, or switch providers.",
           steps: [],
-          command: nil,
-          destination: .providers
+          command: nil
         )
       }
       return TimelineFailureToastContent(
         title: "Dayflow can't find \(provider)",
         body: "Dayflow uses \(provider)'s command-line tool, but couldn't find it on this Mac.",
         steps: ["Open Terminal and run"],
-        command: installCommand,
-        destination: .providers
+        command: installCommand
       )
 
     case .cliOutdated:
@@ -210,8 +201,7 @@ struct TimelineFailureClassification {
         title: "Codex needs an update",
         body: "Your Codex command-line tool is too old for the model Dayflow uses.",
         steps: ["Open Terminal and run"],
-        command: Self.codexUpdateCommand,
-        destination: .providers
+        command: Self.codexUpdateCommand
       )
 
     case .localEngineOffline:
@@ -219,8 +209,7 @@ struct TimelineFailureClassification {
         title: "Ollama or LM Studio isn't running",
         body: "Dayflow can't reach your local model.",
         steps: ["Open Ollama or LM Studio"],
-        command: nil,
-        destination: .providers
+        command: nil
       )
 
     case .localModelMissing:
@@ -228,8 +217,7 @@ struct TimelineFailureClassification {
         title: "Your local model isn't loaded",
         body: "Dayflow reached Ollama or LM Studio, but the model it uses isn't available.",
         steps: ["Open Ollama or LM Studio", "Download or load the model you picked in Dayflow"],
-        command: nil,
-        destination: .providers
+        command: nil
       )
 
     case .apiKeyProblem:
@@ -237,8 +225,7 @@ struct TimelineFailureClassification {
         title: "Your \(provider) API key isn't working",
         body: "It may be missing, expired, or suspended. Add a new key in provider settings.",
         steps: [],
-        command: nil,
-        destination: .providers
+        command: nil
       )
 
     case .usageLimitHit:
@@ -247,8 +234,7 @@ struct TimelineFailureClassification {
         body:
           "Dayflow will catch up on its own when your limit resets. To keep going now, add a backup provider.",
         steps: [],
-        command: nil,
-        destination: .providers
+        command: nil
       )
 
     case .outOfCredits:
@@ -256,8 +242,7 @@ struct TimelineFailureClassification {
         title: "\(provider) is out of credits",
         body: "Top up your account, or switch to a free provider like Gemini.",
         steps: [],
-        command: nil,
-        destination: .providers
+        command: nil
       )
 
     case .paymentPastDue:
@@ -266,8 +251,7 @@ struct TimelineFailureClassification {
         body:
           "\(provider) paused your plan until the payment goes through. Pay or renew in your \(provider) account, or switch providers.",
         steps: [],
-        command: nil,
-        destination: .providers
+        command: nil
       )
 
     case .geoBlocked:
@@ -275,8 +259,7 @@ struct TimelineFailureClassification {
         title: "\(provider) isn't available in your region",
         body: "Switching to a different provider fixes this.",
         steps: [],
-        command: nil,
-        destination: .providers
+        command: nil
       )
 
     case .accountBlocked:
@@ -286,8 +269,7 @@ struct TimelineFailureClassification {
           ? "Check your \(provider) account for what it needs from you, or switch providers."
           : "Creating a new API key or switching providers usually fixes this.",
         steps: [],
-        command: nil,
-        destination: .providers
+        command: nil
       )
 
     case .modelMisconfigured:
@@ -296,8 +278,7 @@ struct TimelineFailureClassification {
         body:
           "The model Dayflow tried to use isn't available on your \(provider) account. Pick a different one.",
         steps: [],
-        command: nil,
-        destination: .providers
+        command: nil
       )
 
     case .notConfigured:
@@ -306,8 +287,7 @@ struct TimelineFailureClassification {
         body:
           "Your recordings are saved, but nothing gets turned into cards until you connect one. Gemini is free and takes about two minutes.",
         steps: [],
-        command: nil,
-        destination: .providers
+        command: nil
       )
 
     case .transient, .modelFlaky, .unknown:

@@ -9,7 +9,6 @@ struct AppRootView: View {
   @EnvironmentObject private var categoryStore: CategoryStore
   @State private var goalFlowPresentation: DayGoalFlowPresentation? = nil
   @State private var isShowingGettingStartedTour = false
-  @State private var isGettingStartedTourReplay = false
 
   var body: some View {
     ZStack {
@@ -26,7 +25,6 @@ struct AppRootView: View {
       showGettingStartedTourIfPending()
     }
     .onReceive(NotificationCenter.default.publisher(for: .showGettingStartedTour)) { _ in
-      isGettingStartedTourReplay = true
       withAnimation(.easeOut(duration: 0.25)) {
         isShowingGettingStartedTour = true
       }
@@ -54,11 +52,9 @@ struct AppRootView: View {
   @ViewBuilder
   private var gettingStartedTourOverlay: some View {
     if isShowingGettingStartedTour {
-      GettingStartedTourOverlay(
-        isReplay: isGettingStartedTourReplay, onFinish: finishGettingStartedTour
-      )
-      .transition(.opacity)
-      .zIndex(4)
+      GettingStartedTourOverlay(onFinish: finishGettingStartedTour)
+        .transition(.opacity)
+        .zIndex(4)
     }
   }
 
@@ -77,7 +73,6 @@ struct AppRootView: View {
     withAnimation(.easeOut(duration: 0.2)) {
       isShowingGettingStartedTour = false
     }
-    isGettingStartedTourReplay = false
   }
 }
 

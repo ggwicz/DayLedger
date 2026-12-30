@@ -38,7 +38,7 @@ final class ProviderSignIn: ObservableObject {
 
   /// Opens the browser sign-in for `provider`. Calling it again restarts the sign-in, which is
   /// what "Browser didn't open? Try again" does.
-  func start(_ provider: LLMProviderID, source: String) {
+  func start(_ provider: LLMProviderID) {
     guard let command = Self.loginCommand(for: provider) else {
       stopProcess()
       toolIsMissing = true
@@ -59,7 +59,7 @@ final class ProviderSignIn: ObservableObject {
     do {
       try process.run()
     } catch {
-      finish(provider, succeeded: false, reason: "launch_failed")
+      finish(provider, succeeded: false)
       return
     }
 
@@ -93,29 +93,29 @@ final class ProviderSignIn: ObservableObject {
       if Task.isCancelled { return }
 
       if signedIn == true, !lookedSignedInBefore {
-        finish(provider, succeeded: true, reason: "signed_in")
+        finish(provider, succeeded: true)
         return
       }
       if processEnded, process.terminationStatus == 127 {
         // The shell's "command not found": the tool isn't installed where Dayflow can run it.
         toolIsMissing = true
-        finish(provider, succeeded: false, reason: "tool_not_found")
+        finish(provider, succeeded: false)
         return
       }
       if processEnded {
         // A tool too old to report its sign-in state is trusted on its exit code.
         let succeeded = signedIn != false && process.terminationStatus == 0
-        finish(provider, succeeded: succeeded, reason: succeeded ? "command_ok" : "command_ended")
+        finish(provider, succeeded: succeeded)
         return
       }
     }
 
     if !Task.isCancelled {
-      finish(provider, succeeded: false, reason: "timed_out")
+      finish(provider, succeeded: false)
     }
   }
 
-  private func finish(_ provider: LLMProviderID, succeeded: Bool, reason: String) {
+  private func finish(_ provider: LLMProviderID, succeeded: Bool) {
     watchTask = nil
     endProcess()
 

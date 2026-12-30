@@ -274,7 +274,7 @@ class ProviderSetupState: ObservableObject {
     }
   }
 
-  func persistGeminiModelSelection(source: String) {
+  func persistGeminiModelSelection() {
     guard geminiModel != lastSavedGeminiModel else { return }
     lastSavedGeminiModel = geminiModel
 
@@ -295,10 +295,10 @@ class ProviderSetupState: ObservableObject {
   func ensureCLICheckStarted() {
     guard !hasStartedCLICheck else { return }
     hasStartedCLICheck = true
-    refreshCLIStatuses(source: "initial")
+    refreshCLIStatuses()
   }
 
-  func refreshCLIStatuses(source: String = "manual_recheck") {
+  func refreshCLIStatuses() {
     if isCheckingCLIStatus { return }
     isCheckingCLIStatus = true
     codexCLIStatus = .checking
@@ -330,7 +330,7 @@ class ProviderSetupState: ObservableObject {
     guard hasStartedCLICheck, !isCheckingCLIStatus, !isSelectedCLIToolReady,
       ClaudeInstaller.shared.state != .installing
     else { return }
-    refreshCLIStatuses(source: "app_became_active")
+    refreshCLIStatuses()
   }
 
   @MainActor
@@ -381,46 +381,6 @@ class ProviderSetupState: ObservableObject {
       preferredCLITool = .codex
     } else if isToolAvailable(.claude) {
       preferredCLITool = .claude
-    }
-  }
-
-  func chatCLIDetectionAnalyticsProperties(
-    source: String,
-    selectedTool: CLITool?
-  ) -> [String: Any] {
-    let codexAvailable = isToolAvailable(.codex)
-    let claudeAvailable = isToolAvailable(.claude)
-    let availableToolCount = [codexAvailable, claudeAvailable].filter { $0 }.count
-    let selectedToolAvailable = selectedTool.map(isToolAvailable(_:)) ?? false
-
-    return [
-      "source": source,
-      "provider_id": configuredProviderID?.rawValue ?? "unknown",
-      "setup_step": "detect",
-      "selected_tool": selectedTool?.rawValue ?? "none",
-      "selected_tool_available": selectedToolAvailable,
-      "codex_available": codexAvailable,
-      "claude_available": claudeAvailable,
-      "any_cli_available": codexAvailable || claudeAvailable,
-      "both_clis_available": codexAvailable && claudeAvailable,
-      "available_tool_count": availableToolCount,
-      "codex_status": analyticsValue(for: codexCLIStatus),
-      "claude_status": analyticsValue(for: claudeCLIStatus),
-    ]
-  }
-
-  func analyticsValue(for status: CLIDetectionState) -> String {
-    switch status {
-    case .unknown:
-      return "unknown"
-    case .checking:
-      return "checking"
-    case .installed:
-      return "installed"
-    case .notFound:
-      return "not_found"
-    case .failed:
-      return "failed"
     }
   }
 

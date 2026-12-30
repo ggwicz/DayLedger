@@ -728,7 +728,7 @@ struct LLMProviderSetupView: View {
           .foregroundColor(Color(hex: "727272"))
       }
       .onChange(of: setupState.geminiModel) {
-        setupState.persistGeminiModelSelection(source: "onboarding_picker")
+        setupState.persistGeminiModelSelection()
       }
 
     }

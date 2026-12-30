@@ -58,8 +58,6 @@ extension AgentCLISupporting {
       }
     }
 
-    let trimmedStderr = stderr.trimmingCharacters(in: .whitespacesAndNewlines)
-
     // Surface CLI error messages to the user if available
     if let cliError = extractCLIError(stdout: output, stderr: stderr) {
       throw NSError(domain: "ChatCLI", code: -33, userInfo: [NSLocalizedDescriptionKey: cliError])

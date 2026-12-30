@@ -78,7 +78,7 @@ private enum CaptureOutcome {
   case succeeded
   case skipped  // Not capturing, permission gone, or a frame-store error
   case missingDisplay
-  case captureKitFailed(Error)
+  case captureKitFailed
 }
 
 // MARK: - ScreenRecorder
@@ -176,7 +176,6 @@ final class ScreenRecorder: NSObject, @unchecked Sendable {
   private var displayRefreshPending = false
   private var captureInFlight = false
   private var captureFailureCount = 0
-  private var firstCaptureFailureAt: Date?
   private var lastCaptureFailureReason: String?
   private var setupRetryWorkItem: DispatchWorkItem?
   private var setupFailureCount = 0
@@ -225,7 +224,6 @@ final class ScreenRecorder: NSObject, @unchecked Sendable {
       self.setupRetryWorkItem?.cancel()
       self.setupRetryWorkItem = nil
       self.captureFailureCount = 0
-      self.firstCaptureFailureAt = nil
       self.lastCaptureFailureReason = nil
       self.captureFailingSince = nil
       self.transition(to: .starting, context: "user/system start")
@@ -266,7 +264,6 @@ final class ScreenRecorder: NSObject, @unchecked Sendable {
 
     do {
       // 1. Get shareable content (requires screen recording permission)
-      monitor.recordRequest(.shareableContent, source: .recorderSetup)
       let content = try await SCShareableContent.excludingDesktopWindows(
         false, onScreenWindowsOnly: true)
       cachedContent = content
@@ -334,9 +331,6 @@ final class ScreenRecorder: NSObject, @unchecked Sendable {
 
       // A missing display isn't ScreenCaptureKit refusing us; keep waiting for one.
       let isCaptureKitFailure = !(error is ScreenRecorderError)
-      if isCaptureKitFailure {
-        monitor.recordFailure(error, source: .recorderSetup)
-      }
 
       q.async { [weak self] in
         guard let self else { return }
@@ -445,15 +439,14 @@ final class ScreenRecorder: NSObject, @unchecked Sendable {
     case .succeeded:
       guard captureFailureCount > 0 else { return }
       captureFailureCount = 0
-      firstCaptureFailureAt = nil
       lastCaptureFailureReason = nil
       captureFailingSince = nil
 
     case .missingDisplay:
-      backOffCapture(reason: "no_display", error: nil)
+      backOffCapture(reason: "no_display")
       requestDisplayRefresh()
 
-    case .captureKitFailed(let error):
+    case .captureKitFailed:
       let failingSince = captureFailingSince ?? Date()
       captureFailingSince = failingSince
       let timeLeft = Self.giveUpAfter - Date().timeIntervalSince(failingSince)
@@ -461,7 +454,7 @@ final class ScreenRecorder: NSObject, @unchecked Sendable {
         giveUpCapturing()
         return
       }
-      backOffCapture(reason: "capture_error", error: error, maxDelay: timeLeft)
+      backOffCapture(reason: "capture_error", maxDelay: timeLeft)
       requestDisplayRefresh()
     }
   }
@@ -470,12 +463,9 @@ final class ScreenRecorder: NSObject, @unchecked Sendable {
   /// instead of hitting ScreenCaptureKit again on every tick. The timer goes
   /// back to the normal interval after that one delayed tick, and any success
   /// clears the streak.
-  private func backOffCapture(reason: String, error: Error?, maxDelay: TimeInterval = .infinity) {
+  private func backOffCapture(reason: String, maxDelay: TimeInterval = .infinity) {
     captureFailureCount += 1
     lastCaptureFailureReason = reason
-    if captureFailureCount == 1 {
-      firstCaptureFailureAt = Date()
-    }
 
     let delay = min(
       Self.backoffDelay(Self.captureBackoffDelays, failureCount: captureFailureCount), maxDelay)
@@ -500,20 +490,7 @@ final class ScreenRecorder: NSObject, @unchecked Sendable {
     return BrowserWindowInspector.shared.blockedBrowser(app: app, settings: settings)
   }
 
-  /// Notes when each reason was last seen, at most once per reason per hour. Holds the
-  /// reason only — never a URL or a domain.
-  private func noteBrowserRedaction(_ reason: BrowserPrivacyReason) {
-    let name = reason.analyticsName
-    let now = Date()
-    if let last = lastBrowserRedactionReport[name], now.timeIntervalSince(last) < 3600 {
-      return
-    }
-    lastBrowserRedactionReport[name] = now
-  }
-
   // MARK: - Screenshot Capture
-
-  private var lastBrowserRedactionReport: [String: Date] = [:]
 
   private func captureScreenshot() async -> CaptureOutcome {
     guard state == .capturing else {
@@ -574,7 +551,6 @@ final class ScreenRecorder: NSObject, @unchecked Sendable {
         try appendFrame(
           placeholder, capturedAt: captureTime, idleSecondsAtCapture: idleSecondsAtCapture)
         dbg("🔒 Screenshot redacted for browser window (\(blockedBrowser.reason.analyticsName))")
-        noteBrowserRedaction(blockedBrowser.reason)
         return .succeeded
       }
 
@@ -601,7 +577,6 @@ final class ScreenRecorder: NSObject, @unchecked Sendable {
       config.showsCursor = true
 
       // 3. Capture screenshot
-      monitor.recordRequest(.screenshot, source: .recorderCapture)
       let image = try await SCScreenshotManager.captureImage(
         contentFilter: filter,
         configuration: config
@@ -626,8 +601,7 @@ final class ScreenRecorder: NSObject, @unchecked Sendable {
         return .skipped
       }
 
-      monitor.recordFailure(error, source: .recorderCapture)
-      return .captureKitFailed(error)
+      return .captureKitFailed
     }
   }
 
@@ -714,7 +688,6 @@ final class ScreenRecorder: NSObject, @unchecked Sendable {
     }
 
     do {
-      monitor.recordRequest(.shareableContent, source: .recorderRefresh)
       let content = try await SCShareableContent.excludingDesktopWindows(
         false, onScreenWindowsOnly: true)
       cachedContent = content
@@ -743,7 +716,6 @@ final class ScreenRecorder: NSObject, @unchecked Sendable {
         return
       }
 
-      monitor.recordFailure(error, source: .recorderRefresh)
       dbg("Failed to refresh display: \(error)")
     }
   }

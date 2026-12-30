@@ -117,16 +117,12 @@ extension MainView {
     if let payload = timelineFailureToastPayload {
       TimelineFailureToastView(
         payload: payload,
-        onOpenSettings: { handleTimelineFailureToastOpenSettings(payload) },
-        onSwitchProvider: {
-          openSettingsFromTimelineFailureToast(.openProvidersSettings)
-        },
-        onCopyCommand: {},
-        onDismiss: { handleTimelineFailureToastDismiss(payload) },
+        onOpenSettings: { handleTimelineFailureToastOpenSettings() },
+        onDismiss: { handleTimelineFailureToastDismiss() },
         onSignIn: { provider in
-          ProviderSignIn.shared.start(provider, source: "failure_card")
+          ProviderSignIn.shared.start(provider)
         },
-        onAcceptBackup: { provider in handleTimelineFailureToastAcceptBackup(payload, provider) },
+        onAcceptBackup: { provider in handleTimelineFailureToastAcceptBackup(provider) },
         onDeclineBackup: {
           ProviderProblemCenter.shared.declineBackupOffer()
         }
@@ -154,8 +150,6 @@ extension MainView {
   }
 
   private func performMainLayoutOnAppear() {
-    syncCurrentUIContext()
-
     // Orchestrated entrance animations following Emil Kowalski principles —
     // fast, under 300ms, natural spring motion, staggered by 50ms.
     withAnimation(.spring(response: 0.5, dampingFraction: 0.8, blendDuration: 0)) {
@@ -184,7 +178,7 @@ extension MainView {
     updateCardsToReviewCount()
     requestDailyGoalPromptIfNeeded()
     dailyBrief.runIfNeeded(trigger: "launch")
-    presentDailyBriefIfNeeded(source: "timeline_open")
+    presentDailyBriefIfNeeded()
   }
 
   private func performMainLayoutOnDisappear() {
@@ -203,17 +197,15 @@ extension MainView {
   private func handleTabSelectionChange(_ newIcon: SidebarIcon) {
     // Clear tab-specific notification badges once the user visits the destination.
     if newIcon == .daily {
-      if !consumePendingDailyRecapOpenIfNeeded(source: "daily_tab_selected") {
+      if !consumePendingDailyRecapOpenIfNeeded() {
         NotificationBadgeManager.shared.clearDailyBadge()
       }
     }
 
-    syncCurrentUIContext(selectedTab: newIcon)
-
     if newIcon == .timeline {
       updateCardsToReviewCount()
       loadWeeklyTrackedMinutes()
-      presentDailyBriefIfNeeded(source: "timeline_open")
+      presentDailyBriefIfNeeded()
     } else {
       showTimelineReview = false
       // The brief lives over the Timeline panel, so leaving the tab closes it.
@@ -311,12 +303,10 @@ extension MainView {
     showTimelineFailureToast(problem, force: ProviderProblemCenter.shared.takeCardRequest())
   }
 
-  private func handleTimelineFailureToastAcceptBackup(
-    _ payload: TimelineFailureToastPayload, _ provider: LLMProviderID
-  ) {
+  private func handleTimelineFailureToastAcceptBackup(_ provider: LLMProviderID) {
     let saved = ProviderProblemCenter.shared.acceptBackupOffer(provider)
     guard saved else {
-      handleTimelineFailureToastOpenSettings(payload)
+      handleTimelineFailureToastOpenSettings()
       return
     }
     withAnimation(.spring(response: 0.25, dampingFraction: 0.92)) {
@@ -379,7 +369,7 @@ extension MainView {
   /// Pops the brief up when the Timeline is shown and today's brief hasn't
   /// been seen yet. A brief that finishes while the user is already on the
   /// Timeline doesn't pop up; the ready notice announces it instead.
-  func presentDailyBriefIfNeeded(source: String) {
+  func presentDailyBriefIfNeeded() {
     guard selectedIcon == .timeline,
       dailyBrief.shouldAutoPresent,
       !dailyBrief.isPresented,
@@ -388,7 +378,7 @@ extension MainView {
       return
     }
     showTimelineReview = false
-    dailyBrief.present(source: source)
+    dailyBrief.present()
   }
 
   /// The brief covers the main panel only: the 80pt sidebar column and the
@@ -412,7 +402,7 @@ extension MainView {
     }
   }
 
-  private func handleTimelineFailureToastOpenSettings(_ payload: TimelineFailureToastPayload) {
+  private func handleTimelineFailureToastOpenSettings() {
     openSettingsFromTimelineFailureToast(.openProvidersSettings)
   }
 
@@ -426,7 +416,7 @@ extension MainView {
     }
   }
 
-  private func handleTimelineFailureToastDismiss(_ payload: TimelineFailureToastPayload) {
+  private func handleTimelineFailureToastDismiss() {
     withAnimation(.spring(response: 0.25, dampingFraction: 0.92)) {
       timelineFailureToastPayload = nil
     }
@@ -493,8 +483,6 @@ private struct TimelineFailureToastView: View {
   @Environment(\.dayflowTheme) private var theme
   let payload: TimelineFailureToastPayload
   let onOpenSettings: () -> Void
-  let onSwitchProvider: () -> Void
-  let onCopyCommand: () -> Void
   let onDismiss: () -> Void
   let onSignIn: (LLMProviderID) -> Void
   let onAcceptBackup: (LLMProviderID) -> Void
@@ -764,7 +752,6 @@ private struct TimelineFailureToastView: View {
       Button {
         NSPasteboard.general.clearContents()
         NSPasteboard.general.setString(command, forType: .string)
-        onCopyCommand()
         didCopy = true
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
           didCopy = false

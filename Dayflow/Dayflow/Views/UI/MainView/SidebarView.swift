@@ -55,16 +55,6 @@ enum SidebarIcon: CaseIterable {
     case .settings: return String(localized: "Settings")
     }
   }
-
-  var analyticsTabName: String {
-    switch self {
-    case .timeline: return "timeline"
-    case .daily: return "daily"
-    case .weekly: return "weekly"
-    case .chat: return "dashboard"
-    case .settings: return "settings"
-    }
-  }
 }
 
 struct SidebarView: View {

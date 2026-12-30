@@ -263,7 +263,6 @@ struct DailyStandupDraft: Codable, Equatable, Sendable {
 struct DailyRecapSourceDayCandidate: Equatable, Sendable {
   let dayString: String
   let startOfDay: Date
-  let endOfDay: Date
 }
 
 enum DailyRecapSourceDayResolver {
@@ -322,16 +321,14 @@ enum DailyRecapSourceDayResolver {
 
       let dayString = DateFormatter.yyyyMMdd.string(from: sourceStart)
       guard !consumedSourceDays.contains(dayString),
-        matches(dayString),
-        let sourceEnd = calendar.date(byAdding: .day, value: 1, to: sourceStart)
+        matches(dayString)
       else {
         continue
       }
 
       return DailyRecapSourceDayCandidate(
         dayString: dayString,
-        startOfDay: sourceStart,
-        endOfDay: sourceEnd
+        startOfDay: sourceStart
       )
     }
 

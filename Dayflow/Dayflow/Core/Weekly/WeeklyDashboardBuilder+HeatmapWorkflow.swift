@@ -38,7 +38,6 @@ extension WeeklyDashboardBuilder {
       distractedLabel: String(localized: "Distracted"),
       startMinute: visibleWindow.start,
       endMinute: visibleWindow.start + (Double(bucketCount) * bucketMinutes),
-      bucketMinutes: bucketMinutes,
       timeLabels: weeklyTimeLabels(
         startMinute: visibleWindow.start,
         endMinute: visibleWindow.start + (Double(bucketCount) * bucketMinutes)
@@ -326,18 +325,6 @@ extension WeeklyDashboardBuilder {
         let rhsDistance = abs(rhs.start - parentStart) + abs(parentEnd - rhs.end) * 0.1
         return lhsDistance < rhsDistance
       }
-  }
-
-  /// Minutes the heat map counts as distraction: whole distraction cards plus
-  /// the distractions noted inside otherwise focused ones.
-  static func distractedMinutes(from facts: [WeeklyCardFact]) -> Double {
-    facts.reduce(0) { total, fact in
-      if isFullDistractionFact(fact) {
-        return total + (fact.endMinute - fact.startMinute)
-      }
-      return total
-        + embeddedDistractionIntervals(for: fact).reduce(0) { $0 + ($1.end - $1.start) }
-    }
   }
 
   private static func isFullDistractionFact(_ fact: WeeklyCardFact) -> Bool {

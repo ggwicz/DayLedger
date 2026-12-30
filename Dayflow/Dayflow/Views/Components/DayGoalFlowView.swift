@@ -69,8 +69,6 @@ struct DayGoalFlowPresentation: Identifiable {
   let initialScreen: DayGoalFlowInitialScreen
   var onSkip: () -> Void
   var onConfirm: (DayGoalPlan) -> Void
-  var onSetupStarted: () -> Void
-  var onCategoryToggled: (DayGoalCategoryKind, String, DayGoalPlan) -> Void
 }
 
 private struct GoalSetupStatPair {
@@ -107,9 +105,7 @@ struct DayGoalFlowOverlay: View {
           onConfirm: { plan in
             presentation.onConfirm(plan)
             onDismiss()
-          },
-          onSetupStarted: presentation.onSetupStarted,
-          onCategoryToggled: presentation.onCategoryToggled
+          }
         )
         .frame(width: proxy.size.width, height: proxy.size.height)
       }
@@ -131,8 +127,6 @@ struct DayGoalFlowView: View {
   let initialScreen: DayGoalFlowInitialScreen
   var onSkip: () -> Void
   var onConfirm: (DayGoalPlan) -> Void
-  var onSetupStarted: () -> Void
-  var onCategoryToggled: (DayGoalCategoryKind, String, DayGoalPlan) -> Void
 
   @State private var screen: DayGoalFlowInitialScreen
   @State private var draft: DayGoalPlan
@@ -144,9 +138,7 @@ struct DayGoalFlowView: View {
     setupReferenceStats: DayGoalSetupReferenceStats = .empty,
     initialScreen: DayGoalFlowInitialScreen = .review,
     onSkip: @escaping () -> Void,
-    onConfirm: @escaping (DayGoalPlan) -> Void,
-    onSetupStarted: @escaping () -> Void,
-    onCategoryToggled: @escaping (DayGoalCategoryKind, String, DayGoalPlan) -> Void
+    onConfirm: @escaping (DayGoalPlan) -> Void
   ) {
     self.review = review
     self.categories = categories
@@ -154,8 +146,6 @@ struct DayGoalFlowView: View {
     self.initialScreen = initialScreen
     self.onSkip = onSkip
     self.onConfirm = onConfirm
-    self.onSetupStarted = onSetupStarted
-    self.onCategoryToggled = onCategoryToggled
     _screen = State(initialValue: initialScreen)
     _draft = State(initialValue: plan)
   }
@@ -229,7 +219,6 @@ struct DayGoalFlowView: View {
       .position(x: 600, y: 491.5)
 
       primaryButton(String(localized: "Set today’s goals")) {
-        onSetupStarted()
         withAnimation(.spring(response: 0.28, dampingFraction: 0.86)) {
           screen = .setup
         }
@@ -374,13 +363,10 @@ struct DayGoalFlowView: View {
     if focusIDs.contains(id) {
       removeCategory(id, from: .focus)
       addCategory(category, to: .distraction)
-      onCategoryToggled(.distraction, "moved_to_distraction", draft)
     } else if distractionIDs.contains(id) {
       removeCategory(id, from: .distraction)
-      onCategoryToggled(.distraction, "removed", draft)
     } else {
       addCategory(category, to: .focus)
-      onCategoryToggled(.focus, "added", draft)
     }
   }
 
@@ -415,29 +401,11 @@ struct DayGoalFlowView: View {
   }
 
   private func removeCategoryFromPanel(_ categoryID: String, from kind: DayGoalCategoryKind) {
-    let before = draft
     removeCategory(categoryID, from: kind)
-    guard before != draft else { return }
-    onCategoryToggled(kind, "removed", draft)
   }
 
   private func moveCategoryFromDrop(_ categoryID: String, to kind: DayGoalCategoryKind) {
-    let before = draft
-    let previousKind = assignmentKind(for: categoryID)
     moveCategory(categoryID, to: kind)
-    guard before != draft else { return }
-    let action = previousKind == nil ? "dropped" : "moved"
-    onCategoryToggled(kind, action, draft)
-  }
-
-  private func assignmentKind(for categoryID: String) -> DayGoalCategoryKind? {
-    if draft.focusCategories.contains(where: { $0.categoryID == categoryID }) {
-      return .focus
-    }
-    if draft.distractionCategories.contains(where: { $0.categoryID == categoryID }) {
-      return .distraction
-    }
-    return nil
   }
 
   private func removeCategory(_ categoryID: String, from kind: DayGoalCategoryKind) {
@@ -579,8 +547,6 @@ struct DayGoalFlowView: View {
     plan: plan,
     categories: categories,
     onSkip: {},
-    onConfirm: { _ in },
-    onSetupStarted: {},
-    onCategoryToggled: { _, _, _ in }
+    onConfirm: { _ in }
   )
 }

@@ -380,7 +380,7 @@ struct OnboardingPrototypeChooseProviderStep: View {
           .font(.custom(stylePreviewAfter ? "Figtree" : "Nunito", size: 14))
           .fontWeight(.semibold)
           .tracking(-0.14)
-          // Six columns get narrow on smaller windows; shrink the padding
+          // Five columns get narrow on smaller windows; shrink the padding
           // around the word instead of cutting it to "Sel...".
           .fixedSize()
       },

@@ -234,23 +234,6 @@ struct ChatCLITestView: View {
     }
   }
 
-  func chatCLITestAnalyticsProperties(for tool: CLITool) -> [String: Any] {
-    let providerID: LLMProviderID = tool == .claude ? .claude : .chatGPT
-    return [
-      "provider": providerID.analyticsName,
-      "provider_id": providerID.rawValue,
-      "tool": tool.rawValue,
-      "setup_step": "test",
-    ]
-  }
-
-  func analyticsFailureReason(for error: NSError) -> String {
-    if error.domain == "ChatCLITest" && error.code == 1 {
-      return "cli_not_found"
-    }
-    return "execution_error"
-  }
-
   func copyDebugLogs() {
     guard let debug = debugOutput else { return }
     NSPasteboard.general.clearContents()

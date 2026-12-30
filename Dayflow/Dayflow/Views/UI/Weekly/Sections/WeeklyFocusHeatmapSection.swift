@@ -352,7 +352,6 @@ struct WeeklyFocusHeatmapSnapshot {
   let distractedLabel: String
   let startMinute: Double
   let endMinute: Double
-  let bucketMinutes: Double
   let timeLabels: [WeeklyWorkflowTimeLabel]
   let rows: [WeeklyFocusHeatmapRow]
 
@@ -362,7 +361,6 @@ struct WeeklyFocusHeatmapSnapshot {
     distractedLabel: String(localized: "Distracted"),
     startMinute: 9.0 * 60.0,
     endMinute: 18.0 * 60.0,
-    bucketMinutes: 5.0,
     timeLabels: [
       .init(id: "9", label: String(localized: "9am"), minute: 9.0 * 60.0),
       .init(id: "10", label: String(localized: "10am"), minute: 10.0 * 60.0),

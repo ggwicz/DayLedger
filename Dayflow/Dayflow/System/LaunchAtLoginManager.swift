@@ -8,10 +8,6 @@ final class LaunchAtLoginManager: ObservableObject {
 
   @Published private(set) var isEnabled: Bool = false
 
-  /// Last known login-item status.
-  /// One of: enabled, not_registered, requires_approval, not_found, unknown.
-  private(set) var statusName: String = "unknown"
-
   /// Set once launch at login has been turned on by default for this install, so we never
   /// turn it back on after someone switches it off.
   private static let defaultAppliedKey = "launchAtLoginDefaultApplied"
@@ -61,7 +57,6 @@ final class LaunchAtLoginManager: ObservableObject {
       )
     }
     isEnabled = enabled
-    statusName = Self.name(for: status)
   }
 
   /// Register or unregister the main app as a login item from the Settings toggle.
@@ -84,45 +79,33 @@ final class LaunchAtLoginManager: ObservableObject {
     refreshStatusInBackground()
   }
 
-  /// Turns launch at login on once per install, without asking. `source` is
-  /// "onboarding" for new users and "existing_user" for people who onboarded before this
-  /// shipped. If someone already switched Dayflow off in System Settings (requires_approval),
-  /// we leave it off.
-  func enableByDefaultIfNeeded(source: String) {
+  /// Turns launch at login on once per install, without asking. If someone already switched
+  /// Dayflow off in System Settings (requires_approval), we leave it off.
+  func enableByDefaultIfNeeded() {
     let defaults = UserDefaults.standard
     guard !defaults.bool(forKey: Self.defaultAppliedKey) else { return }
     defaults.set(true, forKey: Self.defaultAppliedKey)
 
     Task {
-      let result = await Task.detached(priority: .utility) { () -> (String, String?) in
+      let result = await Task.detached(priority: .utility) { () -> String in
         switch SMAppService.mainApp.status {
         case .enabled:
-          return ("already_enabled", nil)
+          return "already_enabled"
         case .requiresApproval:
-          return ("skipped_user_disabled", nil)
+          return "skipped_user_disabled"
         default:
           do {
             try SMAppService.mainApp.register()
-            return ("registered", nil)
+            return "registered"
           } catch {
-            return ("failed", error.localizedDescription)
+            return "failed"
           }
         }
       }.value
 
       await refreshStatusAsync()
 
-      logger.info("Launch at login default applied: \(result.0, privacy: .public)")
-    }
-  }
-
-  private static func name(for status: SMAppService.Status) -> String {
-    switch status {
-    case .enabled: return "enabled"
-    case .notRegistered: return "not_registered"
-    case .requiresApproval: return "requires_approval"
-    case .notFound: return "not_found"
-    @unknown default: return "unknown"
+      logger.info("Launch at login default applied: \(result, privacy: .public)")
     }
   }
 }

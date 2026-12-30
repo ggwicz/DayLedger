@@ -56,7 +56,6 @@ struct DailyStandupSectionTitles {
 struct DailyStandupDayInfo: Equatable, Sendable {
   let dayString: String
   let startOfDay: Date
-  let endOfDay: Date
 }
 
 struct DailyWorkflowSlotCardInfo: Sendable {

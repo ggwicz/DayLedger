@@ -21,7 +21,6 @@ struct DayflowSurfaceButton<Content: View>: View {
   var fixedHeight: CGFloat? = nil  // Fixed button height (vertical padding still applies to content)
   var showShadow: Bool = true
   var showOverlayStroke: Bool = false  // New parameter for white overlay stroke
-  var isSecondaryStyle: Bool = false  // New parameter for white/secondary buttons
   var innerGlowColor: Color? = nil  // Soft inset glow (Figma "inset box-shadow")
 
   @State private var isHovered = false
@@ -50,11 +49,7 @@ struct DayflowSurfaceButton<Content: View>: View {
       .background(background)
       .overlay(
         Group {
-          if isSecondaryStyle {
-            RoundedRectangle(cornerRadius: cornerRadius)
-              .inset(by: 0.75)
-              .stroke(Color(red: 0.25, green: 0.17, blue: 0), lineWidth: 1.5)
-          } else if showOverlayStroke {
+          if showOverlayStroke {
             RoundedRectangle(cornerRadius: cornerRadius)
               .inset(by: 0.75)
               .stroke(.white.opacity(0.17), lineWidth: 1.5)
@@ -77,22 +72,14 @@ struct DayflowSurfaceButton<Content: View>: View {
         }
       )
       .cornerRadius(cornerRadius)
-      .if(isSecondaryStyle) { view in
-        view
-          .shadow(color: .black.opacity(0.25), radius: 0.25, x: 0, y: 0.5)
-          .shadow(color: .black.opacity(0.16), radius: 0.5, x: 0, y: 1)
-          .shadow(color: .black.opacity(0.3), radius: 6, x: 0, y: 2)
-      }
-      .if(!isSecondaryStyle) { view in
-        view
-          .shadow(
-            color: .black.opacity(showShadow ? (isHovered ? 0.10 : 0.06) : 0),
-            radius: isHovered ? 8 : 4, x: 0, y: isHovered ? 4 : 2
-          )
-          .shadow(
-            color: .black.opacity(showShadow ? (isHovered ? 0.06 : 0.04) : 0),
-            radius: isHovered ? 2 : 1, x: 0, y: 1)
-      }
+      .shadow(
+        color: .black.opacity(showShadow ? (isHovered ? 0.10 : 0.06) : 0),
+        radius: isHovered ? 8 : 4, x: 0, y: isHovered ? 4 : 2
+      )
+      .shadow(
+        color: .black.opacity(showShadow ? (isHovered ? 0.06 : 0.04) : 0),
+        radius: isHovered ? 2 : 1, x: 0, y: 1
+      )
       .brightness(isHovered ? 0.02 : 0)
       .dayflowPressScale(
         isPressed,

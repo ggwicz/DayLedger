@@ -784,8 +784,7 @@ struct ChatCLIProcessRunner {
     case .codex:
       // Streaming runs are saved as Codex sessions because callers resume them (chat, card
       // corrections). Codex keeps every saved session in ~/.codex/sessions forever,
-      // attached images included, so a caller whose session holds screenshots must delete
-      // it with CodexSessionCleanup once nothing will resume it.
+      // attached images included.
       // One-off runs go through `run`, which doesn't save them at all (see `--ephemeral`).
       if let sessionId = sessionId {
         cmdParts.append(contentsOf: [

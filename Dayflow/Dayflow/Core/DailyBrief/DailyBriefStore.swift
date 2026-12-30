@@ -114,16 +114,6 @@ final class DailyBriefStore: ObservableObject {
     case saved
     case completedHistory
     case rangeSummary(DailyBriefSummaryRange)
-
-    /// A short name for the screen. Enlarging an image has none.
-    var analyticsName: String? {
-      switch self {
-      case .enlargedImage: return nil
-      case .saved: return "saved"
-      case .completedHistory: return "completed_history"
-      case .rangeSummary: return "range_summary"
-      }
-    }
   }
 
   enum SummaryState: Equatable {
@@ -156,7 +146,6 @@ final class DailyBriefStore: ObservableObject {
     savedItems = Self.loadSavedItems()
     feedbackEvents = Self.loadFeedback()
     loadSummaries()
-    observeAppActivity()
   }
 
   // MARK: - Override instructions
@@ -519,14 +508,13 @@ final class DailyBriefStore: ObservableObject {
     isFeatureEnabled
   }
 
-  func present(source: String) {
+  func present() {
     guard isFeatureEnabled else { return }
     loadToday()
     route = nil
     isPresented = true
     showsReadyNotice = false
     if !UserDefaults.standard.bool(forKey: Self.introSeenKey) {
-      introStep = 0
       showsIntro = true
     }
     let isFirstOpen = brief?.userState.hasBeenShown == false
@@ -534,18 +522,15 @@ final class DailyBriefStore: ObservableObject {
       brief?.userState.hasBeenShown = true
       persistBrief()
     }
-    // The intro walkthrough covers the page, so time and sections seen start counting
+    // The intro walkthrough covers the page, so sections seen start counting
     // once it's out of the way.
-    if showsIntro {
-      pendingVisitSource = source
-    } else {
-      beginVisit(source: source)
+    if !showsIntro {
+      beginVisit()
     }
   }
 
   func dismiss() {
     let wasPresented = isPresented
-    pendingVisitSource = nil
     endVisit()
     route = nil
     isPresented = false
@@ -596,19 +581,14 @@ final class DailyBriefStore: ObservableObject {
   /// The "Introducing Dayflow Daily Briefs" walkthrough is covering the brief. It shows the
   /// first time the brief opens, and again next time if it was closed some other way.
   @Published private(set) var showsIntro = false
-  /// The intro step on screen (0 to 3), reported by the intro page.
-  var introStep = 0
 
-  /// The intro ended: `finished` when the envelope's seal was clicked, `skipped` on Escape.
+  /// The intro ended, by a click on the envelope's seal or by Escape.
   /// Either way the brief underneath shows next.
-  func finishIntro(_ outcome: String, step: Int) {
+  func finishIntro() {
     guard showsIntro else { return }
     UserDefaults.standard.set(true, forKey: Self.introSeenKey)
     showsIntro = false
-    if let source = pendingVisitSource {
-      pendingVisitSource = nil
-      beginVisit(source: source)
-    }
+    beginVisit()
   }
 
   /// Debug: flips this launch to the other page order, so both orders can be seen.
@@ -621,27 +601,18 @@ final class DailyBriefStore: ObservableObject {
   func debugReplayIntro() {
     UserDefaults.standard.set(false, forKey: Self.introSeenKey)
     dismiss()
-    present(source: "debug")
+    present()
   }
 
   // MARK: - Visit tracking
 
   /// One stretch of the brief being open, from present() to dismiss().
   private struct Visit {
-    let source: String
-    /// Seconds the brief was open with Dayflow in front, not counting the stretch
-    /// since `activeSince`.
-    var activeSeconds: TimeInterval = 0
-    /// When Dayflow last came to the front; nil while it's in the background.
-    var activeSince: Date?
     /// Sections that scrolled into view, in the order they did.
     var seenSections: [String] = []
-    var actionCount = 0
   }
 
   private var visit: Visit?
-  /// Where the brief was opened from, held while the intro covers the page.
-  private var pendingVisitSource: String?
   /// Goes up when a visit starts. The page's seen markers watch it, so parts already on
   /// screen when the visit starts (under the intro, say) are reported then.
   @Published private(set) var visitNumber = 0
@@ -650,17 +621,10 @@ final class DailyBriefStore: ObservableObject {
   static let savedRowName = "saved"
   static let pageBottomName = "bottom"
 
-  private func beginVisit(source: String) {
+  private func beginVisit() {
     guard visit == nil else { return }
-    visit = Visit(source: source, activeSince: NSApp.isActive ? Date() : nil)
+    visit = Visit()
     visitNumber += 1
-  }
-
-  /// Seconds the brief has been open with Dayflow in front.
-  private var visitSeconds: Int {
-    guard let visit else { return 0 }
-    let current = visit.activeSince.map { Date().timeIntervalSince($0) } ?? 0
-    return Int(visit.activeSeconds + current)
   }
 
   /// A section scrolled into view. Counted once per visit.
@@ -672,38 +636,6 @@ final class DailyBriefStore: ObservableObject {
   private func endVisit() {
     guard visit != nil else { return }
     self.visit = nil
-  }
-
-  /// Time only counts while Dayflow is in front, so a brief left open behind other
-  /// windows doesn't look like an hour of reading.
-  private func appActivityChanged(isActive: Bool) {
-    guard visit != nil else { return }
-    if isActive {
-      if visit!.activeSince == nil { visit!.activeSince = Date() }
-    } else if let since = visit!.activeSince {
-      visit!.activeSeconds += Date().timeIntervalSince(since)
-      visit!.activeSince = nil
-    }
-  }
-
-  private func observeAppActivity() {
-    let center = NotificationCenter.default
-    center.addObserver(
-      forName: NSApplication.didBecomeActiveNotification, object: nil, queue: .main
-    ) { _ in
-      MainActor.assumeIsolated { DailyBriefStore.shared.appActivityChanged(isActive: true) }
-    }
-    center.addObserver(
-      forName: NSApplication.didResignActiveNotification, object: nil, queue: .main
-    ) { _ in
-      MainActor.assumeIsolated { DailyBriefStore.shared.appActivityChanged(isActive: false) }
-    }
-    // Quitting with the brief open still ends the visit.
-    center.addObserver(
-      forName: NSApplication.willTerminateNotification, object: nil, queue: .main
-    ) { _ in
-      MainActor.assumeIsolated { DailyBriefStore.shared.endVisit() }
-    }
   }
 
   func dismissReadyNotice() {
@@ -776,44 +708,6 @@ final class DailyBriefStore: ObservableObject {
       feedbackEvents.removeFirst(feedbackEvents.count - 2000)
     }
     Self.write(feedbackEvents, to: Self.feedbackURL)
-
-    if visit != nil {
-      visit!.actionCount += 1
-    }
-  }
-
-  /// Facts about one item: where it sat in its section and, for
-  /// reading and news links, the site and the kind of picture it had. Never its title.
-  private func itemProperties(_ kind: DailyBriefSectionKind, _ title: String) -> [String: Any] {
-    guard let content = brief?.content else { return [:] }
-    let titles = DailyBriefSectionItems.titles(kind, in: content)
-    var properties: [String: Any] = ["item_count": titles.count]
-    if let index = titles.firstIndex(of: title) {
-      properties["position"] = index + 1
-    }
-
-    switch kind {
-    case .relatedReading:
-      guard let item = content.relatedReading?.first(where: { $0.title == title }) else { break }
-      properties["picture"] = Self.pictureKind(item.imageFile, item.imageIsTitleCard)
-      properties["has_hook"] = item.hook != nil
-      if let minutes = item.minutes { properties["minutes"] = minutes }
-      if let host = URL(string: item.url)?.host { properties["source_domain"] = host }
-    case .industryNews:
-      guard let item = content.industryNews?.first(where: { $0.headline == title }) else { break }
-      properties["picture"] = Self.pictureKind(item.imageFile, item.imageIsTitleCard)
-      if let host = URL(string: item.url)?.host { properties["source_domain"] = host }
-    default:
-      break
-    }
-    return properties
-  }
-
-  /// "photo" for a picture without words, "title_card" for a headline set on a
-  /// background, "none" when the page had no usable picture.
-  private static func pictureKind(_ file: String?, _ isTitleCard: Bool?) -> String {
-    guard file != nil else { return "none" }
-    return isTitleCard == true ? "title_card" : "photo"
   }
 
   // MARK: - Docket hand-off

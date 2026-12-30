@@ -545,7 +545,7 @@ struct ActivityCard: View {
     let isWaiting = providerSignIn.state == .waiting(provider)
     let name = ProviderSignIn.displayName(for: provider)
     return Button(action: {
-      providerSignIn.start(provider, source: "timeline_card")
+      providerSignIn.start(provider)
       // Nothing opened because the tool isn't on this Mac, so show the card that says so.
       if providerSignIn.toolIsMissing { providerProblems.showCardAgain() }
     }) {

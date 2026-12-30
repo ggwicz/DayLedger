@@ -602,7 +602,6 @@ struct VideoPlayerModal: View {
   @State private var controlsTimer: Timer?
   @State private var keyMonitor: Any?
   @State private var isHoveringVideo = false
-  @State private var didStartPlay = false
 
   var body: some View {
     VStack(spacing: 0) {
@@ -779,13 +778,6 @@ struct VideoPlayerModal: View {
       if let monitor = keyMonitor {
         NSEvent.removeMonitor(monitor)
         keyMonitor = nil
-      }
-    }
-    .onChange(of: viewModel.isPlaying) { _, playing in
-      if playing {
-        if !didStartPlay {
-          didStartPlay = true
-        }
       }
     }
   }

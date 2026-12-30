@@ -89,10 +89,7 @@ extension ClaudeProvider {
         do {
           let segments = try validatedClaudeSegments(
             from: currentRun,
-            durationSeconds: durationSeconds,
-            batchId: batchId,
-            model: model,
-            attempt: attempt
+            durationSeconds: durationSeconds
           )
           let observations = observations(
             from: segments,
@@ -177,10 +174,7 @@ extension ClaudeProvider {
 
   private func validatedClaudeSegments(
     from run: ChatCLIRunResult,
-    durationSeconds: Int,
-    batchId: Int64?,
-    model: String,
-    attempt: Int
+    durationSeconds: Int
   ) throws -> [SegmentMergeResponse.Segment] {
     let segments = try parseSegments(from: run.stdout, stderr: run.stderr)
     if let validationError = validateSegments(segments, duration: TimeInterval(durationSeconds)) {

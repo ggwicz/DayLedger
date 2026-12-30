@@ -23,15 +23,6 @@ enum PauseDuration: Equatable {
     }
   }
 
-  var analyticsValue: String {
-    switch self {
-    // Same value an hour sent before pause lengths became customizable.
-    case .timed(minutes: 60): return "1_hour"
-    case .timed(let minutes): return "\(minutes)_mins"
-    case .indefinite: return "indefinite"
-    }
-  }
-
   /// Short label for chips and menu segments, e.g. "15m", "1h", "1h 30m".
   var shortLabel: String {
     switch self {
@@ -65,19 +56,6 @@ enum PausePresets {
   }
 }
 
-enum PauseSource: String {
-  case menuBar = "menu_bar"
-  case mainApp = "main_app"
-  case deeplink = "deeplink"
-}
-
-enum ResumeSource: String {
-  case userClickedMenuBar = "user_menu_bar"
-  case userClickedMainApp = "user_main_app"
-  case timerExpired = "timer_expired"
-  case wakeFromSleep = "wake_from_sleep"
-}
-
 @MainActor
 final class PauseManager: ObservableObject {
   static let shared = PauseManager()
@@ -87,9 +65,6 @@ final class PauseManager: ObservableObject {
 
   /// True if user selected indefinite pause (∞). Separate from timed pause.
   @Published private(set) var isPausedIndefinitely: Bool = false
-
-  /// The duration that was selected
-  private var currentPauseDuration: PauseDuration?
 
   /// Convenience: true if any kind of user-initiated pause is active
   var isPaused: Bool {
@@ -123,18 +98,13 @@ final class PauseManager: ObservableObject {
     stopTimer()
     pauseEndTime = nil
     isPausedIndefinitely = false
-    currentPauseDuration = nil
   }
 
-  /// Pause recording for a specific duration from a specific source.
+  /// Pause recording for a specific duration.
   /// - Parameters:
   ///   - duration: The pause duration (15 mins, 30 mins, 1 hour, or indefinite)
-  ///   - source: Where the pause was initiated from (menu bar, main app, etc.)
-  func pause(for duration: PauseDuration, source: PauseSource) {
+  func pause(for duration: PauseDuration) {
     clearPauseState()
-
-    // Store the selected duration
-    currentPauseDuration = duration
 
     if let interval = duration.timeInterval {
       // Timed pause
@@ -154,9 +124,8 @@ final class PauseManager: ObservableObject {
     )
   }
 
-  /// Resume recording immediately from a specific source.
-  /// - Parameter source: What triggered the resume
-  func resume(source: ResumeSource) {
+  /// Resume recording immediately.
+  func resume() {
     clearPauseState()
 
     // Start recording
@@ -198,7 +167,7 @@ final class PauseManager: ObservableObject {
     guard let end = pauseEndTime else { return }
 
     if Date() >= end {
-      resume(source: .timerExpired)
+      resume()
     }
   }
 
@@ -220,7 +189,7 @@ final class PauseManager: ObservableObject {
     // If we were on a timed pause and it has now expired, auto-resume
     // This handles the case where computer slept past the pause end time
     if let end = pauseEndTime, Date() >= end {
-      resume(source: .wakeFromSleep)
+      resume()
     }
     // If paused indefinitely, stay paused (no action needed)
   }

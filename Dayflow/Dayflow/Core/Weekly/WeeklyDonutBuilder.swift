@@ -17,18 +17,6 @@ struct WeeklyDonutSnapshot: Sendable {
     totalMinutes: 0,
     footerLabel: "Heart"
   )
-
-  static let figmaPreview = WeeklyDonutSnapshot(
-    items: [
-      WeeklyDonutItem(id: "research", name: "Research", colorHex: "93BCFF", minutes: 618),
-      WeeklyDonutItem(id: "design", name: "Design", colorHex: "DE9DFC", minutes: 618),
-      WeeklyDonutItem(id: "alignment", name: "Alignment", colorHex: "6CDACD", minutes: 618),
-      WeeklyDonutItem(id: "testing", name: "Testing", colorHex: "FFA189", minutes: 618),
-      WeeklyDonutItem(id: "general", name: "General", colorHex: "BFB6AE", minutes: 621),
-    ],
-    totalMinutes: 2573,
-    footerLabel: "Heart"
-  )
 }
 
 enum WeeklyDonutBuilder {

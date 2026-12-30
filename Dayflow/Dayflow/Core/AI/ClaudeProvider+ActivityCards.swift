@@ -87,10 +87,7 @@ extension ClaudeProvider {
             requiresSingleCard: generationPlan.requiresSingleCard,
             expectedStartTime: generationPlan.expectedStartTime,
             expectedEndTime: generationPlan.expectedEndTime,
-            allowsSingleShortCard: generationPlan.allowsSingleShortCard,
-            batchId: batchId,
-            model: model,
-            attempt: attempt
+            allowsSingleShortCard: generationPlan.allowsSingleShortCard
           )
         } catch {
           guard currentAttempt < maxAttempts else { throw error }
@@ -161,10 +158,7 @@ extension ClaudeProvider {
     requiresSingleCard: Bool,
     expectedStartTime: String?,
     expectedEndTime: String?,
-    allowsSingleShortCard: Bool,
-    batchId: Int64?,
-    model: String,
-    attempt: Int
+    allowsSingleShortCard: Bool
   ) throws -> [ActivityCardData] {
     let parsedCards = try parseCards(from: run.stdout, stderr: run.stderr)
     guard !parsedCards.isEmpty else { throw ClaudeCardGenerationError.empty }

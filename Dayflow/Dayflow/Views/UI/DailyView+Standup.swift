@@ -304,12 +304,9 @@ extension DailyView {
         return
       }
 
-      let observations: [Observation] = []
-      let priorEntries: [DailyStandupEntry] = []
-
       print(
         "[Daily] Regenerate payload run_id=\(regenerateRunId) day=\(dayString) "
-          + "cards=\(cards.count) observations=\(observations.count) prior_daily=\(priorEntries.count) input_mode=cards_only"
+          + "cards=\(cards.count) observations=0 prior_daily=0 input_mode=cards_only"
       )
 
       do {
@@ -317,8 +314,6 @@ extension DailyView {
           targetDayString: storageDayString,
           sourceDayString: dayString,
           cards: cards,
-          observations: observations,
-          priorEntries: priorEntries,
           highlightsTitle: currentHighlightsTitle,
           tasksTitle: currentTasksTitle,
           blockersTitle: currentBlockersTitle
@@ -348,7 +343,7 @@ extension DailyView {
           .split(whereSeparator: \.isNewline)
           .count
         print(
-          "[Daily] Regenerate succeeded run_id=\(regenerateRunId) day=\(dayString) cards=\(cards.count) observations=\(observations.count) highlights=\(regeneratedDraft.highlights.count) tasks=\(regeneratedDraft.tasks.count) blockers=\(blockersCount) latency_ms=\(latencyMs)"
+          "[Daily] Regenerate succeeded run_id=\(regenerateRunId) day=\(dayString) cards=\(cards.count) observations=0 highlights=\(regeneratedDraft.highlights.count) tasks=\(regeneratedDraft.tasks.count) blockers=\(blockersCount) latency_ms=\(latencyMs)"
         )
 
         let shouldApplyVisibleResult = await MainActor.run {

@@ -572,7 +572,7 @@ struct CanvasTimelineDataView: View {
     case .active:
       return
     case .pausedTimed, .pausedIndefinite:
-      PauseManager.shared.resume(source: .userClickedMainApp)
+      PauseManager.shared.resume()
     case .stopped:
       RecordingControl.start()
     }

@@ -3,12 +3,6 @@ import Foundation
 enum CodexPromptPreferences {
   private static let overridesKey = "chatGPTPromptOverrides"
 
-  static func hasStoredOverrides(
-    in defaults: UserDefaults = .standard
-  ) -> Bool {
-    defaults.object(forKey: overridesKey) != nil
-  }
-
   static func load(
     from defaults: UserDefaults = .standard
   ) -> ActivityCardPromptOverrides {

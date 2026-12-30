@@ -47,7 +47,6 @@ struct DaySummaryView: View {
   @State private var distractionCategoryIDs: Set<UUID> = []
   @State private var isEditingDistractionCategories = false
   @State private var dayGoalPlan: DayGoalPlan?
-  @State private var hasExplicitDayGoalPlan = false
   @State private var explicitYesterdayGoalPlan: DayGoalPlan?
   @State private var yesterdayGoalReview: DayGoalReviewSnapshot?
   @State private var goalSetupReferenceStats = DayGoalSetupReferenceStats.empty
@@ -235,7 +234,6 @@ struct DaySummaryView: View {
     dataLoadTask = Task.detached(priority: .userInitiated) {
       // Use timeline display date to handle 4 AM boundary
       let cards = storageManager.fetchTimelineCards(forDay: dayString)
-      let explicitPlanForDay = storageManager.fetchDayGoalPlan(forDay: dayString) != nil
       let plan = DaySummaryStats.carriedForwardGoalPlan(
         day: dayString,
         storageManager: storageManager,
@@ -293,7 +291,6 @@ struct DaySummaryView: View {
 
         self.timelineCards = cards
         self.applyGoalPlan(plan)
-        self.hasExplicitDayGoalPlan = explicitPlanForDay
         self.cardsWithDurations = precomputed
         self.cachedCategoryDurations = catDurations
         self.cachedTotalCapturedTime = totalCaptured
@@ -364,7 +361,7 @@ struct DaySummaryView: View {
       showsDisabledState: effectiveGoalPlan.isSkipped,
       recordingControlMode: recordingControlMode,
       onSetGoals: {
-        presentGoalFlow(source: "right_panel_set_goals")
+        presentGoalFlow()
       }
     )
     .frame(height: Design.targetsHeight)
@@ -376,10 +373,7 @@ struct DaySummaryView: View {
       != timelineDayInfo.dayString
   }
 
-  private func presentGoalFlow(
-    initialScreen: DayGoalFlowInitialScreen? = nil,
-    source: String
-  ) {
+  private func presentGoalFlow(initialScreen: DayGoalFlowInitialScreen? = nil) {
     guard let onShowGoalFlow else { return }
 
     let resolvedInitialScreen = initialScreen ?? (canShowYesterdayGoalReview ? .review : .setup)
@@ -402,9 +396,7 @@ struct DaySummaryView: View {
         setupReferenceStats: goalSetupReferenceStats,
         initialScreen: resolvedInitialScreen,
         onSkip: skipGoalPlan,
-        onConfirm: confirmGoalPlan,
-        onSetupStarted: {},
-        onCategoryToggled: { kind, action, draft in }
+        onConfirm: confirmGoalPlan
       )
     )
     markYesterdayGoalReviewShownIfNeeded(initialScreen: resolvedInitialScreen)
@@ -425,7 +417,7 @@ struct DaySummaryView: View {
     handledGoalPromptDay = goalPromptDay
     let initialScreen: DayGoalFlowInitialScreen =
       canShowYesterdayGoalReview ? .review : .setup
-    presentGoalFlow(initialScreen: initialScreen, source: "daily_prompt")
+    presentGoalFlow(initialScreen: initialScreen)
     onGoalPromptHandled?(goalPromptDay)
   }
 
@@ -583,41 +575,27 @@ struct DaySummaryView: View {
   private func toggleFocusCategory(_ category: TimelineCategory) {
     var plan = effectiveGoalPlan
     let categoryID = category.id.uuidString
-    let action: String
     if plan.focusCategories.contains(where: { $0.categoryID == categoryID }) {
       plan.focusCategories.removeAll { $0.categoryID == categoryID }
-      action = "removed"
     } else {
       plan.focusCategories.append(
         DayGoalCategorySnapshot(category: category, sortOrder: plan.focusCategories.count)
       )
-      action = "added"
     }
-    saveGoalPlan(
-      plan,
-      updateSource: "right_panel",
-      updateKind: "focus_category_\(action)"
-    )
+    saveGoalPlan(plan)
   }
 
   private func toggleDistractionCategory(_ category: TimelineCategory) {
     var plan = effectiveGoalPlan
     let categoryID = category.id.uuidString
-    let action: String
     if plan.distractionCategories.contains(where: { $0.categoryID == categoryID }) {
       plan.distractionCategories.removeAll { $0.categoryID == categoryID }
-      action = "removed"
     } else {
       plan.distractionCategories.append(
         DayGoalCategorySnapshot(category: category, sortOrder: plan.distractionCategories.count)
       )
-      action = "added"
     }
-    saveGoalPlan(
-      plan,
-      updateSource: "right_panel",
-      updateKind: "distraction_category_\(action)"
-    )
+    saveGoalPlan(plan)
   }
 
   private func applyGoalPlan(_ plan: DayGoalPlan) {
@@ -630,27 +608,18 @@ struct DaySummaryView: View {
   }
 
   private func confirmGoalPlan(_ plan: DayGoalPlan) {
-    saveGoalPlan(plan, updateSource: "goal_flow", updateKind: "confirmed")
+    saveGoalPlan(plan)
   }
 
-  @discardableResult
-  private func saveGoalPlan(
-    _ plan: DayGoalPlan,
-    updateSource: String,
-    updateKind: String
-  ) -> (plan: DayGoalPlan, hadExistingPlan: Bool) {
+  private func saveGoalPlan(_ plan: DayGoalPlan) {
     let normalized = normalizedPlan(plan)
-    let hadExistingPlan = hasExplicitDayGoalPlan
     applyGoalPlan(normalized)
-    hasExplicitDayGoalPlan = true
     recomputeCachedStatsForCategoryChange()
 
     let storageManager = storageManager
     Task.detached(priority: .utility) {
       storageManager.saveDayGoalPlan(normalized)
     }
-
-    return (normalized, hadExistingPlan)
   }
 
   private func skipGoalPlan() {
@@ -661,7 +630,7 @@ struct DaySummaryView: View {
     }
     skipped.updatedAt = now
     skipped.isSkipped = true
-    saveGoalPlan(skipped, updateSource: "goal_flow", updateKind: "skipped")
+    saveGoalPlan(skipped)
   }
 
   private func normalizedPlan(_ plan: DayGoalPlan) -> DayGoalPlan {
@@ -685,23 +654,6 @@ struct DaySummaryView: View {
       )
     }
     return copy
-  }
-
-  private func goalAnalyticsPayload(
-    for plan: DayGoalPlan,
-    source: String,
-    hadExistingPlan: Bool
-  ) -> [String: Any] {
-    [
-      "target_day": plan.day,
-      "source": source,
-      "focus_target_minutes": plan.focusTargetMinutes,
-      "distraction_limit_minutes": plan.distractionLimitMinutes,
-      "focus_category_count": plan.focusCategories.count,
-      "distraction_category_count": plan.distractionCategories.count,
-      "is_skipped": plan.isSkipped,
-      "had_existing_plan": hadExistingPlan,
-    ]
   }
 
   private func resolveSnapshot(_ snapshot: DayGoalCategorySnapshot) -> DayGoalCategorySnapshot {

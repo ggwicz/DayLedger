@@ -28,7 +28,7 @@ final class ClaudeInstaller: ObservableObject {
 
   private init() {}
 
-  func install(source: String) {
+  func install() {
     guard state != .installing else { return }
     state = .installing
 
@@ -45,7 +45,6 @@ final class ClaudeInstaller: ObservableObject {
 
   private struct Result {
     let succeeded: Bool
-    let reason: String?
   }
 
   private nonisolated static func runInstaller() async -> Result {
@@ -53,11 +52,11 @@ final class ClaudeInstaller: ObservableObject {
     do {
       let (data, response) = try await URLSession.shared.data(from: scriptURL)
       guard (response as? HTTPURLResponse)?.statusCode == 200, !data.isEmpty else {
-        return Result(succeeded: false, reason: "script_download_failed")
+        return Result(succeeded: false)
       }
       script = data
     } catch {
-      return Result(succeeded: false, reason: "script_download_failed")
+      return Result(succeeded: false)
     }
 
     let scriptFile = FileManager.default.temporaryDirectory
@@ -65,7 +64,7 @@ final class ClaudeInstaller: ObservableObject {
     do {
       try script.write(to: scriptFile)
     } catch {
-      return Result(succeeded: false, reason: "script_write_failed")
+      return Result(succeeded: false)
     }
     defer { try? FileManager.default.removeItem(at: scriptFile) }
 
@@ -80,7 +79,7 @@ final class ClaudeInstaller: ObservableObject {
         do {
           try process.run()
         } catch {
-          continuation.resume(returning: Result(succeeded: false, reason: "launch_failed"))
+          continuation.resume(returning: Result(succeeded: false))
           return
         }
 
@@ -90,7 +89,7 @@ final class ClaudeInstaller: ObservableObject {
         }
         if process.isRunning {
           process.terminate()
-          continuation.resume(returning: Result(succeeded: false, reason: "timed_out"))
+          continuation.resume(returning: Result(succeeded: false))
           return
         }
 
@@ -101,11 +100,9 @@ final class ClaudeInstaller: ObservableObject {
         let binary = FileManager.default.homeDirectoryForCurrentUser
           .appendingPathComponent(".local/bin/claude").path
         if process.terminationStatus == 0, FileManager.default.isExecutableFile(atPath: binary) {
-          continuation.resume(returning: Result(succeeded: true, reason: nil))
+          continuation.resume(returning: Result(succeeded: true))
         } else {
-          continuation.resume(
-            returning: Result(
-              succeeded: false, reason: "exit_\(process.terminationStatus)"))
+          continuation.resume(returning: Result(succeeded: false))
         }
       }
     }

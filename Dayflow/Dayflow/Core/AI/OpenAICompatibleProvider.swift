@@ -83,7 +83,6 @@ final class OpenAICompatibleProvider: ChatGPTTimelinePromptSupporting {
       callGroupId: callGroupId,
       attempt: attempt,
       provider: transport.localEngine,
-      providerID: transport.providerID.rawValue,
       model: request.model,
       operation: operation,
       requestMethod: urlRequest.httpMethod,

@@ -102,10 +102,7 @@ extension ClaudeProvider {
             from: currentRun,
             previousCards: previousCards,
             window: window,
-            categories: context.categories,
-            batchId: batchId,
-            model: model,
-            attempt: attempt
+            categories: context.categories
           )
         } catch {
           guard currentAttempt < Self.timelineMaxAttempts else { throw error }
@@ -259,10 +256,7 @@ extension ClaudeProvider {
     from run: ChatCLIRunResult,
     previousCards: [ActivityCardData],
     window: Observation,
-    categories: [LLMCategoryDescriptor],
-    batchId: Int64?,
-    model: String,
-    attempt: Int
+    categories: [LLMCategoryDescriptor]
   ) throws -> [ActivityCardData] {
     let parsedCards = try parseCards(from: run.stdout, stderr: run.stderr)
     // An outer boundary a minute or two off the window is moved onto it, not sent back.

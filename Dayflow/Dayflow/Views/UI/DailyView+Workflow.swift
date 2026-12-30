@@ -375,8 +375,7 @@ extension DailyView {
     let dayInfo = anchorDate.getDayInfoFor4AMBoundary()
     return DailyStandupDayInfo(
       dayString: dayInfo.dayString,
-      startOfDay: dayInfo.startOfDay,
-      endOfDay: dayInfo.endOfDay
+      startOfDay: dayInfo.startOfDay
     )
   }
   func resolveStandupSourceDay(for targetDay: DailyStandupDayInfo) -> DailyStandupDayInfo? {
@@ -404,8 +403,7 @@ extension DailyView {
 
     return DailyStandupDayInfo(
       dayString: candidate.dayString,
-      startOfDay: candidate.startOfDay,
-      endOfDay: candidate.endOfDay
+      startOfDay: candidate.startOfDay
     )
   }
   func shiftDate(by days: Int) {

@@ -165,7 +165,7 @@ final class StatusBarController: NSObject, NSMenuDelegate {
   private func pauseStripItem() -> NSMenuItem {
     let strip = StatusMenuPauseStrip(durations: PausePresets.durations) { [weak self] duration in
       self?.menu.cancelTracking()
-      PauseManager.shared.pause(for: duration, source: .menuBar)
+      PauseManager.shared.pause(for: duration)
     }
     let host = NSHostingView(rootView: strip)
     host.frame = NSRect(x: 0, y: 0, width: 220, height: StatusMenuPauseStrip.height)
@@ -185,7 +185,7 @@ final class StatusBarController: NSObject, NSMenuDelegate {
 
   @objc private func resumeRecording() {
     if PauseManager.shared.isPaused {
-      PauseManager.shared.resume(source: .userClickedMenuBar)
+      PauseManager.shared.resume()
     } else {
       RecordingControl.start()
     }
@@ -197,7 +197,7 @@ final class StatusBarController: NSObject, NSMenuDelegate {
     openDayflow()
     NotificationCenter.default.post(name: .navigateToTimeline, object: nil)
     if let provider = problem.signInProviderID {
-      ProviderSignIn.shared.start(provider, source: "menu_bar")
+      ProviderSignIn.shared.start(provider)
     }
     // If the main window is still opening, it picks the request up when it appears.
     ProviderProblemCenter.shared.showCardAgain()
@@ -209,7 +209,7 @@ final class StatusBarController: NSObject, NSMenuDelegate {
     guard let problem = ProviderProblemCenter.shared.problem,
       let backup = problem.backupOfferProviderID
     else { return }
-    let saved = ProviderProblemCenter.shared.acceptBackupOffer(backup, source: "menu_bar_offer")
+    let saved = ProviderProblemCenter.shared.acceptBackupOffer(backup)
     // Saving failed, so show the card, which can take the user to Settings.
     if !saved {
       openDayflow()

@@ -514,33 +514,7 @@ final class LLMService: LLMServicing {
     )
   }
 
-  private func fallbackProps(
-    operation: String,
-    batchId: Int64?,
-    primaryProviderID: LLMProviderID,
-    primaryProviderLabel: String,
-    backupProviderID: LLMProviderID,
-    backupProviderLabel: String,
-    error: Error
-  ) -> [String: Any] {
-    let nsError = error as NSError
-    return [
-      "operation": operation,
-      "batch_id": batchId as Any,
-      "primary_provider": primaryProviderID.analyticsName,
-      "primary_provider_id": primaryProviderID.rawValue,
-      "primary_provider_label": primaryProviderLabel,
-      "backup_provider": backupProviderID.analyticsName,
-      "backup_provider_id": backupProviderID.rawValue,
-      "backup_provider_label": backupProviderLabel,
-      "error_domain": nsError.domain,
-      "error_code": nsError.code,
-    ]
-  }
-
   private func executeWithProviderBackup<T>(
-    operation: String,
-    batchId: Int64?,
     primaryContext: TimelineProviderContext,
     activeContext: TimelineProviderContext,
     backupContext: TimelineProviderContext?,
@@ -568,52 +542,10 @@ final class LLMService: LLMServicing {
     }
   }
 
-  private func operationName(for step: LLMProcessingStep?) -> String {
-    switch step {
-    case .transcribing:
-      return "transcribe"
-    case .generatingCards:
-      return "generate_cards"
-    case .none:
-      return "unknown"
-    }
-  }
-
-  private func isRateLimitError(_ error: Error) -> Bool {
-    let nsError = error as NSError
-    if nsError.domain == "GeminiError" || nsError.domain == "GeminiProvider" {
-      if nsError.code == 429 || nsError.code == 403 {
-        return true
-      }
-      let message = nsError.localizedDescription.lowercased()
-      if message.contains("quota") || message.contains("rate limit")
-        || message.contains("too many requests")
-      {
-        return true
-      }
-    }
-
-    let message = error.localizedDescription.lowercased()
-    if message.contains("rate limit") || message.contains("too many requests")
-      || message.contains("quota exceeded") || message.contains("quota")
-      || message.contains("you've hit your")
-    {
-      return true
-    }
-
-    return false
-  }
-
   private func emitTimelineFailureToast(
     classification: TimelineFailureClassification,
-    operation: LLMProcessingStep?,
-    error: Error,
-    primaryProvider: String,
     primaryProviderLabel: String,
-    backupProvider: String?,
-    backupProviderLabel: String?,
-    backupConfigured: Bool,
-    batchId: Int64?
+    backupConfigured: Bool
   ) async {
     // Only interrupt the user for problems they have to fix themselves.
     // Everything else is retried automatically after the next success.
@@ -623,7 +555,6 @@ final class LLMService: LLMServicing {
     let backupOffer = await backupProviderToOffer(
       classification: classification, backupConfigured: backupConfigured)
 
-    let nsError = error as NSError
     let payload = TimelineFailureToastPayload(
       message: content.body,
       title: content.title,
@@ -631,18 +562,7 @@ final class LLMService: LLMServicing {
       steps: content.steps,
       command: content.command,
       waitingSeconds: failedRecordingSecondsInLastDay(),
-      destination: content.destination,
       failureKind: classification.kind.rawValue,
-      operation: operationName(for: operation),
-      primaryProvider: primaryProvider,
-      primaryProviderLabel: primaryProviderLabel,
-      backupProvider: backupProvider,
-      backupProviderLabel: backupProviderLabel,
-      backupConfigured: backupConfigured,
-      rateLimitDetected: isRateLimitError(error),
-      errorDomain: nsError.domain,
-      errorCode: nsError.code,
-      batchId: batchId,
       signInProvider: classification.signInProvider(
         fallbackProviderLabel: primaryProviderLabel)?.rawValue,
       backupOfferProvider: backupOffer?.rawValue
@@ -808,10 +728,8 @@ final class LLMService: LLMServicing {
         primaryProviderID: primaryProviderID,
         routing: routing
       )
-      let configuredBackupProviderName = configuredBackup?.analyticsName
       let configuredBackupProviderLabel = configuredBackup.map { providerLabel(for: $0) }
       var backupConfigured = false
-      var lastProcessingStep: LLMProcessingStep?
       // The primary provider's error once the batch has moved to the backup provider. If the
       // backup fails too, this is the error the user is told about.
       var primaryFailure: Error?
@@ -943,7 +861,6 @@ final class LLMService: LLMServicing {
         var oneStepCards: [ActivityCardData]?
         var rewriteSpan: Range<Int>?
         if let generateTimeline = activeContext.actions.generateTimeline {
-          lastProcessingStep = .generatingCards
           await MainActor.run {
             progressHandler?(.generatingCards)
           }
@@ -1031,7 +948,6 @@ final class LLMService: LLMServicing {
         if let oneStepCards {
           cards = oneStepCards
         } else {
-          lastProcessingStep = .transcribing
           await MainActor.run {
             progressHandler?(.transcribing)
           }
@@ -1040,8 +956,6 @@ final class LLMService: LLMServicing {
 
           // Transcribe screenshots using provider
           let transcribeResult = try await executeWithProviderBackup(
-            operation: "transcribe",
-            batchId: batchId,
             primaryContext: primaryContext,
             activeContext: activeContext,
             backupContext: backupContext,
@@ -1090,15 +1004,12 @@ final class LLMService: LLMServicing {
           let context = makeGenerationContext(batchObservations: observations)
           print("[DEBUG] LLMService loaded \(context.categories.count) categories")
 
-          lastProcessingStep = .generatingCards
           await MainActor.run {
             progressHandler?(.generatingCards)
           }
 
           // Generate activity cards using sliding window observations
           let cardsResult = try await executeWithProviderBackup(
-            operation: "generate_cards",
-            batchId: batchId,
             primaryContext: primaryContext,
             activeContext: activeContext,
             backupContext: backupContext,
@@ -1256,14 +1167,8 @@ final class LLMService: LLMServicing {
             // Keep the fix-it card up to date with how much is waiting.
             await emitTimelineFailureToast(
               classification: classification,
-              operation: lastProcessingStep,
-              error: heldError,
-              primaryProvider: primaryProviderID.analyticsName,
               primaryProviderLabel: primaryProviderLabel,
-              backupProvider: configuredBackupProviderName,
-              backupProviderLabel: configuredBackupProviderLabel,
-              backupConfigured: backupConfigured,
-              batchId: batchId
+              backupConfigured: backupConfigured
             )
           }
 
@@ -1335,14 +1240,8 @@ final class LLMService: LLMServicing {
 
         await emitTimelineFailureToast(
           classification: failureClassification,
-          operation: lastProcessingStep,
-          error: reportedError,
-          primaryProvider: primaryProviderID.analyticsName,
           primaryProviderLabel: reportedProviderLabel,
-          backupProvider: configuredBackupProviderName,
-          backupProviderLabel: configuredBackupProviderLabel,
-          backupConfigured: backupConfigured,
-          batchId: batchId
+          backupConfigured: backupConfigured
         )
 
         // Put a card over the failed time period. A provider that is down gets a waiting card,

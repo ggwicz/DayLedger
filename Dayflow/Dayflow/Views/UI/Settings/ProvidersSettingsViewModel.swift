@@ -546,7 +546,7 @@ final class ProvidersSettingsViewModel: ObservableObject {
     }
   }
 
-  func persistGeminiModelSelection(_ model: GeminiModel, source: String) {
+  func persistGeminiModelSelection(_ model: GeminiModel) {
     guard model != savedGeminiModel else { return }
     savedGeminiModel = model
     GeminiModelPreference(primary: model).save()
@@ -575,33 +575,6 @@ final class ProvidersSettingsViewModel: ObservableObject {
         summary: String(localized: "Private & offline • 16GB+ RAM • less intelligent")
       ),
     ]
-  }
-
-  func statusText(for providerId: LLMProviderID) -> String? {
-    guard currentProvider == providerId else { return nil }
-
-    switch providerId {
-    case .local:
-      let engineName: String
-      switch localEngine {
-      case .ollama: engineName = "Ollama"
-      case .lmstudio: engineName = "LM Studio"
-      case .custom: engineName = String(localized: "Custom")
-      }
-      let displayModel = localModelId.isEmpty ? String(localized: "qwen2.5vl:3b") : localModelId
-      let truncatedModel =
-        displayModel.count > 30 ? String(displayModel.prefix(27)) + "..." : displayModel
-      return String(localized: "\(engineName) - \(truncatedModel)")
-    case .gemini:
-      return selectedGeminiModel.displayName
-    case .chatGPT:
-      return cliStatusLabel(for: .chatGPT)
-    case .claude:
-      return cliStatusLabel(for: .claude)
-    case .openAICompatible:
-      return openAICompatibleModelID.isEmpty
-        ? String(localized: "OpenAI-compatible endpoint") : openAICompatibleModelID
-    }
   }
 
   func cliStatusLabel(for providerId: LLMProviderID) -> String {

@@ -275,13 +275,6 @@ enum StorageCategory {
   case recordings
   case timelapses
 
-  var analyticsKey: String {
-    switch self {
-    case .recordings: return "recordings"
-    case .timelapses: return "timelapses"
-    }
-  }
-
   var displayName: String {
     switch self {
     case .recordings: return String(localized: "Recordings")

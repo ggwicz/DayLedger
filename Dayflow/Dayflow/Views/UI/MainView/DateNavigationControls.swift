@@ -80,10 +80,6 @@ struct DateNavigationControls: View {
     }
   }
 
-  private func dayString(_ date: Date) -> String {
-    return cachedDayStringFormatter.string(from: date)
-  }
-
   private func calculateOptimalPillWidth() -> CGFloat {
     let sampleText = "Today, Sep 30"
     let nsFont = NSFont(name: "InstrumentSerif-Regular", size: 18) ?? NSFont.systemFont(ofSize: 18)

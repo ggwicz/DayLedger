@@ -125,30 +125,6 @@ extension StorageManager {
     }
   }
 
-  func fetchObservations(startTs: Int, endTs: Int) -> [Observation] {
-    (try? db.read { db in
-      try Row.fetchAll(
-        db,
-        sql: """
-              SELECT * FROM observations 
-              WHERE start_ts >= ? AND end_ts <= ?
-              ORDER BY start_ts ASC
-          """, arguments: [startTs, endTs]
-      ).map { row in
-        Observation(
-          id: row["id"],
-          batchId: row["batch_id"],
-          startTs: row["start_ts"],
-          endTs: row["end_ts"],
-          observation: row["observation"],
-          metadata: row["metadata"],
-          llmModel: row["llm_model"],
-          createdAt: row["created_at"]
-        )
-      }
-    }) ?? []
-  }
-
   func getTimestampsForVideoFiles(paths: [String]) -> [String: (startTs: Int, endTs: Int)] {
     guard !paths.isEmpty else { return [:] }
     var out: [String: (Int, Int)] = [:]

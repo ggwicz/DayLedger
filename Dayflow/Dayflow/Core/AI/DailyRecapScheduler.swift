@@ -15,7 +15,6 @@ final class DailyRecapScheduler: @unchecked Sendable {
 
   private let checkInterval: TimeInterval = 5 * 60
   private let sourceLookbackWindowDays = 3
-  private let priorStandupHistoryLimit = 3
 
   private init() {}
 
@@ -37,7 +36,7 @@ final class DailyRecapScheduler: @unchecked Sendable {
     let timer = DispatchSource.makeTimerSource(queue: queue)
     timer.schedule(deadline: .now() + checkInterval, repeating: checkInterval)
     timer.setEventHandler { [weak self] in
-      self?.triggerCheckOnQueue(reason: "interval")
+      self?.triggerCheckOnQueue()
       // The Daily brief rides the same 5-minute tick, so a Mac left open
       // overnight still builds the brief once the new day starts at 4am.
       Task { @MainActor in
@@ -47,7 +46,7 @@ final class DailyRecapScheduler: @unchecked Sendable {
     timer.resume()
     self.timer = timer
 
-    triggerCheckOnQueue(reason: "startup")
+    triggerCheckOnQueue()
   }
 
   private func stopOnQueue() {
@@ -57,18 +56,18 @@ final class DailyRecapScheduler: @unchecked Sendable {
     // An in-flight check still owns this flag until its defer runs.
   }
 
-  private func triggerCheckOnQueue(reason: String) {
+  private func triggerCheckOnQueue() {
     guard !isRunningCheck else {
       return
     }
 
     isRunningCheck = true
     Task.detached(priority: .utility) { [weak self] in
-      await self?.runCheck(reason: reason)
+      await self?.runCheck()
     }
   }
 
-  private func runCheck(reason: String) async {
+  private func runCheck() async {
     defer {
       queue.async { [weak self] in
         self?.isRunningCheck = false
@@ -91,7 +90,7 @@ final class DailyRecapScheduler: @unchecked Sendable {
 
     let minimumActivityMinutes = 180
     guard
-      let sourceDay = recapSourceDay(
+      let sourceDayString = recapSourceDay(
         before: currentDay.startOfDay,
         targetDayString: targetDay,
         minimumActivityMinutes: minimumActivityMinutes
@@ -100,7 +99,6 @@ final class DailyRecapScheduler: @unchecked Sendable {
       return
     }
 
-    let sourceDayString = sourceDay.dayString
     let selectedProvider = DailyRecapGenerator.shared.selectedProvider()
     let providerAvailability =
       DailyRecapGenerator.shared.availabilitySnapshot()[selectedProvider]
@@ -123,16 +121,12 @@ final class DailyRecapScheduler: @unchecked Sendable {
     }
 
     let cards = StorageManager.shared.fetchTimelineCards(forDay: sourceDayString)
-    let observations: [Observation] = []
-    let priorEntries: [DailyStandupEntry] = []
 
     do {
       let context = DailyRecapGenerationContext(
         targetDayString: targetDay,
         sourceDayString: sourceDayString,
         cards: cards,
-        observations: observations,
-        priorEntries: priorEntries,
         highlightsTitle: "Yesterday's highlights",
         tasksTitle: "Today's tasks",
         blockersTitle: "Blockers"
@@ -157,7 +151,7 @@ final class DailyRecapScheduler: @unchecked Sendable {
     before targetStart: Date,
     targetDayString: String,
     minimumActivityMinutes: Int
-  ) -> (dayString: String, startOfDay: Date, endOfDay: Date)? {
+  ) -> String? {
     let consumedSourceDays = DailyRecapSourceDayResolver.consumedSourceDays(
       from: StorageManager.shared.fetchAllDailyStandups(excludingDay: targetDayString)
     )
@@ -179,11 +173,7 @@ final class DailyRecapScheduler: @unchecked Sendable {
       return nil
     }
 
-    return (
-      dayString: candidate.dayString,
-      startOfDay: candidate.startOfDay,
-      endOfDay: candidate.endOfDay
-    )
+    return candidate.dayString
   }
 
   private static func makeCardsText(day: String, cards: [TimelineCard]) -> String {
@@ -299,42 +289,4 @@ final class DailyRecapScheduler: @unchecked Sendable {
     let trimmedSummary = card.summary.trimmingCharacters(in: .whitespacesAndNewlines)
     return trimmedSummary.isEmpty ? nil : trimmedSummary
   }
-
-  private static func normalizedUniqueLines(from values: [String]) -> [String] {
-    var seen: Set<String> = []
-    return values.compactMap { raw in
-      let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
-      guard !trimmed.isEmpty else { return nil }
-      guard seen.insert(trimmed).inserted else { return nil }
-      return trimmed
-    }
-  }
-
-  private static func normalizedBlockersText(from values: [String]) -> String {
-    values
-      .compactMap { value -> String? in
-        let trimmed = value.trimmingCharacters(in: .whitespacesAndNewlines)
-        return trimmed.isEmpty ? nil : trimmed
-      }
-      .joined(separator: "\n")
-  }
-}
-
-private struct PersistedDailyBulletItem: Codable {
-  let id: UUID
-  let text: String
-
-  init(text: String) {
-    self.id = UUID()
-    self.text = text
-  }
-}
-
-private struct PersistedDailyStandupDraft: Codable {
-  let highlightsTitle: String
-  let highlights: [PersistedDailyBulletItem]
-  let tasksTitle: String
-  let tasks: [PersistedDailyBulletItem]
-  let blockersTitle: String
-  let blockersBody: String
 }

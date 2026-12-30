@@ -93,11 +93,6 @@ struct MainView: View {
   var rateSummaryFooterInset: CGFloat {
     selectedActivity == nil ? 0 : rateSummaryFooterHeight
   }
-  let iso8601Formatter: ISO8601DateFormatter = {
-    let formatter = ISO8601DateFormatter()
-    formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
-    return formatter
-  }()
 
   init(goalFlowPresentation: Binding<DayGoalFlowPresentation?> = .constant(nil)) {
     _goalFlowPresentation = goalFlowPresentation
@@ -113,7 +108,7 @@ struct MainView: View {
           setSelectedDate(dayDate)
         }
         if wasAlreadyOnDaily {
-          consumePendingDailyRecapOpenIfNeeded(source: "daily_notification_navigation")
+          consumePendingDailyRecapOpenIfNeeded()
         }
         withAnimation(.spring(response: 0.35, dampingFraction: 0.9)) {
           selectedIcon = .daily
@@ -129,7 +124,7 @@ struct MainView: View {
   }
 
   @discardableResult
-  func consumePendingDailyRecapOpenIfNeeded(source: String) -> Bool {
+  func consumePendingDailyRecapOpenIfNeeded() -> Bool {
     guard NotificationBadgeManager.shared.consumePendingDailyRecapContext() != nil else {
       return false
     }

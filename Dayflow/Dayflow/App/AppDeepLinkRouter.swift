@@ -27,7 +27,7 @@ final class AppDeepLinkRouter {
       return false
     }
 
-    perform(action, url: url)
+    perform(action)
     return true
   }
 
@@ -60,7 +60,7 @@ final class AppDeepLinkRouter {
     return Action(identifier: identifier)
   }
 
-  private func perform(_ action: Action, url: URL) {
+  private func perform(_ action: Action) {
     switch action {
     case .startRecording:
       startRecording()

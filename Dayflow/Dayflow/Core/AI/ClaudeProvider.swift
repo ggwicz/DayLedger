@@ -1,7 +1,6 @@
 import Foundation
 
 final class ClaudeProvider: AgentCLISupporting {
-  let providerID: LLMProviderID = .claude
   var cliTool: ChatCLITool { .claude }
   let runner = ChatCLIProcessRunner()
   let config = ChatCLIConfigManager.shared

@@ -116,8 +116,6 @@ final class ProviderHoldStore: @unchecked Sendable {
   }
 
   /// Starts a hold, or pushes the next attempt further out when the provider failed again.
-  /// Returns true when the hold is new.
-  @discardableResult
   func recordFailure(
     provider: LLMProviderID,
     kind: TimelineFailureKind,
@@ -125,7 +123,7 @@ final class ProviderHoldStore: @unchecked Sendable {
     setupSignature: String,
     providerName: String? = nil,
     now: Date = Date()
-  ) -> Bool {
+  ) {
     lock.lock()
     defer { lock.unlock() }
     let previous = holds[provider]
@@ -140,15 +138,12 @@ final class ProviderHoldStore: @unchecked Sendable {
       setupSignature: setupSignature,
       providerName: providerName
     )
-    return previous == nil
   }
 
-  /// Returns true when there was a hold to lift.
-  @discardableResult
-  func clear(_ provider: LLMProviderID) -> Bool {
+  func clear(_ provider: LLMProviderID) {
     lock.lock()
     defer { lock.unlock() }
-    return holds.removeValue(forKey: provider) != nil
+    holds.removeValue(forKey: provider)
   }
 
   /// Returns true when there was any hold to lift.

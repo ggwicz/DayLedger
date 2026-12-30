@@ -46,10 +46,6 @@ final class OllamaProvider {
     return UserDefaults.standard.string(forKey: "llmLocalEngine") ?? "ollama"
   }
 
-  var providerID: LLMProviderID {
-    injectedRuntimeConfiguration == nil ? .local : .openAICompatible
-  }
-
   var authorizationBearerToken: String? {
     if let injectedRuntimeConfiguration {
       return injectedRuntimeConfiguration.bearerToken

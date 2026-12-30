@@ -525,7 +525,7 @@ struct ClaudeOneClickSetupCard: View {
           ? String(localized: "Try again") : String(localized: "Install Claude Code"),
         systemImage: "arrow.down.circle.fill"
       ) {
-        installer.install(source: "onboarding_setup")
+        installer.install()
       }
       if phase == .installFailed {
         Button(String(localized: "Install it myself")) { onInstallManually() }
@@ -544,7 +544,7 @@ struct ClaudeOneClickSetupCard: View {
           ? String(localized: "Try again") : String(localized: "Sign in with Claude"),
         systemImage: "person.crop.circle.fill"
       ) {
-        signIn.start(.claude, source: "onboarding_setup")
+        signIn.start(.claude)
       }
     case .installing, .checking:
       ProgressView()
@@ -554,7 +554,7 @@ struct ClaudeOneClickSetupCard: View {
       HStack(spacing: 12) {
         ProgressView().scaleEffect(0.7).frame(width: 20, height: 20)
         Button(String(localized: "Browser didn't open? Try again")) {
-          signIn.start(.claude, source: "onboarding_setup_retry")
+          signIn.start(.claude)
         }
         .buttonStyle(.plain)
         .font(.custom("Figtree", size: 13))

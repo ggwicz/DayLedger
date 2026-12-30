@@ -36,7 +36,6 @@ struct DailyView: View {
   @State var providerAvailability: [DailyRecapProvider: DailyRecapProviderAvailability] =
     [:]
 
-  let priorStandupHistoryLimit = 3
   static let maxDateTitleWidth: CGFloat = {
     let referenceText = "Wednesday, September 30"
     let font = NSFont(name: "InstrumentSerif-Regular", size: 26) ?? NSFont.systemFont(ofSize: 26)

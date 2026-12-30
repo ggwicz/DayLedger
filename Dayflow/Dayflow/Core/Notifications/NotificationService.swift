@@ -82,7 +82,7 @@ final class NotificationService: NSObject, ObservableObject {
       $0.isVisible && !$0.isMiniaturized && $0.canBecomeMain
     }
     guard !(NSApp.isActive && windowIsOnScreen) else {
-      noteProviderProblemNotificationSkipped(payload, reason: "app_in_front", day: logicalDay)
+      noteProviderProblemNotificationSkipped(payload, day: logicalDay)
       return
     }
 
@@ -93,8 +93,7 @@ final class NotificationService: NSObject, ObservableObject {
         status = await authorizationStatus()
       }
       guard Self.canScheduleNotifications(for: status) else {
-        noteProviderProblemNotificationSkipped(
-          payload, reason: "permission_\(Self.authorizationStatusName(status))", day: logicalDay)
+        noteProviderProblemNotificationSkipped(payload, day: logicalDay)
         return
       }
 
@@ -133,9 +132,9 @@ final class NotificationService: NSObject, ObservableObject {
     }
   }
 
-  /// Records why a provider problem notification was not sent, once a day per kind of problem.
+  /// Records that a provider problem notification was not sent, once a day per kind of problem.
   private func noteProviderProblemNotificationSkipped(
-    _ payload: TimelineFailureToastPayload, reason: String, day: String
+    _ payload: TimelineFailureToastPayload, day: String
   ) {
     var skippedDayByKind =
       UserDefaults.standard.dictionary(forKey: Self.providerProblemLastSkippedDayByKindKey)
@@ -392,7 +391,7 @@ extension NotificationService: UNUserNotificationCenterDelegate {
           actionIdentifier == providerProblemSignInAction
           || actionIdentifier == UNNotificationDefaultActionIdentifier
         if wantsSignIn, let signInProvider {
-          ProviderSignIn.shared.start(signInProvider, source: "notification")
+          ProviderSignIn.shared.start(signInProvider)
         }
         // If the main window is still opening, it picks the request up when it appears.
         ProviderProblemCenter.shared.showCardAgain()

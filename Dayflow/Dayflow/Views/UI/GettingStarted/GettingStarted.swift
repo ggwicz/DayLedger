@@ -12,7 +12,6 @@
 //  them back when there is something to see.
 //
 
-import AppKit
 import Foundation
 
 enum GettingStarted {
@@ -85,10 +84,5 @@ enum GettingStarted {
     defaults.set(true, forKey: Keys.firstCardsReady)
 
     NotificationService.shared.notifyFirstCardsReady()
-  }
-
-  static var minutesSinceStart: Int {
-    guard let startedAt else { return -1 }
-    return Int(Date().timeIntervalSince(startedAt) / 60)
   }
 }

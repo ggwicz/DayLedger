@@ -16,7 +16,6 @@ struct OnboardingFlow: View {
   @AppStorage("onboardingSelectedProviderID") private var selectedProviderIDRawValue =
     LLMProviderID.gemini.rawValue
   @EnvironmentObject private var categoryStore: CategoryStore
-  @State private var flowID = UUID().uuidString.lowercased()
   @State private var routingSaveErrorMessage: String?
 
   private var selectedProviderID: LLMProviderID {
@@ -49,7 +48,7 @@ struct OnboardingFlow: View {
             categoryStore.setOnboardingRole(selectedRole)
             // Onboarding no longer has a category step, so apply the role's preset here.
             categoryStore.applyOnboardingPresetIfNeeded()
-            advance(selectedRole: selectedRole)
+            advance()
           }
         )
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -59,16 +58,7 @@ struct OnboardingFlow: View {
         OnboardingPrototypeChooseProviderStep(
           onSelect: { providerID in
             selectedProviderIDRawValue = providerID.rawValue
-
-            var props: [String: Any] = [
-              "provider": providerID.analyticsName,
-              "provider_id": providerID.rawValue,
-            ]
-            if providerID == .local {
-              let localEngine = UserDefaults.standard.string(forKey: "llmLocalEngine") ?? "ollama"
-              props["local_engine"] = localEngine
-            }
-            advance(extraProps: props)
+            advance()
           }
         )
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -104,10 +94,7 @@ struct OnboardingFlow: View {
 
       case .personalGoal:
         OnboardingPersonalGoalStep(
-          onContinue: { goal in
-            let trimmedGoal = String(goal.prefix(OnboardingPersonalGoalStep.maxCharacters))
-            advance(extraProps: ["skipped": trimmedGoal.isEmpty])
-          }
+          onContinue: { advance() }
         )
         .frame(maxWidth: .infinity, maxHeight: .infinity)
 
@@ -117,7 +104,7 @@ struct OnboardingFlow: View {
             // Create sample card BEFORE switching views (sync write)
             StorageManager.shared.createOnboardingCard()
             GettingStarted.begin()
-            LaunchAtLoginManager.shared.enableByDefaultIfNeeded(source: "onboarding")
+            LaunchAtLoginManager.shared.enableByDefaultIfNeeded()
 
             didOnboard = true
             savedStepRawValue = 0
@@ -193,7 +180,7 @@ struct OnboardingFlow: View {
     savedStepRawValue = newStep.rawValue
   }
 
-  private func advance(selectedRole: String? = nil, extraProps: [String: Any] = [:]) {
+  private func advance() {
     switch step {
     case .roleSelection:
       step.next()
@@ -227,23 +214,6 @@ struct OnboardingFlow: View {
 /// Wizard step order
 enum OnboardingStep: Int, CaseIterable {
   case roleSelection, llmSelection, llmSetup, screen, personalGoal, completion
-
-  var analyticsName: String {
-    switch self {
-    case .roleSelection:
-      return "role_selection"
-    case .llmSelection:
-      return "llm_selection"
-    case .llmSetup:
-      return "llm_setup"
-    case .screen:
-      return "screen_recording"
-    case .personalGoal:
-      return "personal_goal"
-    case .completion:
-      return "completion"
-    }
-  }
 
   static func hasPassedScreenRecordingStep(rawValue: Int) -> Bool {
     guard let step = OnboardingStep(rawValue: rawValue) else { return false }
@@ -412,7 +382,7 @@ enum OnboardingStepMigration {
 struct OnboardingPersonalGoalStep: View {
   static let maxCharacters = 2_000
 
-  let onContinue: (String) -> Void
+  let onContinue: () -> Void
 
   @State private var goalText = ""
 
@@ -454,7 +424,7 @@ struct OnboardingPersonalGoalStep: View {
 
       DayflowSurfaceButton(
         action: {
-          onContinue(trimmedGoal)
+          onContinue()
         },
         content: {
           Text("Continue")
@@ -476,7 +446,7 @@ struct OnboardingPersonalGoalStep: View {
       .animation(.easeInOut(duration: 0.2), value: trimmedGoal.isEmpty)
 
       Button {
-        onContinue("")
+        onContinue()
       } label: {
         Text("Skip")
           .font(.custom("Figtree", size: 14))

@@ -15,8 +15,6 @@ final class AppState: ObservableObject, AppStateManaging {  // <-- Add AppStateM
   private let recordingKey = "isRecording"
   private var shouldPersist = false
   private var skipNextPersistence = false
-  @Published private(set) var currentTabName: String?
-  @Published private(set) var currentTimelineMode: String?
 
   @Published var isRecording: Bool {
     didSet {
@@ -54,10 +52,5 @@ final class AppState: ObservableObject, AppStateManaging {  // <-- Add AppStateM
   ) {
     skipNextPersistence = !persistPreference
     isRecording = enabled
-  }
-
-  func updateCurrentUIContext(tabName: String, timelineMode: String? = nil) {
-    currentTabName = tabName
-    currentTimelineMode = tabName == "timeline" ? timelineMode : nil
   }
 }

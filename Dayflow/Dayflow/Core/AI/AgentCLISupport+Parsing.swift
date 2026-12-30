@@ -236,7 +236,6 @@ extension AgentCLISupporting {
       callGroupId: nil,
       attempt: attempt,
       provider: "chat_cli",
-      providerID: providerID.rawValue,
       model: model,
       operation: operation,
       requestMethod: nil,
@@ -296,8 +295,7 @@ extension AgentCLISupporting {
 
     LLMLogger.logFailure(
       ctx: ctx, http: http, finishedAt: finishedAt, errorDomain: "ChatCLI",
-      errorCode: (error as NSError).code, errorMessage: error.localizedDescription,
-      failureStdout: stdout, failureStderr: stderr)
+      errorCode: (error as NSError).code, errorMessage: error.localizedDescription)
   }
 
   func cliCommandDebugText(for run: ChatCLIRunResult?) -> String {

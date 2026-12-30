@@ -14,8 +14,6 @@ struct DocketSummaryCard: View {
 
   let count: Int
 
-  @ObservedObject private var store = DailyBriefStore.shared
-
   @State private var appearedAt: Date?
   @State private var isFloating = false
   @State private var isEntranceDone = false

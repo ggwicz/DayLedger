@@ -3,10 +3,6 @@ import Foundation
 enum ClaudePromptPreferences {
   private static let overridesKey = "claudePromptOverrides"
 
-  static func hasStoredOverrides(in defaults: UserDefaults = .standard) -> Bool {
-    defaults.object(forKey: overridesKey) != nil
-  }
-
   static func load(from defaults: UserDefaults = .standard) -> ActivityCardPromptOverrides {
     guard let data = defaults.data(forKey: overridesKey),
       let overrides = try? JSONDecoder().decode(ActivityCardPromptOverrides.self, from: data)

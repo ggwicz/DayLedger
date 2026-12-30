@@ -47,7 +47,6 @@ enum WeeklyPalette {
   static let secondaryText = adaptive(hex("777777"), hex("DDDDDD"))
   static let mutedText = adaptive(hex("A5A5A5"), hex("B4B4B4"))
   static let rowFill = adaptive(hex("F2F2F2"), NSColor.white.withAlphaComponent(0.08))
-  static let rowBorder = adaptive(hex("E5E4E3"), hex("4E4E4E"))
   static let divider = adaptive(hex("E5DFD9"), hex("4E4E4E"))
   static let axis = adaptive(hex("5A534C", alpha: 0.9), hex("DDDDDD"))
   static let axisSoft = adaptive(hex("C9C2BC"), NSColor.white.withAlphaComponent(0.25))

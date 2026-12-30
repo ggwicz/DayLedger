@@ -9,172 +9,6 @@ import GRDB
 final class StorageManager: StorageManaging, @unchecked Sendable {
   static let shared = StorageManager()
 
-  enum DatabaseOperationKind: String {
-    case read
-    case write
-  }
-
-  struct ActiveDatabaseOperation {
-    let id: Int64
-    let kind: DatabaseOperationKind
-    let label: String
-    let startedAt: CFAbsoluteTime
-    let isMainThread: Bool
-    let qos: String
-    var executionStartedAt: CFAbsoluteTime?
-  }
-
-  struct RecentDatabaseOperation {
-    let kind: DatabaseOperationKind
-    let label: String
-    let completedAt: CFAbsoluteTime
-    let waitMs: Int
-    let execMs: Int
-    let failed: Bool
-    let slow: Bool
-  }
-
-  struct DatabaseContentionSnapshot {
-    let activeReadCount: Int
-    let activeWriteCount: Int
-    let activeReadLabels: String
-    let activeWriteLabels: String
-    let recentReadLabels: String
-    let recentWriteLabels: String
-  }
-
-  final class DatabaseContentionTracker {
-    let lock = NSLock()
-    var nextID: Int64 = 0
-    var activeOperations: [Int64: ActiveDatabaseOperation] = [:]
-    var recentOperations: [RecentDatabaseOperation] = []
-    let recentLimit = 40
-    let recentWindowSeconds: CFAbsoluteTime = 10.0
-
-    func begin(kind: DatabaseOperationKind, label: String) -> Int64 {
-      lock.lock()
-      defer { lock.unlock() }
-
-      nextID += 1
-      activeOperations[nextID] = ActiveDatabaseOperation(
-        id: nextID,
-        kind: kind,
-        label: label,
-        startedAt: CFAbsoluteTimeGetCurrent(),
-        isMainThread: Thread.isMainThread,
-        qos: Self.qosLabel(Thread.current.qualityOfService),
-        executionStartedAt: nil
-      )
-      return nextID
-    }
-
-    func markExecutionStarted(id: Int64) {
-      lock.lock()
-      defer { lock.unlock() }
-      guard var operation = activeOperations[id], operation.executionStartedAt == nil else {
-        return
-      }
-      operation.executionStartedAt = CFAbsoluteTimeGetCurrent()
-      activeOperations[id] = operation
-    }
-
-    func complete(
-      id: Int64,
-      waitMs: Double,
-      execMs: Double,
-      failed: Bool,
-      slowThresholdMs: Double
-    ) -> DatabaseContentionSnapshot? {
-      lock.lock()
-      defer { lock.unlock() }
-
-      guard let completed = activeOperations.removeValue(forKey: id) else { return nil }
-
-      let now = CFAbsoluteTimeGetCurrent()
-      let recentOperation = RecentDatabaseOperation(
-        kind: completed.kind,
-        label: completed.label,
-        completedAt: now,
-        waitMs: Int(waitMs.rounded()),
-        execMs: Int(execMs.rounded()),
-        failed: failed,
-        slow: failed || waitMs > slowThresholdMs || execMs > slowThresholdMs
-      )
-      recentOperations.append(recentOperation)
-      if recentOperations.count > recentLimit {
-        recentOperations.removeFirst(recentOperations.count - recentLimit)
-      }
-
-      guard recentOperation.slow else { return nil }
-
-      let activeReads = activeOperations.values
-        .filter { $0.kind == .read }
-        .sorted { $0.startedAt < $1.startedAt }
-      let activeWrites = activeOperations.values
-        .filter { $0.kind == .write }
-        .sorted { $0.startedAt < $1.startedAt }
-
-      let cutoff = now - recentWindowSeconds
-      let recentReads =
-        recentOperations
-        .filter { $0.kind == .read && $0.completedAt >= cutoff }
-        .sorted { $0.completedAt > $1.completedAt }
-      let recentWrites =
-        recentOperations
-        .filter { $0.kind == .write && $0.completedAt >= cutoff }
-        .sorted { $0.completedAt > $1.completedAt }
-
-      return DatabaseContentionSnapshot(
-        activeReadCount: activeReads.count,
-        activeWriteCount: activeWrites.count,
-        activeReadLabels: Self.formatActive(activeReads, now: now),
-        activeWriteLabels: Self.formatActive(activeWrites, now: now),
-        recentReadLabels: Self.formatRecent(recentReads),
-        recentWriteLabels: Self.formatRecent(recentWrites)
-      )
-    }
-
-    static func qosLabel(_ qos: QualityOfService) -> String {
-      switch qos {
-      case .userInteractive:
-        return "userInteractive"
-      case .userInitiated:
-        return "userInitiated"
-      case .utility:
-        return "utility"
-      case .background:
-        return "background"
-      case .default:
-        return "default"
-      @unknown default:
-        return "unspecified"
-      }
-    }
-
-    static func formatActive(_ operations: [ActiveDatabaseOperation], now: CFAbsoluteTime)
-      -> String
-    {
-      guard operations.isEmpty == false else { return "none" }
-
-      return operations.prefix(5).map { operation in
-        let ageMs = Int(((now - operation.startedAt) * 1000).rounded())
-        let stage = operation.executionStartedAt == nil ? "waiting" : "executing"
-        let thread = operation.isMainThread ? "main" : "bg"
-        return "\(operation.label) [\(stage), age_ms=\(ageMs), \(thread), qos=\(operation.qos)]"
-      }.joined(separator: " | ")
-    }
-
-    static func formatRecent(_ operations: [RecentDatabaseOperation]) -> String {
-      guard operations.isEmpty == false else { return "none" }
-
-      return operations.prefix(5).map { operation in
-        let status = operation.failed ? "failed" : (operation.slow ? "slow" : "ok")
-        return
-          "\(operation.label) [\(status), wait_ms=\(operation.waitMs), exec_ms=\(operation.execMs)]"
-      }.joined(separator: " | ")
-    }
-  }
-
   let dbURL: URL
   var db: DatabasePool!  // var to allow recovery reassignment
   let fileMgr = FileManager.default
@@ -189,7 +23,6 @@ final class StorageManager: StorageManaging, @unchecked Sendable {
 
   // Dedicated queue for database writes to prevent main thread blocking
   let dbWriteQueue = DispatchQueue(label: "com.dayflow.storage.writes", qos: .utility)
-  let dbContentionTracker = DatabaseContentionTracker()
 
   let purgeQ = DispatchQueue(label: "com.dayflow.storage.purge", qos: .background)
   var purgeTimer: DispatchSourceTimer?
@@ -271,100 +104,42 @@ final class StorageManager: StorageManaging, @unchecked Sendable {
     let callStart = CFAbsoluteTimeGetCurrent()
     var execStart: CFAbsoluteTime = 0
     var execEnd: CFAbsoluteTime = 0
-    let operationID = dbContentionTracker.begin(kind: .write, label: label)
 
-    do {
-      let result = try db.write { db in
-        dbContentionTracker.markExecutionStarted(id: operationID)
-        execStart = CFAbsoluteTimeGetCurrent()
-        defer { execEnd = CFAbsoluteTimeGetCurrent() }
-        return try block(db)
-      }
-
-      let waitMs = max(0, (execStart - callStart) * 1000)
-      let execMs = max(0, (execEnd - execStart) * 1000)
-      _ = dbContentionTracker.complete(
-        id: operationID,
-        waitMs: waitMs,
-        execMs: execMs,
-        failed: false,
-        slowThresholdMs: slowThresholdMs
-      )
-
-      if debugSlowQueries && (execMs > slowThresholdMs || waitMs > slowThresholdMs) {
-        print("⚠️ SLOW WRITE [\(label)]: wait=\(Int(waitMs))ms exec=\(Int(execMs))ms")
-      }
-
-      return result
-    } catch {
-      if execStart == 0 {
-        execStart = CFAbsoluteTimeGetCurrent()
-      }
-      if execEnd == 0 {
-        execEnd = CFAbsoluteTimeGetCurrent()
-      }
-      let waitMs = max(0, (execStart - callStart) * 1000)
-      let execMs = max(0, (execEnd - execStart) * 1000)
-      _ = dbContentionTracker.complete(
-        id: operationID,
-        waitMs: waitMs,
-        execMs: execMs,
-        failed: true,
-        slowThresholdMs: slowThresholdMs
-      )
-
-      throw error
+    let result = try db.write { db in
+      execStart = CFAbsoluteTimeGetCurrent()
+      defer { execEnd = CFAbsoluteTimeGetCurrent() }
+      return try block(db)
     }
+
+    let waitMs = max(0, (execStart - callStart) * 1000)
+    let execMs = max(0, (execEnd - execStart) * 1000)
+
+    if debugSlowQueries && (execMs > slowThresholdMs || waitMs > slowThresholdMs) {
+      print("⚠️ SLOW WRITE [\(label)]: wait=\(Int(waitMs))ms exec=\(Int(execMs))ms")
+    }
+
+    return result
   }
 
   func timedRead<T>(_ label: String, _ block: (Database) throws -> T) throws -> T {
     let callStart = CFAbsoluteTimeGetCurrent()
     var execStart: CFAbsoluteTime = 0
     var execEnd: CFAbsoluteTime = 0
-    let operationID = dbContentionTracker.begin(kind: .read, label: label)
 
-    do {
-      let result = try db.read { db in
-        dbContentionTracker.markExecutionStarted(id: operationID)
-        execStart = CFAbsoluteTimeGetCurrent()
-        defer { execEnd = CFAbsoluteTimeGetCurrent() }
-        return try block(db)
-      }
-
-      let waitMs = max(0, (execStart - callStart) * 1000)
-      let execMs = max(0, (execEnd - execStart) * 1000)
-      _ = dbContentionTracker.complete(
-        id: operationID,
-        waitMs: waitMs,
-        execMs: execMs,
-        failed: false,
-        slowThresholdMs: slowThresholdMs
-      )
-
-      if debugSlowQueries && (execMs > slowThresholdMs || waitMs > slowThresholdMs) {
-        print("⚠️ SLOW READ [\(label)]: wait=\(Int(waitMs))ms exec=\(Int(execMs))ms")
-      }
-
-      return result
-    } catch {
-      if execStart == 0 {
-        execStart = CFAbsoluteTimeGetCurrent()
-      }
-      if execEnd == 0 {
-        execEnd = CFAbsoluteTimeGetCurrent()
-      }
-      let waitMs = max(0, (execStart - callStart) * 1000)
-      let execMs = max(0, (execEnd - execStart) * 1000)
-      _ = dbContentionTracker.complete(
-        id: operationID,
-        waitMs: waitMs,
-        execMs: execMs,
-        failed: true,
-        slowThresholdMs: slowThresholdMs
-      )
-
-      throw error
+    let result = try db.read { db in
+      execStart = CFAbsoluteTimeGetCurrent()
+      defer { execEnd = CFAbsoluteTimeGetCurrent() }
+      return try block(db)
     }
+
+    let waitMs = max(0, (execStart - callStart) * 1000)
+    let execMs = max(0, (execEnd - execStart) * 1000)
+
+    if debugSlowQueries && (execMs > slowThresholdMs || waitMs > slowThresholdMs) {
+      print("⚠️ SLOW READ [\(label)]: wait=\(Int(waitMs))ms exec=\(Int(execMs))ms")
+    }
+
+    return result
   }
 
   func migrate() {
