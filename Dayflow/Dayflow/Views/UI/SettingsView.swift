@@ -209,21 +209,6 @@ struct SettingsView: View {
       Text("Dayflow v\(version)")
         .font(.custom("Figtree", size: 11))
         .foregroundColor(SettingsStyle.meta)
-
-      Button {
-        NotificationCenter.default.post(name: .showWhatsNew, object: nil)
-      } label: {
-        HStack(spacing: 4) {
-          Text("Release notes")
-            .font(.custom("Figtree", size: 11))
-            .fontWeight(.semibold)
-          Image(systemName: "arrow.up.right")
-            .font(.system(size: 9, weight: .semibold))
-        }
-        .foregroundColor(SettingsStyle.ink)
-      }
-      .buttonStyle(.plain)
-      .pointingHandCursor()
     }
   }
 
@@ -292,7 +277,6 @@ private struct ProviderSetupWrapper: Identifiable {
 struct SettingsView_Previews: PreviewProvider {
   static var previews: some View {
     SettingsView()
-      .environmentObject(UpdaterManager.shared)
       .frame(width: 1400, height: 860)
   }
 }

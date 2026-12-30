@@ -113,7 +113,6 @@ class AppDelegate: NSObject, NSApplicationDelegate {
       let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? ""
       AnalyticsService.shared.capture(
         "app_updated", ["from_version": last, "to_version": "\(version) (\(build))"])
-      CLIAutoUpdater.updateProviderCLIs()
     }
     UserDefaults.standard.set(build, forKey: "lastRunBuild")
     statusBar = StatusBarController()

@@ -59,8 +59,8 @@ Rules for one directory live in `<directory>/AGENTS.md` with a sibling `CLAUDE.m
 - `Dayflow/Config/` — build configuration; `LocalSecrets.xcconfig` is gitignored
 - `tools/dayflow-cli/` — Swift package for the `dayflow` command-line tool and MCP server; the app build embeds it
 - `plugins/dayflow/` — agent plugin: MCP launcher and skills
-- `scripts/` — release, notarization, and update-feed scripts
-- `docs/` — README images and the update feed; `docs/specs/`, `docs/plans/` — specifications and plans
+- `scripts/` — release and notarization scripts
+- `docs/` — README images; `docs/specs/`, `docs/plans/` — specifications and plans
 - Generated, never hand-edited: `Dayflow/Dayflow/Resources/DailyBriefIntro.html`; regenerate with `python3 scripts/daily_brief_intro/build.py`
 
 ## Never
@@ -78,4 +78,3 @@ Rules for one directory live in `<directory>/AGENTS.md` with a sibling `CLAUDE.m
 - Unit tests are hosted in the app, so a test run launches it.
 - The project's development team is the original author's; a build without `CODE_SIGNING_ALLOWED=NO` fails signing on any other machine.
 - Git in this checkout refuses the original project's address; the manual steps are in the [upstream remote note](docs/upstream-remote.md).
-- `Info.plist` points the Sparkle update feed at `https://dayflow.so/appcast.xml` with automatic installs on.
