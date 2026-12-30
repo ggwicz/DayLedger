@@ -60,7 +60,7 @@ Rules for one directory live in `<directory>/AGENTS.md` with a sibling `CLAUDE.m
 - `tools/dayflow-cli/` — Swift package for the `dayflow` command-line tool and MCP server; the app build embeds it
 - `plugins/dayflow/` — agent plugin: MCP launcher and skills
 - `scripts/` — release and notarization scripts
-- `docs/` — README images; `docs/specs/`, `docs/plans/` — specifications and plans
+- `docs/specs/`, `docs/plans/` — specifications and plans
 - Generated, never hand-edited: `Dayflow/Dayflow/Resources/DailyBriefIntro.html`; regenerate with `python3 scripts/daily_brief_intro/build.py`
 
 ## Never

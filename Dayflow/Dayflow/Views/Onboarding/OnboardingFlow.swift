@@ -25,19 +25,17 @@ struct OnboardingFlow: View {
 
   private var onboardingFilledSegments: Int {
     switch step {
-    case .introVideo: return 0
     case .roleSelection: return 0
-    case .referral: return 1
-    case .llmSelection: return 2
-    case .llmSetup: return 3
-    case .screen: return 4
-    case .personalGoal: return 5
-    case .completion: return 6
+    case .llmSelection: return 1
+    case .llmSetup: return 2
+    case .screen: return 3
+    case .personalGoal: return 4
+    case .completion: return 5
     }
   }
 
   private var showsProgressRing: Bool {
-    step != .introVideo && step != .llmSelection
+    step != .llmSelection
   }
 
   @ViewBuilder
@@ -45,29 +43,6 @@ struct OnboardingFlow: View {
     ZStack(alignment: .bottomLeading) {
       // NO NESTING! Just render the appropriate view directly - NO GROUP!
       switch step {
-      case .introVideo:
-        OnboardingPrototypeVideoIntroStep(
-          videoName: "DayflowOnboarding",
-          onPlaybackStarted: {
-            AnalyticsService.shared.capture(
-              "onboarding_video_started", ["asset": "DayflowOnboarding.mp4"])
-          },
-          onPlaybackCompleted: { reason in
-            AnalyticsService.shared.capture("onboarding_video_completed", ["reason": reason])
-            advance()
-          }
-        )
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .transition(.opacity)
-        .onAppear {
-          AnalyticsService.shared.screen("onboarding_intro_video")
-          if !UserDefaults.standard.bool(forKey: "onboardingStarted") {
-            AnalyticsService.shared.capture("onboarding_started")
-            UserDefaults.standard.set(true, forKey: "onboardingStarted")
-            AnalyticsService.shared.setPersonProperties(["onboarding_status": "in_progress"])
-          }
-        }
-
       case .roleSelection:
         OnboardingPrototypeRoleSelectionStep(
           onContinue: { selectedRole in
@@ -82,27 +57,6 @@ struct OnboardingFlow: View {
         .transition(.opacity)
         .onAppear {
           AnalyticsService.shared.screen("onboarding_role_selection")
-        }
-
-      case .referral:
-        OnboardingPrototypeReferralStep(
-          onContinue: { option, detail in
-            var payload: [String: Any] = [
-              "source": option.analyticsValue,
-              "surface": "onboarding_referral",
-            ]
-
-            if let detail, !detail.isEmpty {
-              payload["detail"] = detail
-            }
-
-            AnalyticsService.shared.capture("onboarding_referral", payload)
-            advance(extraProps: payload)
-          }
-        )
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .onAppear {
-          AnalyticsService.shared.screen("onboarding_referral")
         }
 
       case .llmSelection:
@@ -207,7 +161,7 @@ struct OnboardingFlow: View {
       }
 
       // Progress ring — bottom-left, always in tree (opacity toggle preserves @State)
-      ProgressRingView(totalSegments: 6, filledSegments: onboardingFilledSegments)
+      ProgressRingView(totalSegments: 5, filledSegments: onboardingFilledSegments)
         .opacity(showsProgressRing ? 1 : 0)
         .animation(.easeInOut(duration: 0.3), value: showsProgressRing)
         .padding(.leading, 0)
@@ -301,16 +255,8 @@ struct OnboardingFlow: View {
 
   private func advance(selectedRole: String? = nil, extraProps: [String: Any] = [:]) {
     switch step {
-    case .introVideo:
-      markStepCompleted(step)
-      step.next()
-      savedStepRawValue = step.rawValue
     case .roleSelection:
       let extraProps = selectedRole.map { ["role": $0] } ?? [:]
-      markStepCompleted(step, extraProps: extraProps)
-      step.next()
-      savedStepRawValue = step.rawValue
-    case .referral:
       markStepCompleted(step, extraProps: extraProps)
       step.next()
       savedStepRawValue = step.rawValue
@@ -346,16 +292,12 @@ struct OnboardingFlow: View {
 
 /// Wizard step order
 enum OnboardingStep: Int, CaseIterable {
-  case introVideo, roleSelection, referral, llmSelection, llmSetup, screen, personalGoal, completion
+  case roleSelection, llmSelection, llmSetup, screen, personalGoal, completion
 
   var analyticsName: String {
     switch self {
-    case .introVideo:
-      return "intro_video"
     case .roleSelection:
       return "role_selection"
-    case .referral:
-      return "referral"
     case .llmSelection:
       return "llm_selection"
     case .llmSetup:
@@ -380,7 +322,7 @@ enum OnboardingStep: Int, CaseIterable {
 enum OnboardingStepMigration {
   static let schemaVersionKey = "onboardingStepSchemaVersion"
   private static let onboardingStepKey = "onboardingStep"
-  static let currentVersion = 6
+  static let currentVersion = 7
 
   @discardableResult
   static func migrateIfNeeded(defaults: UserDefaults = .standard) -> Int {
@@ -432,13 +374,17 @@ enum OnboardingStepMigration {
       migratedValue = migrateV5toV6(migratedValue)
     }
 
+    if storedVersion < 7 {
+      migratedValue = migrateV6toV7(migratedValue)
+    }
+
     defaults.set(migratedValue, forKey: onboardingStepKey)
     defaults.set(currentVersion, forKey: schemaVersionKey)
     return migratedValue
   }
 
   static func restoredStep(defaults: UserDefaults = .standard) -> OnboardingStep {
-    OnboardingStep(rawValue: migrateIfNeeded(defaults: defaults)) ?? .introVideo
+    OnboardingStep(rawValue: migrateIfNeeded(defaults: defaults)) ?? .roleSelection
   }
 
   static func migrateV0toV1(_ rawValue: Int) -> Int {
@@ -510,151 +456,22 @@ enum OnboardingStepMigration {
     }
   }
 
-  // Keep for testing compatibility
+  static func migrateV6toV7(_ rawValue: Int) -> Int {
+    switch rawValue {
+    case 0...1: return 0
+    case 2...3: return 1
+    case 4: return 2
+    case 5: return 3
+    case 6: return 4
+    case 7: return 5
+    default: return 0
+    }
+  }
+
   static func migrateRawValue(_ rawValue: Int) -> Int {
-    migrateV5toV6(
-      migrateV4toV5(migrateV3toV4(migrateV2toV3(migrateV1toV2(migrateV0toV1(rawValue))))))
-  }
-}
-
-struct WelcomeView: View {
-  let fullText: String
-  @Binding var textOpacity: Double
-  @Binding var timelineOffset: CGFloat
-  let onStart: () -> Void
-
-  // The splash artwork is authored at 1200×680. The flower button baked into
-  // the art sits at this center; the hit target scales with the artwork.
-  private let artworkSize = CGSize(width: 1200, height: 680)
-  private let startButtonCenter = CGPoint(x: 600, y: 243)
-  private let startButtonDiameter: CGFloat = 133
-
-  @State private var isHoveringStart = false
-
-  var body: some View {
-    GeometryReader { proxy in
-      let scale = max(
-        proxy.size.width / artworkSize.width,
-        proxy.size.height / artworkSize.height
-      )
-      let originX = (proxy.size.width - artworkSize.width * scale) / 2
-      let originY = (proxy.size.height - artworkSize.height * scale) / 2
-
-      ZStack(alignment: .topLeading) {
-        Image("OnboardingSplash")
-          .resizable()
-          .frame(width: artworkSize.width * scale, height: artworkSize.height * scale)
-          .offset(x: originX, y: originY)
-
-        Button(action: onStart) {
-          Circle()
-            .fill(Color.white.opacity(isHoveringStart ? 0.18 : 0))
-            .frame(
-              width: startButtonDiameter * scale,
-              height: startButtonDiameter * scale
-            )
-            .contentShape(Circle())
-        }
-        .buttonStyle(.plain)
-        .pointingHandCursor()
-        .scaleEffect(isHoveringStart ? 1.04 : 1)
-        .animation(.easeOut(duration: 0.15), value: isHoveringStart)
-        .onHover { isHoveringStart = $0 }
-        .position(
-          x: originX + startButtonCenter.x * scale,
-          y: originY + startButtonCenter.y * scale
-        )
-      }
-      .frame(width: proxy.size.width, height: proxy.size.height)
-      .clipped()
-    }
-    .ignoresSafeArea()
-    .opacity(textOpacity)
-    .onAppear {
-      withAnimation(.easeOut(duration: 0.6)) {
-        textOpacity = 1
-      }
-    }
-  }
-}
-
-struct OnboardingPrototypeReferralStep: View {
-  let onContinue: (ReferralOption, String?) -> Void
-
-  @State private var selectedReferral: ReferralOption? = nil
-  @State private var referralDetail = ""
-
-  private var trimmedDetail: String {
-    referralDetail.trimmingCharacters(in: .whitespacesAndNewlines)
-  }
-
-  private var canContinue: Bool {
-    guard let option = selectedReferral else { return false }
-    if option.requiresDetail {
-      return !trimmedDetail.isEmpty
-    }
-    return true
-  }
-
-  var body: some View {
-    VStack(spacing: 0) {
-      Spacer()
-        .frame(height: 39)
-
-      Text("One quick question")
-        .font(.custom("InstrumentSerif-Regular", size: 40))
-        .tracking(-1.2)
-        .multilineTextAlignment(.center)
-        .foregroundColor(Color(hex: "492304"))
-        .lineSpacing(40 * 0.2)
-        .frame(maxWidth: 708)
-        .fixedSize(horizontal: false, vertical: true)
-
-      Spacer()
-        .frame(height: 48)
-
-      VStack(spacing: 20) {
-        ReferralSurveyView(
-          prompt: String(localized: "Where did you first hear about Dayflow?"),
-          showSubmitButton: false,
-          selectedReferral: $selectedReferral,
-          customReferral: $referralDetail
-        )
-      }
-      .frame(maxWidth: 720)
-      .padding(.horizontal, 24)
-
-      Spacer()
-
-      DayflowSurfaceButton(
-        action: {
-          guard let option = selectedReferral else { return }
-          let detail = option.requiresDetail ? trimmedDetail : nil
-          onContinue(option, detail)
-        },
-        content: {
-          Text("Continue")
-            .font(.custom("Figtree", size: 16))
-            .fontWeight(.medium)
-        },
-        background: Color(hex: "FF9F6F"),
-        foreground: .white,
-        borderColor: Color(hex: "F4C8B1"),
-        cornerRadius: 200,
-        horizontalPadding: 59,
-        verticalPadding: 18,
-        minWidth: 234,
-        showOverlayStroke: false,
-        innerGlowColor: Color(hex: "FFDCCB").opacity(0.9)
-      )
-      .opacity(canContinue ? 1.0 : 0.4)
-      .allowsHitTesting(canContinue)
-      .animation(.easeInOut(duration: 0.2), value: canContinue)
-
-      Spacer()
-        .frame(height: 60)
-    }
-    .frame(maxWidth: .infinity, maxHeight: .infinity)
+    migrateV6toV7(
+      migrateV5toV6(
+        migrateV4toV5(migrateV3toV4(migrateV2toV3(migrateV1toV2(migrateV0toV1(rawValue)))))))
   }
 }
 

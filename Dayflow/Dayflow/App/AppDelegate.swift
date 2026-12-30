@@ -36,9 +36,15 @@ class AppDelegate: NSObject, NSApplicationDelegate {
   private static let lastRunExitReasonKey = "lastRunExitReason"
   private static let lastRunSeenAtKey = "lastRunSeenAt"
 
-  // Flag set when app is opened via notification tap - skips video intro
+  // Flag set when app is opened via notification tap
   static var pendingNotificationNavigationDestination: PendingNotificationNavigationDestination? =
     nil
+  {
+    didSet {
+      guard pendingNotificationNavigationDestination != nil else { return }
+      NotificationCenter.default.post(name: .pendingNotificationNavigationChanged, object: nil)
+    }
+  }
   private var statusBar: StatusBarController!
   private var recorder: ScreenRecorder!
   private var analyticsSub: AnyCancellable?
