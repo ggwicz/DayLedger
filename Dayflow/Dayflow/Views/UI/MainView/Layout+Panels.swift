@@ -69,8 +69,6 @@ extension MainView {
           .padding(15)
       case .chat:
         ChatPanelView()
-      case .agents:
-        AgentPlaybackView()
       case .daily:
         DailyView(selectedDate: $selectedDate)
       case .weekly:
@@ -85,9 +83,7 @@ extension MainView {
     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
     .background {
-      if selectedIcon != .agents || !theme.isDark {
-        mainPanelBackground
-      }
+      mainPanelBackground
     }
   }
 

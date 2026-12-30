@@ -21,7 +21,6 @@ enum SidebarIcon: CaseIterable {
   case daily
   case weekly
   case chat
-  case agents
   case settings
 
   var assetName: String? {
@@ -30,14 +29,12 @@ enum SidebarIcon: CaseIterable {
     case .daily: return "DailyIcon"
     case .weekly: return "WeeklyIcon"
     case .chat: return "ChatIcon"
-    case .agents: return "AgentsIcon"
     case .settings: return nil
     }
   }
 
   var systemNameFallback: String? {
     switch self {
-    case .agents: return "sparkles"
     case .settings: return "gearshape.fill"
     default: return nil
     }
@@ -55,7 +52,6 @@ enum SidebarIcon: CaseIterable {
         localized: "sidebar.weekly", defaultValue: "Weekly",
         comment: "Short sidebar label for the weekly recap view.")
     case .chat: return String(localized: "Chat")
-    case .agents: return String(localized: "Agents")
     case .settings: return String(localized: "Settings")
     }
   }
@@ -66,7 +62,6 @@ enum SidebarIcon: CaseIterable {
     case .daily: return "daily"
     case .weekly: return "weekly"
     case .chat: return "dashboard"
-    case .agents: return "agents"
     case .settings: return "settings"
     }
   }

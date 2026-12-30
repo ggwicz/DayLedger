@@ -14,59 +14,6 @@
       },
       "shouldTranslate" : false
     },
-    "NSAppleEventsUsageDescription" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Dayflow verwendet Automation, um deine Agentensitzungen im Terminal in den Vordergrund zu holen oder erneut zu öffnen."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dayflow uses Automation to focus or reopen your agent sessions in the terminal."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Dayflow utilise l’automatisation pour afficher ou rouvrir vos sessions d’agents dans le terminal."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Dayflowはオートメーションを使用して、ターミナルのエージェントセッションを前面に表示したり、開き直したりします。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Dayflow는 자동화 권한을 사용해 터미널에서 에이전트 세션으로 이동하거나 다시 엽니다."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Dayflow использует автоматизацию, чтобы переключаться на сеансы агентов в терминале или открывать их заново."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Dayflow 使用自动化权限在终端中聚焦或重新打开你的智能体会话。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Dayflow 使用自動化權限，在終端機中切換至或重新開啟你的代理程式工作階段。"
-          }
-        }
-      }
-    },
     "NSHumanReadableCopyright" : {
       "comment" : "Copyright (human-readable)",
       "extractionState" : "extracted_with_value",
