@@ -261,32 +261,6 @@ extension StorageManager {
     }) ?? []
   }
 
-  func fetchRecentAnalysisBatchesForDebug(limit: Int) -> [AnalysisBatchDebugEntry] {
-    guard limit > 0 else { return [] }
-
-    return
-      (try? db.read { db in
-        try Row.fetchAll(
-          db,
-          sql: """
-                SELECT id, status, batch_start_ts, batch_end_ts, created_at, reason
-                FROM analysis_batches
-                ORDER BY id DESC
-                LIMIT ?
-            """, arguments: [limit]
-        ).map { row in
-          AnalysisBatchDebugEntry(
-            id: row["id"],
-            status: row["status"] ?? "unknown",
-            startTs: row["batch_start_ts"] ?? 0,
-            endTs: row["batch_end_ts"] ?? 0,
-            createdAt: row["created_at"],
-            reason: row["reason"]
-          )
-        }
-      }) ?? []
-  }
-
   /// Cards whose stored day is `day`. Each card's day was set in the zone it was recorded in,
   /// so a day recorded in Tokyo stays together when viewed from San Francisco.
   func fetchTimelineCards(forDay day: String) -> [TimelineCard] {
@@ -503,72 +477,6 @@ extension StorageManager {
     return fetchTotalMinutesTracked(from: weekStart, to: weekEnd)
   }
 
-  func fetchRecentTimelineCardsForDebug(limit: Int) -> [TimelineCardDebugEntry] {
-    guard limit > 0 else { return [] }
-
-    return
-      (try? db.read { db in
-        try Row.fetchAll(
-          db,
-          sql: """
-                SELECT batch_id, day, start, end, category, subcategory, title, summary, detailed_summary, created_at
-                FROM timeline_cards
-                WHERE is_deleted = 0
-                ORDER BY created_at DESC, id DESC
-                LIMIT ?
-            """, arguments: [limit]
-        ).map { row in
-          TimelineCardDebugEntry(
-            createdAt: row["created_at"],
-            batchId: row["batch_id"],
-            day: row["day"] ?? "",
-            startTime: row["start"] ?? "",
-            endTime: row["end"] ?? "",
-            category: row["category"],
-            subcategory: row["subcategory"],
-            title: row["title"],
-            summary: row["summary"],
-            detailedSummary: row["detailed_summary"]
-          )
-        }
-      }) ?? []
-  }
-
-  func fetchRecentLLMCallsForDebug(limit: Int) -> [LLMCallDebugEntry] {
-    guard limit > 0 else { return [] }
-
-    return
-      (try? db.read { db in
-        try Row.fetchAll(
-          db,
-          sql: """
-                SELECT created_at, batch_id, call_group_id, attempt, provider, model, operation, status, latency_ms, http_status, request_method, request_url, request_body, response_body, error_message
-                FROM llm_calls
-                ORDER BY created_at DESC, id DESC
-                LIMIT ?
-            """, arguments: [limit]
-        ).map { row in
-          LLMCallDebugEntry(
-            createdAt: row["created_at"],
-            batchId: row["batch_id"],
-            callGroupId: row["call_group_id"],
-            attempt: row["attempt"] ?? 0,
-            provider: row["provider"] ?? "",
-            model: row["model"],
-            operation: row["operation"] ?? "",
-            status: row["status"] ?? "",
-            latencyMs: row["latency_ms"],
-            httpStatus: row["http_status"],
-            requestMethod: row["request_method"],
-            requestURL: row["request_url"],
-            requestBody: row["request_body"],
-            responseBody: row["response_body"],
-            errorMessage: row["error_message"]
-          )
-        }
-      }) ?? []
-  }
-
   func updateStorageLimit(bytes: Int64) {
     let previous = StoragePreferences.recordingsLimitBytes
     StoragePreferences.recordingsLimitBytes = bytes
@@ -576,45 +484,6 @@ extension StorageManager {
     if bytes < previous {
       purgeIfNeeded()
     }
-  }
-
-  func fetchLLMCallsForBatches(batchIds: [Int64], limit: Int) -> [LLMCallDebugEntry] {
-    guard !batchIds.isEmpty, limit > 0 else { return [] }
-
-    // Create SQL placeholders for batch IDs
-    let placeholders = Array(repeating: "?", count: batchIds.count).joined(separator: ",")
-
-    return
-      (try? db.read { db in
-        try Row.fetchAll(
-          db,
-          sql: """
-                SELECT created_at, batch_id, call_group_id, attempt, provider, model, operation, status, latency_ms, http_status, request_method, request_url, request_body, response_body, error_message
-                FROM llm_calls
-                WHERE batch_id IN (\(placeholders))
-                ORDER BY created_at DESC, id DESC
-                LIMIT ?
-            """, arguments: StatementArguments(batchIds + [Int64(limit)])
-        ).map { row in
-          LLMCallDebugEntry(
-            createdAt: row["created_at"],
-            batchId: row["batch_id"],
-            callGroupId: row["call_group_id"],
-            attempt: row["attempt"] ?? 0,
-            provider: row["provider"] ?? "",
-            model: row["model"],
-            operation: row["operation"] ?? "",
-            status: row["status"] ?? "",
-            latencyMs: row["latency_ms"],
-            httpStatus: row["http_status"],
-            requestMethod: row["request_method"],
-            requestURL: row["request_url"],
-            requestBody: row["request_body"],
-            responseBody: row["response_body"],
-            errorMessage: row["error_message"]
-          )
-        }
-      }) ?? []
   }
 
   /// Fetch a specific timeline card by ID including timestamp fields

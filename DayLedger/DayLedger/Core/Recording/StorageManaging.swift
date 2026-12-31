@@ -44,7 +44,6 @@ protocol StorageManaging: Sendable {
   func fetchTotalMinutesTrackedForWeek(containing date: Date) -> Double
   func replaceTimelineCardsInRange(from: Date, to: Date, with: [TimelineCardShell], batchId: Int64)
     -> (insertedIds: [Int64], deletedVideoPaths: [String])
-  func fetchRecentTimelineCardsForDebug(limit: Int) -> [TimelineCardDebugEntry]
 
   func updateTimelineCardCategory(cardId: Int64, category: String)
   func updateTimelineCardTitle(cardId: Int64, title: String)
@@ -61,10 +60,6 @@ protocol StorageManaging: Sendable {
   func fetchDayGoalPlan(forDay day: String) -> DayGoalPlan?
   func fetchMostRecentDayGoalPlan(beforeOrOn day: String) -> DayGoalPlan?
   func saveDayGoalPlan(_ plan: DayGoalPlan)
-
-  func fetchRecentLLMCallsForDebug(limit: Int) -> [LLMCallDebugEntry]
-  func fetchRecentAnalysisBatchesForDebug(limit: Int) -> [AnalysisBatchDebugEntry]
-  func fetchLLMCallsForBatches(batchIds: [Int64], limit: Int) -> [LLMCallDebugEntry]
 
   // Note: Transcript storage methods removed in favor of Observations
 

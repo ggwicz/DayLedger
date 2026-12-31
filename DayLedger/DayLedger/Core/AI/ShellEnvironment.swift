@@ -23,44 +23,18 @@ final class ShellEnvironment: @unchecked Sendable {
   struct Snapshot: Sendable {
     /// The app's own environment with the shell values merged in, the way T3 does it.
     let launchEnvironment: [String: String]
-    /// The values the shell printed, by variable name.
-    let shellValues: [String: String]
     let outcome: Outcome
     let shellPath: String
-    let exitCode: Int32?
     let readAt: Date
     let durationMs: Int
     /// Where PATH came from: "login_shell", "launchctl" or "app".
     let pathSource: String
-    /// Text the shell printed outside the markers, such as iTerm2 codes or shell file output.
-    let extraOutput: String
 
     /// True when commands launch with `launchEnvironment`; false means the login shell fallback.
     var usesCapturedEnvironment: Bool { outcome == .ok }
   }
 
   static let shared = ShellEnvironment()
-
-  /// Variables printed in the support debug log. Every one is a path, a locale or a socket;
-  /// other variables can hold secrets, so the log only counts them.
-  static let diagnosticNames = [
-    "PATH",
-    "LANG",
-    "LC_ALL",
-    "LC_CTYPE",
-    "SSH_AUTH_SOCK",
-    "HOMEBREW_PREFIX",
-    "HOMEBREW_CELLAR",
-    "HOMEBREW_REPOSITORY",
-    "XDG_CONFIG_HOME",
-    "XDG_DATA_HOME",
-    "SSL_CERT_FILE",
-    "SSL_CERT_DIR",
-    "NODE_EXTRA_CA_CERTS",
-    "__MISE_DIFF",
-    "CLAUDE_CONFIG_DIR",
-    "CODEX_HOME",
-  ]
 
   /// Variables about the shell session or the terminal it ran in, not the user's setup.
   /// Passing them on would make a CLI think it runs inside a terminal (or inside Claude Code).
@@ -146,58 +120,12 @@ final class ShellEnvironment: @unchecked Sendable {
     return nil
   }
 
-  /// A section for the support debug log. Every captured variable is a path, a locale or a
-  /// socket, so values are printed (with the home folder shortened to ~), except mise's
-  /// internal record, which is long and unreadable.
-  func diagnosticsText() -> String {
-    let snapshot = current()
-    let home = FileManager.default.homeDirectoryForCurrentUser.path
-    func tidy(_ text: String) -> String {
-      text.replacingOccurrences(of: home, with: "~")
-    }
-
-    let readAt = ISO8601DateFormatter().string(from: snapshot.readAt)
-    let exitCode = snapshot.exitCode.map(String.init) ?? "none"
-    var lines = ["--- Shell environment (used to launch Claude and Codex) ---"]
-    lines.append(
-      "Read \(readAt) | \(snapshot.shellPath) | \(snapshot.outcome.rawValue) | "
-        + "\(snapshot.durationMs)ms | exit \(exitCode)")
-    lines.append(
-      "Launch mode: "
-        + (snapshot.usesCapturedEnvironment ? "captured environment" : "login shell fallback"))
-    lines.append("PATH source: \(snapshot.pathSource)")
-
-    for name in Self.diagnosticNames where name != "PATH" {
-      guard let value = snapshot.shellValues[name] else { continue }
-      lines.append(name == "__MISE_DIFF" ? "\(name) is set" : "\(name)=\(tidy(value))")
-    }
-    let otherCount = snapshot.shellValues.keys.filter { !Self.diagnosticNames.contains($0) }.count
-    lines.append("Other variables from the shell: \(otherCount)")
-
-    lines.append("PATH used:")
-    for entry in (snapshot.launchEnvironment["PATH"] ?? "").split(separator: ":") {
-      lines.append("  \(tidy(String(entry)))")
-    }
-
-    for cli in ["claude", "codex"] {
-      lines.append("\(cli): \(executablePath(named: cli).map(tidy) ?? "not on PATH")")
-    }
-
-    if !snapshot.extraOutput.isEmpty {
-      let sample = Self.visible(String(snapshot.extraOutput.prefix(300)))
-      lines.append("Shell printed outside the markers: \(tidy(sample))")
-    }
-    return lines.joined(separator: "\n")
-  }
-
   // MARK: - Reading the shell
 
   private struct ShellRead {
     let shellPath: String
     let outcome: Outcome
-    let exitCode: Int32?
     let values: [String: String]
-    let extraOutput: String
   }
 
   private func readLocked(trigger: String) -> Snapshot {
@@ -219,14 +147,11 @@ final class ShellEnvironment: @unchecked Sendable {
         launchctlPath: launchctlPath,
         into: ProcessInfo.processInfo.environment
       ),
-      shellValues: shellValues,
       outcome: read?.outcome ?? .failedToStart,
       shellPath: read?.shellPath ?? LoginShellRunner.userLoginShell.path,
-      exitCode: read?.exitCode,
       readAt: Date(),
       durationMs: Int(Date().timeIntervalSince(started) * 1000),
-      pathSource: pathSource,
-      extraOutput: read?.extraOutput ?? ""
+      pathSource: pathSource
     )
     cached = snapshot
     Self.report(snapshot, trigger: trigger)
@@ -272,8 +197,7 @@ final class ShellEnvironment: @unchecked Sendable {
     do {
       try process.run()
     } catch {
-      return ShellRead(
-        shellPath: shell, outcome: .failedToStart, exitCode: nil, values: [:], extraOutput: "")
+      return ShellRead(shellPath: shell, outcome: .failedToStart, values: [:])
     }
     reader.start()
 
@@ -284,8 +208,7 @@ final class ShellEnvironment: @unchecked Sendable {
     }
     if exited.wait(timeout: .now() + readTimeout) == .timedOut {
       process.terminate()
-      return ShellRead(
-        shellPath: shell, outcome: .timedOut, exitCode: nil, values: [:], extraOutput: "")
+      return ShellRead(shellPath: shell, outcome: .timedOut, values: [:])
     }
 
     // A background job started by the shell file can hold stdout open, so don't wait for EOF.
@@ -296,9 +219,7 @@ final class ShellEnvironment: @unchecked Sendable {
     return ShellRead(
       shellPath: shell,
       outcome: values["PATH"] == nil ? .noPath : .ok,
-      exitCode: process.terminationStatus,
-      values: values,
-      extraOutput: textOutsideMarkers(output)
+      values: values
     )
   }
 
@@ -324,18 +245,6 @@ final class ShellEnvironment: @unchecked Sendable {
   private static func isTerminalSessionName(_ name: String) -> Bool {
     terminalSessionNames.contains(name)
       || terminalSessionPrefixes.contains { name.hasPrefix($0) }
-  }
-
-  private static func textOutsideMarkers(_ output: String) -> String {
-    guard
-      let firstMarker = output.range(of: startMarker),
-      let lastMarker = output.range(of: endMarker, options: .backwards)
-    else {
-      return output.trimmingCharacters(in: .whitespacesAndNewlines)
-    }
-    let outside =
-      String(output[..<firstMarker.lowerBound]) + String(output[lastMarker.upperBound...])
-    return outside.trimmingCharacters(in: .whitespacesAndNewlines)
   }
 
   private static func readLaunchctlPath() -> String? {
@@ -438,18 +347,5 @@ final class ShellEnvironment: @unchecked Sendable {
     print(
       "[ShellEnvironment] Read \(snapshot.shellPath) (\(trigger)): \(snapshot.outcome.rawValue) "
         + "in \(snapshot.durationMs)ms, PATH from \(snapshot.pathSource)")
-  }
-
-  /// Makes escape codes readable in the debug log, e.g. ESC becomes \x1B.
-  private static func visible(_ text: String) -> String {
-    var result = ""
-    for scalar in text.unicodeScalars {
-      if scalar.value < 0x20 && scalar != "\n" && scalar != "\t" {
-        result += String(format: "\\x%02X", scalar.value)
-      } else {
-        result.unicodeScalars.append(scalar)
-      }
-    }
-    return result
   }
 }
