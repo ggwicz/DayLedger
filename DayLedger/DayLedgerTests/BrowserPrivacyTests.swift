@@ -271,11 +271,11 @@ final class BrowserPrivacyDecisionTests: XCTestCase {
       .record)
   }
 
-  func testReasonAnalyticsNamesCarryNoURL() {
-    XCTAssertEqual(BrowserPrivacyReason.privateWindow.analyticsName, "private_window")
-    XCTAssertEqual(BrowserPrivacyReason.customSite.analyticsName, "custom_site")
+  func testReasonLogNamesCarryNoURL() {
+    XCTAssertEqual(BrowserPrivacyReason.privateWindow.logName, "private_window")
+    XCTAssertEqual(BrowserPrivacyReason.customSite.logName, "custom_site")
     XCTAssertEqual(
-      BrowserPrivacyReason.category(.health).analyticsName, "category_health")
+      BrowserPrivacyReason.category(.health).logName, "category_health")
   }
 
   func testNormalizedDomainsDropsJunkAndDuplicates() {

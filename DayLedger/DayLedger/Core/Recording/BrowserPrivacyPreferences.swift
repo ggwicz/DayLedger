@@ -154,7 +154,7 @@ enum BrowserPrivacyReason: Equatable, Sendable {
   }
 
   /// A reason name for log lines, never a URL or a domain.
-  var analyticsName: String {
+  var logName: String {
     switch self {
     case .privateWindow: return "private_window"
     case .customSite: return "custom_site"

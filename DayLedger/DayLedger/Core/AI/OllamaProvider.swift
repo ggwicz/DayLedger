@@ -41,7 +41,7 @@ final class OllamaProvider {
   // The local engine type in use
   var localEngine: String {
     if let injectedRuntimeConfiguration {
-      return injectedRuntimeConfiguration.analyticsProvider
+      return injectedRuntimeConfiguration.engineName
     }
     return UserDefaults.standard.string(forKey: "llmLocalEngine") ?? "ollama"
   }

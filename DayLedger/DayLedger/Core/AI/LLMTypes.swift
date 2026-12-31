@@ -84,7 +84,7 @@ enum LLMProviderID: String, Codable, CaseIterable {
   case openAICompatible = "openai_compatible"
   case local
 
-  var analyticsName: String {
+  var logName: String {
     switch self {
     case .gemini:
       return "gemini"

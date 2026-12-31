@@ -51,7 +51,7 @@ enum DailyRecapProvider: String, Codable, CaseIterable, Sendable {
     }
   }
 
-  var analyticsName: String {
+  var logName: String {
     rawValue
   }
 

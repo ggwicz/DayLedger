@@ -72,12 +72,12 @@ struct OpenAICompatibleRuntimeConfiguration: Sendable {
   let endpoint: String
   let modelID: String
   let bearerToken: String?
-  let analyticsProvider: String
+  let engineName: String
 
   init(
     configuration: OpenAICompatibleConfiguration,
     bearerToken: String?,
-    analyticsProvider: String = OpenAICompatiblePreferences.keychainProvider
+    engineName: String = OpenAICompatiblePreferences.keychainProvider
   ) {
     endpoint = configuration.baseURL
     modelID = configuration.modelID
@@ -85,10 +85,10 @@ struct OpenAICompatibleRuntimeConfiguration: Sendable {
     let trimmedToken = bearerToken?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
     self.bearerToken = trimmedToken.isEmpty ? nil : trimmedToken
 
-    let trimmedProvider = analyticsProvider.trimmingCharacters(in: .whitespacesAndNewlines)
-    self.analyticsProvider =
-      trimmedProvider.isEmpty
+    let trimmedEngineName = engineName.trimmingCharacters(in: .whitespacesAndNewlines)
+    self.engineName =
+      trimmedEngineName.isEmpty
       ? OpenAICompatiblePreferences.keychainProvider
-      : trimmedProvider
+      : trimmedEngineName
   }
 }

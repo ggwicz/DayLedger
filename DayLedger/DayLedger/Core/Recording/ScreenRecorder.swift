@@ -550,7 +550,7 @@ final class ScreenRecorder: NSObject, @unchecked Sendable {
         }
         try appendFrame(
           placeholder, capturedAt: captureTime, idleSecondsAtCapture: idleSecondsAtCapture)
-        dbg("🔒 Screenshot redacted for browser window (\(blockedBrowser.reason.analyticsName))")
+        dbg("🔒 Screenshot redacted for browser window (\(blockedBrowser.reason.logName))")
         return .succeeded
       }
 

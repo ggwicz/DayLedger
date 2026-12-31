@@ -734,8 +734,8 @@ final class LLMService: LLMServicing {
       // backup fails too, this is the error the user is told about.
       var primaryFailure: Error?
       print(
-        "🧭 [LLMService] processBatch selected primary=\(primaryProviderID.analyticsName) "
-          + "label=\(primaryProviderLabel) backup=\(configuredBackup?.analyticsName ?? "none")"
+        "🧭 [LLMService] processBatch selected primary=\(primaryProviderID.logName) "
+          + "label=\(primaryProviderLabel) backup=\(configuredBackup?.logName ?? "none")"
       )
 
       do {

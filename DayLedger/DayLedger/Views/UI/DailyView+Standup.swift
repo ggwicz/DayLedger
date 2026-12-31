@@ -282,7 +282,7 @@ extension DailyView {
     standupRegenerateResetTask?.cancel()
 
     print(
-      "[Daily] Regenerate started run_id=\(regenerateRunId) day=\(dayString) provider=\(selectedProvider.analyticsName) model=\(selectedProvider.modelOrTool ?? "default")"
+      "[Daily] Regenerate started run_id=\(regenerateRunId) day=\(dayString) provider=\(selectedProvider.logName) model=\(selectedProvider.modelOrTool ?? "default")"
     )
 
     standupRegenerateState = .regenerating
