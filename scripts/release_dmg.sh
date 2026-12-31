@@ -85,6 +85,7 @@ rm -rf "${SANITIZED_DIR}"
 mkdir -p "${SANITIZED_DIR}"
 # Copy without extended attributes or resource forks
 ditto --noextattr --norsrc "${APP_PATH}" "${SANITIZED_APP}"
+cp "${SCRIPT_DIR}/../LICENSE" "${SANITIZED_APP}/Contents/Resources/LICENSE"
 
 echo "[4/8] Codesigning (no --deep)…"
 # Ensure any stray metadata is gone
