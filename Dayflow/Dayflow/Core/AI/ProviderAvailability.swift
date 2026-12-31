@@ -1,6 +1,6 @@
 //
 //  ProviderAvailability.swift
-//  Dayflow
+//  DayLedger
 //
 //  Keeps batches away from a provider that is known to be down, and from the network while the
 //  Mac is offline or asleep. A batch that is kept back is waiting, not failed: it is retried on
@@ -61,10 +61,10 @@ struct BatchHeldError: LocalizedError {
       return "Recorded and saved. Cards appear here as soon as the problem is fixed."
     case .offline:
       return
-        "Recorded and saved. This Mac was offline, so Dayflow will make these cards when the internet is back."
+        "Recorded and saved. This Mac was offline, so DayLedger will make these cards when the internet is back."
     case .interrupted:
       return
-        "Recorded and saved. This Mac went to sleep or lost its connection while Dayflow was working on this, so it will try again shortly."
+        "Recorded and saved. This Mac went to sleep or lost its connection while DayLedger was working on this, so it will try again shortly."
     }
   }
 }
@@ -157,7 +157,7 @@ final class ProviderHoldStore: @unchecked Sendable {
   }
 
   /// Lets the next batch try every held provider for real, e.g. after the user comes back to
-  /// Dayflow and may have fixed the problem somewhere else.
+  /// DayLedger and may have fixed the problem somewhere else.
   func allowNextAttemptNow(now: Date = Date()) {
     lock.lock()
     defer { lock.unlock() }
@@ -306,7 +306,7 @@ final class ConnectivityMonitor: @unchecked Sendable {
 
   private let lock = NSLock()
   private let pathMonitor = NWPathMonitor()
-  private let monitorQueue = DispatchQueue(label: "com.dayflow.connectivityMonitor")
+  private let monitorQueue = DispatchQueue(label: "com.ggwicz.dayledger.connectivityMonitor")
   private var isStarted = false
   private var online = true
   private var lastSleepAt: Date?

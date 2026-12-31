@@ -1,12 +1,12 @@
 //
 //  CategoryPickerView.swift
-//  Dayflow
+//  DayLedger
 //
 
 import SwiftUI
 
 struct CategoryPickerView: View {
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
 
   let currentCategory: String
   let categories: [TimelineCategory]
@@ -46,7 +46,7 @@ struct CategoryPickerView: View {
             // Main text
             HStack(alignment: .top, spacing: 0) {
               Text(
-                "To help Dayflow organize your activities more accurately, try adding more details to the descriptions in your categories "
+                "To help DayLedger organize your activities more accurately, try adding more details to the descriptions in your categories "
               )
               .font(Font.custom("Figtree", size: 10).weight(.medium))
               .foregroundColor(helperTextColor)
@@ -181,7 +181,7 @@ struct CategoryPickerView: View {
 }
 
 struct CategoryPill: View {
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
 
   let category: TimelineCategory
   let isSelected: Bool

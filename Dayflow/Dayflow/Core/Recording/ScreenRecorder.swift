@@ -1,6 +1,6 @@
 //
 //  ScreenRecorder.swift
-//  Dayflow
+//  DayLedger
 //
 //  Rewritten to use SCScreenshotManager for periodic screenshots
 //  instead of continuous video capture. This eliminates the screen
@@ -138,7 +138,7 @@ final class ScreenRecorder: NSObject, @unchecked Sendable {
 
   // MARK: - Properties
 
-  private let q = DispatchQueue(label: "com.dayflow.recorder", qos: .userInitiated)
+  private let q = DispatchQueue(label: "com.ggwicz.dayledger.recorder", qos: .userInitiated)
   private var captureTimer: DispatchSourceTimer?
   private var sub: AnyCancellable?
   private var activeDisplaySub: AnyCancellable?

@@ -1,6 +1,6 @@
 //
 //  WriteCommands.swift
-//  dayflow-cli
+//  dayledger-cli
 //
 //  Write commands travel to the running app over the bridge. Reversible
 //  edits just happen; destructive ones (category remove, activity delete)
@@ -24,7 +24,7 @@ func collectFlagValues(_ name: String, in arguments: [String]) -> [String] {
 
 private func requireEditsEnabled() {
   guard AgentBridge.editsEnabled else {
-    let message = "Editing is off. Turn on \"Allow edits\" in Dayflow → Settings → AI Tools."
+    let message = "Editing is off. Turn on \"Allow edits\" in DayLedger → Settings → AI Tools."
     wantsJSON ? failJSON("edits_disabled", message, exitCode: 4) : fail(message, code: 4)
   }
 }
@@ -63,7 +63,7 @@ func runCategoriesWrite(subcommand: String, rest: [String]) {
   switch subcommand {
   case "add":
     guard let name = rest.first else {
-      fail("Usage: dayflow categories add <name> [--color <hex>]", code: 2)
+      fail("Usage: dayledger categories add <name> [--color <hex>]", code: 2)
     }
     var arguments: [String: Any] = ["name": name]
     if let color = flagValue("--color") { arguments["color"] = color }
@@ -72,7 +72,7 @@ func runCategoriesWrite(subcommand: String, rest: [String]) {
 
   case "rename":
     guard rest.count >= 2 else {
-      fail("Usage: dayflow categories rename <old-name> <new-name>", code: 2)
+      fail("Usage: dayledger categories rename <old-name> <new-name>", code: 2)
     }
     let data = sendOrFail(
       operation: "category_update", arguments: ["name": rest[0], "new_name": rest[1]])
@@ -80,7 +80,7 @@ func runCategoriesWrite(subcommand: String, rest: [String]) {
 
   case "color":
     guard rest.count >= 2 else {
-      fail("Usage: dayflow categories color <name> <hex>", code: 2)
+      fail("Usage: dayledger categories color <name> <hex>", code: 2)
     }
     let data = sendOrFail(
       operation: "category_update", arguments: ["name": rest[0], "color": rest[1]])
@@ -88,7 +88,7 @@ func runCategoriesWrite(subcommand: String, rest: [String]) {
 
   case "describe":
     guard rest.count >= 2 else {
-      fail("Usage: dayflow categories describe <name> <text>", code: 2)
+      fail("Usage: dayledger categories describe <name> <text>", code: 2)
     }
     let description = rest.dropFirst().joined(separator: " ")
     let data = sendOrFail(
@@ -97,7 +97,7 @@ func runCategoriesWrite(subcommand: String, rest: [String]) {
 
   case "remove":
     guard let name = rest.first else {
-      fail("Usage: dayflow categories remove <name>", code: 2)
+      fail("Usage: dayledger categories remove <name>", code: 2)
     }
     requireEditsEnabled()
     confirmDestructive(
@@ -116,7 +116,7 @@ func runCategoriesWrite(subcommand: String, rest: [String]) {
 
 func runTimelineWrite(subcommand: String, rest: [String]) {
   guard let idText = rest.first, let recordId = Int(idText) else {
-    fail("Usage: dayflow timeline \(subcommand) <record-id>", code: 2)
+    fail("Usage: dayledger timeline \(subcommand) <record-id>", code: 2)
   }
 
   switch subcommand {
@@ -148,7 +148,7 @@ func runTimelineWrite(subcommand: String, rest: [String]) {
 func runGoalSet(dayKey: String?) {
   guard let focusText = flagValue("--focus-minutes"), let focusMinutes = Int(focusText) else {
     fail(
-      "Usage: dayflow goal set [YYYY-MM-DD] --focus-minutes <n> "
+      "Usage: dayledger goal set [YYYY-MM-DD] --focus-minutes <n> "
         + "[--distraction-limit-minutes <n>] [--focus-category <name>]... "
         + "[--distraction-category <name>]...",
       code: 2)

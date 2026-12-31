@@ -1,6 +1,6 @@
 //
 //  CardsToReviewBadge.swift
-//  Dayflow
+//  DayLedger
 //
 //  Pill badge showing number of cards to review with stacked cards icon
 //
@@ -86,7 +86,7 @@ struct CardsToReviewButton: View {
 
   var body: some View {
     CardsToReviewBadge(count: count)
-      .dayflowPressScale(
+      .dayLedgerPressScale(
         isPressed,
         pressedScale: 0.97,
         animation: .spring(response: 0.3, dampingFraction: 0.7)

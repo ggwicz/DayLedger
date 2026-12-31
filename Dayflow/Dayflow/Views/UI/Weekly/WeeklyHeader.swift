@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct WeeklyHeader: View {
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
   @Environment(\.stylePreviewAfter) private var stylePreviewAfter
   let title: String
   let canNavigateForward: Bool
@@ -30,7 +30,7 @@ struct WeeklyHeader: View {
 }
 
 private struct WeeklyNavigationButton: View {
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
   @Environment(\.stylePreviewAfter) private var stylePreviewAfter
   let assetName: String
   var isEnabled = true
@@ -63,7 +63,7 @@ private struct WeeklyNavigationButton: View {
       .frame(width: hoverCircleSize, height: hoverCircleSize)
       .contentShape(Circle())
     }
-    .buttonStyle(DayflowPressScaleButtonStyle(enabled: isEnabled))
+    .buttonStyle(DayLedgerPressScaleButtonStyle(enabled: isEnabled))
     .disabled(!isEnabled)
     .onHover { hovering in
       withAnimation(.easeOut(duration: 0.12)) {

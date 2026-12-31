@@ -1,6 +1,6 @@
 //
 //  LongestFocusCard.swift
-//  Dayflow
+//  DayLedger
 //
 //  A card showing the longest focus duration with a timeline visualization
 //
@@ -37,7 +37,7 @@ struct FocusBlock: Identifiable {
 // MARK: - Main View
 
 struct LongestFocusCard: View {
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
 
   let focusBlocks: [FocusBlock]
 

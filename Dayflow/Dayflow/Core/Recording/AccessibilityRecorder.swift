@@ -1,6 +1,6 @@
 //
 //  AccessibilityRecorder.swift
-//  Dayflow
+//  DayLedger
 //
 //  Records what the user does, alongside the screenshots: clicks, shortcuts,
 //  what they typed into which field, and what changed on screen right after
@@ -46,13 +46,13 @@ final class AccessibilityRecorder: @unchecked Sendable {
   private static let keypadEnterKeyCode: Int64 = 76
   private static let escapeKeyCode: Int64 = 53
 
-  /// Dayflow's own UI is never read. Accessibility calls into our own process
+  /// DayLedger's own UI is never read. Accessibility calls into our own process
   /// run AppKit and SwiftUI code on the calling thread, and this recorder runs
   /// off the main thread, so reading ourselves would crash.
   private static let ownPID = ProcessInfo.processInfo.processIdentifier
 
   /// All state below is only touched on `queue`.
-  private let queue = DispatchQueue(label: "com.dayflow.accessibility", qos: .utility)
+  private let queue = DispatchQueue(label: "com.ggwicz.dayledger.accessibility", qos: .utility)
   private let reader = AccessibilityTreeReader()
   private let store = AccessibilityLogStore.shared
 
@@ -182,7 +182,7 @@ final class AccessibilityRecorder: @unchecked Sendable {
       CGEvent.tapEnable(tap: tap, enable: true)
       CFRunLoopRun()
     }
-    thread.name = "com.dayflow.accessibility.eventtap"
+    thread.name = "com.ggwicz.dayledger.accessibility.eventtap"
     thread.qualityOfService = .userInteractive
     thread.start()
     return tap
@@ -248,9 +248,9 @@ final class AccessibilityRecorder: @unchecked Sendable {
     switch input {
     case .mouseDown(let point, let isRight):
       mouseDownPoint = point
-      // The click may land on a Dayflow window (or menu bar icon) floating
+      // The click may land on a DayLedger window (or menu bar icon) floating
       // over another app, or in a blocked app before it becomes frontmost.
-      // Skip whenever any Dayflow window is under the pointer: asking
+      // Skip whenever any DayLedger window is under the pointer: asking
       // accessibility about our own window from this thread deadlocks SwiftUI.
       if reader.hasWindow(of: Self.ownPID, at: point) {
         mouseDownTarget = nil
@@ -446,7 +446,7 @@ final class AccessibilityRecorder: @unchecked Sendable {
 
   // MARK: - Helpers
 
-  /// Nil while Dayflow itself is frontmost, so nothing is read or recorded.
+  /// Nil while DayLedger itself is frontmost, so nothing is read or recorded.
   private func setFrontApp(_ app: NSRunningApplication?) {
     if let app, app.processIdentifier != Self.ownPID {
       frontApp = AccessibilityAppInfo(app)

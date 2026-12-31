@@ -1,6 +1,6 @@
 //
 //  ScreenshotThumbnailCache.swift
-//  Dayflow
+//  DayLedger
 //
 //  Bounded in-memory cache for screenshot preview thumbnails.
 //
@@ -14,12 +14,12 @@ final class ScreenshotThumbnailCache {
   private let cache = NSCache<NSString, NSImage>()
   private let queue: OperationQueue = {
     let q = OperationQueue()
-    q.name = "com.dayflow.screenshotthumbnailgen"
+    q.name = "com.ggwicz.dayledger.screenshotthumbnailgen"
     q.maxConcurrentOperationCount = 2
     q.qualityOfService = .userInitiated
     return q
   }()
-  private let syncQueue = DispatchQueue(label: "com.dayflow.screenshotthumbnailgen.sync")
+  private let syncQueue = DispatchQueue(label: "com.ggwicz.dayledger.screenshotthumbnailgen.sync")
   private var inflight: [String: [(NSImage?) -> Void]] = [:]
 
   private init() {

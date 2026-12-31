@@ -92,7 +92,7 @@ struct WeekTimelineGridView: View {
   @AppStorage("showTimelineAppIcons") private var showTimelineAppIcons = true
   @EnvironmentObject private var appState: AppState
   @EnvironmentObject private var categoryStore: CategoryStore
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
   @EnvironmentObject private var retryCoordinator: RetryCoordinator
   @ObservedObject private var pauseManager = PauseManager.shared
 

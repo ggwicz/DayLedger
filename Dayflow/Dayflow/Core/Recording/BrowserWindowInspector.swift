@@ -1,6 +1,6 @@
 //
 //  BrowserWindowInspector.swift
-//  Dayflow
+//  DayLedger
 //
 //  Reads the frontmost browser window's chrome through the accessibility API
 //  and decides whether this capture should be redacted. Runs on every capture

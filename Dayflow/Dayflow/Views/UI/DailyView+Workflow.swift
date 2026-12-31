@@ -437,7 +437,7 @@ extension DailyView {
 }
 
 private struct DailyNavigationButton: View {
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
 
   let assetName: String
   var isEnabled = true
@@ -471,7 +471,7 @@ private struct DailyNavigationButton: View {
       .frame(width: hoverCircleSize, height: hoverCircleSize)
       .contentShape(Circle())
     }
-    .buttonStyle(DayflowPressScaleButtonStyle(enabled: isEnabled))
+    .buttonStyle(DayLedgerPressScaleButtonStyle(enabled: isEnabled))
     .disabled(!isEnabled)
     .onHover { hovering in
       withAnimation(.easeOut(duration: 0.12)) {

@@ -1,6 +1,6 @@
 import XCTest
 
-@testable import Dayflow
+@testable import DayLedger
 
 /// The Daily brief's runs: models, tools, reading anti-repetition, and the Codex and Gemini paths.
 final class DailyBriefCommandOptionsTests: XCTestCase {
@@ -40,7 +40,7 @@ final class DailyBriefCommandOptionsTests: XCTestCase {
   }
 
   /// Extras (reading, news, completed) gets everything the docket run has: Read on agent
-  /// transcripts, the web, tool search, Dayflow's read-only tools, and the user's connectors.
+  /// transcripts, the web, tool search, DayLedger's read-only tools, and the user's connectors.
   func testExtrasGetsTheSameToolsAsDocket() throws {
     let docket = try options(.docket)
     let extras = try options(.extras)
@@ -57,7 +57,7 @@ final class DailyBriefCommandOptionsTests: XCTestCase {
   /// plugins and hooks don't load; older Claude CLIs drop the flag instead of failing.
   func testSettingSourcesFlagIsPassedAndDroppedOnOldCLIs() throws {
     let opts = ClaudeCLIStructuredOutputOptions(
-      tools: "", jsonSchema: "{}", name: "dayflow-daily-brief-summary", settingSources: "")
+      tools: "", jsonSchema: "{}", name: "dayledger-daily-brief-summary", settingSources: "")
     let runner = ChatCLIProcessRunner()
     let parts = runner.buildClaudeCommandParts(
       prompt: "ignored",

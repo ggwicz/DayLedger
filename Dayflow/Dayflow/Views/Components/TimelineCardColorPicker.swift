@@ -21,7 +21,7 @@ struct ColorOrganizerRoot: View {
   var completionButtonTitle: String?
   var showsTitles: Bool = true
   @EnvironmentObject private var categoryStore: CategoryStore
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
 
   private enum CategorySetupStage: String, Hashable {
     case details
@@ -234,7 +234,7 @@ struct ColorOrganizerRoot: View {
           text:
             String(
               localized:
-                "Dayflow organizes your activities by the category titles and descriptions you provide."
+                "DayLedger organizes your activities by the category titles and descriptions you provide."
             )
         )
         .frame(maxWidth: isCompact ? .infinity : 280, alignment: .leading)
@@ -244,14 +244,14 @@ struct ColorOrganizerRoot: View {
           text:
             String(
               localized:
-                "Try to provide as much details in the descriptions as you can to help Dayflow understand your workflow and habits."
+                "Try to provide as much details in the descriptions as you can to help DayLedger understand your workflow and habits."
             )
         )
         .frame(maxWidth: isCompact ? .infinity : 280, alignment: .leading)
       }
 
       Text(
-        "This step is optional. You can customize the categories or create new ones anytime while using Dayflow."
+        "This step is optional. You can customize the categories or create new ones anytime while using DayLedger."
       )
       .font(Font.custom("Figtree", size: 12).weight(.medium))
       .foregroundColor(
@@ -446,7 +446,7 @@ struct ColorOrganizerRoot: View {
       .frame(maxWidth: isCompact ? .infinity : 708)
       .frame(height: containerHeight, alignment: .topLeading)
 
-      Text("This step is optional. You can change the colors anytime while using Dayflow.")
+      Text("This step is optional. You can change the colors anytime while using DayLedger.")
         .font(Font.custom("Figtree", size: 12).weight(.medium))
         .foregroundColor(
           theme.isDark ? Color(hex: "BDBDBD") : Color(red: 0.48, green: 0.48, blue: 0.48)
@@ -595,7 +595,7 @@ struct ColorOrganizerRoot: View {
     let isEnabled: Bool
     let action: () -> Void
 
-    @Environment(\.dayflowTheme) private var theme
+    @Environment(\.dayLedgerTheme) private var theme
     @State private var isPressed = false
     @State private var isHovered = false
 
@@ -751,7 +751,7 @@ struct ColorOrganizerRoot: View {
   }
 }
 
-// App entry point intentionally omitted; DayflowApp provides the main entry.
+// App entry point intentionally omitted; DayLedgerApp provides the main entry.
 
 #Preview("Timeline Card Color Picker") {
   ColorOrganizerRoot()

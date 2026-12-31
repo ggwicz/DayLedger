@@ -1,6 +1,6 @@
 import XCTest
 
-@testable import Dayflow
+@testable import DayLedger
 
 final class CodexClaudeProviderTests: XCTestCase {
   private let runner = ChatCLIProcessRunner()
@@ -201,7 +201,7 @@ final class CodexClaudeProviderTests: XCTestCase {
   func testClaudeSessionCleanupRemovesOnlyItsSessionTranscript() throws {
     let fileManager = FileManager.default
     let fixture = fileManager.temporaryDirectory
-      .appendingPathComponent("Dayflow-Claude-OAuth-Test-\(UUID().uuidString)", isDirectory: true)
+      .appendingPathComponent("DayLedger-Claude-OAuth-Test-\(UUID().uuidString)", isDirectory: true)
     let project = fixture.appendingPathComponent("projects/test-project", isDirectory: true)
     try fileManager.createDirectory(at: project, withIntermediateDirectories: true)
     defer { try? fileManager.removeItem(at: fixture) }

@@ -1,6 +1,6 @@
 import XCTest
 
-@testable import Dayflow
+@testable import DayLedger
 
 final class LLMProviderRoutingTests: XCTestCase {
   private final class RecordingUserDefaults: UserDefaults {

@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct PromptCardStyle: ViewModifier {
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
   let width: CGFloat
 
   func body(content: Content) -> some View {

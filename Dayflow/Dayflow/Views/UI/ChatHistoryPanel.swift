@@ -1,6 +1,6 @@
 //
 //  ChatHistoryPanel.swift
-//  Dayflow
+//  DayLedger
 //
 //  Side panel listing saved chat conversations, grouped by recency.
 //
@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct ChatHistoryPanel: View {
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
 
   let conversations: [ChatConversationRecord]
   let currentConversationID: UUID?
@@ -128,7 +128,7 @@ struct ChatHistoryPanel: View {
 }
 
 private struct ChatHistoryRow: View {
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
 
   let conversation: ChatConversationRecord
   let isCurrent: Bool

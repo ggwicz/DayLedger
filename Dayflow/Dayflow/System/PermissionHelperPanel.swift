@@ -1,9 +1,9 @@
 //
 //  PermissionHelperPanel.swift
-//  Dayflow
+//  DayLedger
 //
 //  A small floating panel that sits next to System Settings while the user
-//  grants a permission. It shows the Dayflow icon, which the user can drag
+//  grants a permission. It shows the DayLedger icon, which the user can drag
 //  straight into the Settings list, and closes itself once access is on.
 //
 
@@ -511,8 +511,8 @@ private struct PermissionHelperView: View {
         .frame(maxWidth: .infinity)
       } else {
         VStack(alignment: .leading, spacing: 6) {
-          step(1, "Drag the Dayflow icon into the list in System Settings.")
-          step(2, "Turn on the switch next to Dayflow.")
+          step(1, "Drag the DayLedger icon into the list in System Settings.")
+          step(2, "Turn on the switch next to DayLedger.")
         }
       }
     }
@@ -533,7 +533,7 @@ private struct PermissionHelperView: View {
   }
 
   /// Dragging this hands System Settings the app bundle's file URL, the
-  /// same as dragging Dayflow.app from Finder.
+  /// same as dragging DayLedger.app from Finder.
   private var draggableIcon: some View {
     VStack(spacing: 6) {
       Image(nsImage: NSApp.applicationIconImage)
@@ -553,7 +553,7 @@ private struct PermissionHelperView: View {
           return NSItemProvider(object: Bundle.main.bundleURL as NSURL)
         }
         .help("Drag into the list in System Settings")
-      Text("Dayflow")
+      Text("DayLedger")
         .font(.custom("Figtree-Medium", size: 12))
         .foregroundColor(Color(hex: "5B5B5B"))
     }

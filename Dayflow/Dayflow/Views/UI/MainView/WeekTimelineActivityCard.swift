@@ -16,7 +16,7 @@ struct WeekTimelineCardPalette {
 }
 
 struct WeekTimelineActivityCard: View {
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
 
   let cardId: String
   let title: String

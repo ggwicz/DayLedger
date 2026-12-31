@@ -75,7 +75,7 @@ struct CodexMCPRegistration: @unchecked Sendable {
 
     let result = runCommand(
       executableURL,
-      ["mcp", "add", "dayflow", "--", cliPath, "mcp"]
+      ["mcp", "add", "dayledger", "--", cliPath, "mcp"]
     )
     guard result.exitCode == 0 else {
       return .failed(commandFailureMessage(action: .connect, result: result))
@@ -85,7 +85,7 @@ struct CodexMCPRegistration: @unchecked Sendable {
       return .failed(
         String(
           localized:
-            "Codex updated its configuration, but Dayflow couldn't verify the connection."))
+            "Codex updated its configuration, but DayLedger couldn't verify the connection."))
     }
     return .connected
   }
@@ -106,14 +106,14 @@ struct CodexMCPRegistration: @unchecked Sendable {
       break
     }
 
-    let result = runCommand(executableURL, ["mcp", "remove", "dayflow"])
+    let result = runCommand(executableURL, ["mcp", "remove", "dayledger"])
     guard result.exitCode == 0 else {
       return .failed(commandFailureMessage(action: .disconnect, result: result))
     }
 
     guard status(using: executableURL) == .available else {
       return .failed(
-        String(localized: "Codex removed the connection, but Dayflow couldn't verify the change."))
+        String(localized: "Codex removed the connection, but DayLedger couldn't verify the change."))
     }
     return .disconnected
   }
@@ -125,15 +125,15 @@ struct CodexMCPRegistration: @unchecked Sendable {
 
     let result = runCommand(
       executableURL,
-      ["mcp", "add", "dayflow", "--", cliPath, "mcp"]
+      ["mcp", "add", "dayledger", "--", cliPath, "mcp"]
     )
     if result.exitCode == 0, status(using: executableURL) == .connected {
-      print("AgentAccess: repaired stale Dayflow path in Codex")
+      print("AgentAccess: repaired stale DayLedger path in Codex")
     }
   }
 
   private func status(using executableURL: URL) -> Status {
-    let result = runCommand(executableURL, ["mcp", "get", "dayflow", "--json"])
+    let result = runCommand(executableURL, ["mcp", "get", "dayledger", "--json"])
     guard result.exitCode == 0 else {
       if isMissingServerResult(result) {
         return .available
@@ -144,7 +144,7 @@ struct CodexMCPRegistration: @unchecked Sendable {
     guard let data = result.stdout.data(using: .utf8),
       let configuration = try? JSONDecoder().decode(ServerConfiguration.self, from: data)
     else {
-      return .failed("Codex returned an unreadable Dayflow MCP configuration.")
+      return .failed("Codex returned an unreadable DayLedger MCP configuration.")
     }
 
     let transport = configuration.transport
@@ -155,7 +155,7 @@ struct CodexMCPRegistration: @unchecked Sendable {
     let args = transport.args ?? []
     let isCurrentRegistration =
       standardizedPath(command) == standardizedPath(cliPath) && args == ["mcp"]
-    let isRecognizableRegistration = isBundledDayflowHelper(command: command, args: args)
+    let isRecognizableRegistration = isBundledDayLedgerHelper(command: command, args: args)
     if isCurrentRegistration || isRecognizableRegistration {
       if configuration.enabled == false {
         return .disabled
@@ -167,22 +167,22 @@ struct CodexMCPRegistration: @unchecked Sendable {
 
   private func isMissingServerResult(_ result: CommandResult) -> Bool {
     let output = (result.stdout + "\n" + result.stderr).lowercased()
-    return output.contains("dayflow")
+    return output.contains("dayledger")
       && (output.contains("no mcp server") || output.contains("not found"))
   }
 
-  private func isBundledDayflowHelper(command: String, args: [String]) -> Bool {
+  private func isBundledDayLedgerHelper(command: String, args: [String]) -> Bool {
     guard args == ["mcp"] else { return false }
 
     let commandURL = URL(fileURLWithPath: command).standardizedFileURL
     let helpersURL = commandURL.deletingLastPathComponent()
     let contentsURL = helpersURL.deletingLastPathComponent()
     let appURL = contentsURL.deletingLastPathComponent()
-    return commandURL.lastPathComponent == "dayflow"
+    return commandURL.lastPathComponent == "dayledger"
       && helpersURL.lastPathComponent == "Helpers"
       && contentsURL.lastPathComponent == "Contents"
       && appURL.pathExtension == "app"
-      && appURL.deletingPathExtension().lastPathComponent == "Dayflow"
+      && appURL.deletingPathExtension().lastPathComponent == "DayLedger"
   }
 
   private func standardizedPath(_ path: String) -> String {
@@ -200,21 +200,21 @@ struct CodexMCPRegistration: @unchecked Sendable {
     switch action {
     case .connect:
       return detail.isEmpty
-        ? String(localized: "Codex couldn't connect to Dayflow.")
-        : String(localized: "Codex couldn't connect to Dayflow: \(detail)")
+        ? String(localized: "Codex couldn't connect to DayLedger.")
+        : String(localized: "Codex couldn't connect to DayLedger: \(detail)")
     case .disconnect:
       return detail.isEmpty
-        ? String(localized: "Codex couldn't disconnect from Dayflow.")
-        : String(localized: "Codex couldn't disconnect from Dayflow: \(detail)")
+        ? String(localized: "Codex couldn't disconnect from DayLedger.")
+        : String(localized: "Codex couldn't disconnect from DayLedger: \(detail)")
     case .check:
       return detail.isEmpty
-        ? String(localized: "Codex couldn't check the Dayflow connection.")
-        : String(localized: "Codex couldn't check the Dayflow connection: \(detail)")
+        ? String(localized: "Codex couldn't check the DayLedger connection.")
+        : String(localized: "Codex couldn't check the DayLedger connection: \(detail)")
     }
   }
 
   private var conflictingRegistrationMessage: String {
-    "Codex already has a custom MCP server named dayflow. Dayflow left it unchanged."
+    "Codex already has a custom MCP server named dayledger. DayLedger left it unchanged."
   }
 }
 

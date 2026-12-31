@@ -1,6 +1,6 @@
 //
 //  ChatToolExecutor.swift
-//  Dayflow
+//  DayLedger
 //
 //  Executes tool calls from the chat LLM and formats results.
 //

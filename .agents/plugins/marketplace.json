@@ -1,10 +1,10 @@
 {
-  "name": "dayflow",
-  "interface": { "displayName": "Dayflow" },
+  "name": "dayledger",
+  "interface": { "displayName": "DayLedger" },
   "plugins": [
     {
-      "name": "dayflow",
-      "source": { "source": "local", "path": "./plugins/dayflow" },
+      "name": "dayledger",
+      "source": { "source": "local", "path": "./plugins/dayledger" },
       "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
       "category": "Productivity"
     }

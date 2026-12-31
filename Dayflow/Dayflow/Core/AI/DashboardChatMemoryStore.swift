@@ -1,6 +1,6 @@
 //
 //  DashboardChatMemoryStore.swift
-//  Dayflow
+//  DayLedger
 //
 //  Persists a single dashboard chat memory blob.
 //

@@ -1,6 +1,6 @@
 //
 //  TimelineFailureClassifier.swift
-//  Dayflow
+//  DayLedger
 //
 //  Classifies timeline-generation failures into user-facing categories.
 //  It is the only place failure copy lives: the plain-language sentence on
@@ -27,7 +27,7 @@ enum TimelineFailureKind: String {
   case modelMisconfigured = "model_misconfigured"
   case notConfigured = "not_configured"
 
-  // Non-actionable: Dayflow retries these on its own.
+  // Non-actionable: DayLedger retries these on its own.
   case transient = "transient"
   case modelFlaky = "model_flaky"
   case unknown = "unknown"
@@ -71,7 +71,7 @@ struct TimelineFailureClassification {
   /// someone who doesn't know what an API or JSON is.
   func cardMessage(fallbackProviderLabel: String?) -> String {
     let provider = resolvedProvider(fallbackProviderLabel)
-    let catchUp = "Dayflow will catch up automatically once that's done."
+    let catchUp = "DayLedger will catch up automatically once that's done."
 
     switch kind {
     case .providerLoginExpired:
@@ -82,18 +82,18 @@ struct TimelineFailureClassification {
 
     case .cliNotInstalled:
       return
-        "Dayflow couldn't find \(provider)'s command-line tool on this Mac. Reinstall it, or switch providers in Settings. \(catchUp)"
+        "DayLedger couldn't find \(provider)'s command-line tool on this Mac. Reinstall it, or switch providers in Settings. \(catchUp)"
 
     case .cliOutdated:
       return
-        "Your Codex command-line tool is too old for the model Dayflow uses. Run `\(Self.codexUpdateCommand)` in Terminal to update it. \(catchUp)"
+        "Your Codex command-line tool is too old for the model DayLedger uses. Run `\(Self.codexUpdateCommand)` in Terminal to update it. \(catchUp)"
 
     case .localEngineOffline:
-      return "Dayflow couldn't reach Ollama or LM Studio on this Mac. Open it. \(catchUp)"
+      return "DayLedger couldn't reach Ollama or LM Studio on this Mac. Open it. \(catchUp)"
 
     case .localModelMissing:
       return
-        "Your local model isn't loaded. Open Ollama or LM Studio and load the model you picked in Dayflow. \(catchUp)"
+        "Your local model isn't loaded. Open Ollama or LM Studio and load the model you picked in DayLedger. \(catchUp)"
 
     case .apiKeyProblem:
       return
@@ -101,7 +101,7 @@ struct TimelineFailureClassification {
 
     case .usageLimitHit:
       return
-        "You've used up your \(provider) plan's usage for now. Dayflow will catch up automatically once your limit resets."
+        "You've used up your \(provider) plan's usage for now. DayLedger will catch up automatically once your limit resets."
 
     case .outOfCredits:
       return
@@ -125,22 +125,22 @@ struct TimelineFailureClassification {
 
     case .modelMisconfigured:
       return
-        "The AI model Dayflow tried to use isn't available on your \(provider) account. Pick a different one in Settings, under Providers. \(catchUp)"
+        "The AI model DayLedger tried to use isn't available on your \(provider) account. Pick a different one in Settings, under Providers. \(catchUp)"
 
     case .notConfigured:
       return "No AI provider is connected yet. Connect one in Settings, under Providers. \(catchUp)"
 
     case .transient:
       return
-        "Dayflow couldn't reach \(provider) because the connection dropped or its servers were busy. Dayflow will try again automatically."
+        "DayLedger couldn't reach \(provider) because the connection dropped or its servers were busy. DayLedger will try again automatically."
 
     case .modelFlaky:
       return
-        "The AI's reply came back jumbled, so Dayflow couldn't turn it into cards. This usually sorts itself out, and Dayflow will try again automatically."
+        "The AI's reply came back jumbled, so DayLedger couldn't turn it into cards. This usually sorts itself out, and DayLedger will try again automatically."
 
     case .unknown:
       return
-        "Something went wrong while turning this time into cards. Dayflow will try again automatically."
+        "Something went wrong while turning this time into cards. DayLedger will try again automatically."
     }
   }
 
@@ -151,7 +151,7 @@ struct TimelineFailureClassification {
   }
 
   /// Copy for the bottom-right card, or nil when the failure isn't worth
-  /// interrupting the user for (Dayflow retries those on its own).
+  /// interrupting the user for (DayLedger retries those on its own).
   func toastContent(fallbackProviderLabel: String?) -> TimelineFailureToastContent? {
     let provider = resolvedProvider(fallbackProviderLabel)
     var content = baseToastContent(provider: provider)
@@ -166,7 +166,7 @@ struct TimelineFailureClassification {
         return TimelineFailureToastContent(
           title: "\(provider) is signed out",
           body:
-            "Sign in again from provider settings so Dayflow can turn your activity into cards.",
+            "Sign in again from provider settings so DayLedger can turn your activity into cards.",
           steps: [],
           command: nil
         )
@@ -182,16 +182,16 @@ struct TimelineFailureClassification {
     case .cliNotInstalled:
       guard let installCommand = installCommand(for: provider) else {
         return TimelineFailureToastContent(
-          title: "Dayflow can't find \(provider)",
+          title: "DayLedger can't find \(provider)",
           body:
-            "Dayflow couldn't find \(provider)'s command-line tool on this Mac. Reinstall it, or switch providers.",
+            "DayLedger couldn't find \(provider)'s command-line tool on this Mac. Reinstall it, or switch providers.",
           steps: [],
           command: nil
         )
       }
       return TimelineFailureToastContent(
-        title: "Dayflow can't find \(provider)",
-        body: "Dayflow uses \(provider)'s command-line tool, but couldn't find it on this Mac.",
+        title: "DayLedger can't find \(provider)",
+        body: "DayLedger uses \(provider)'s command-line tool, but couldn't find it on this Mac.",
         steps: ["Open Terminal and run"],
         command: installCommand
       )
@@ -199,7 +199,7 @@ struct TimelineFailureClassification {
     case .cliOutdated:
       return TimelineFailureToastContent(
         title: "Codex needs an update",
-        body: "Your Codex command-line tool is too old for the model Dayflow uses.",
+        body: "Your Codex command-line tool is too old for the model DayLedger uses.",
         steps: ["Open Terminal and run"],
         command: Self.codexUpdateCommand
       )
@@ -207,7 +207,7 @@ struct TimelineFailureClassification {
     case .localEngineOffline:
       return TimelineFailureToastContent(
         title: "Ollama or LM Studio isn't running",
-        body: "Dayflow can't reach your local model.",
+        body: "DayLedger can't reach your local model.",
         steps: ["Open Ollama or LM Studio"],
         command: nil
       )
@@ -215,8 +215,8 @@ struct TimelineFailureClassification {
     case .localModelMissing:
       return TimelineFailureToastContent(
         title: "Your local model isn't loaded",
-        body: "Dayflow reached Ollama or LM Studio, but the model it uses isn't available.",
-        steps: ["Open Ollama or LM Studio", "Download or load the model you picked in Dayflow"],
+        body: "DayLedger reached Ollama or LM Studio, but the model it uses isn't available.",
+        steps: ["Open Ollama or LM Studio", "Download or load the model you picked in DayLedger"],
         command: nil
       )
 
@@ -232,7 +232,7 @@ struct TimelineFailureClassification {
       return TimelineFailureToastContent(
         title: "You've hit \(provider)'s usage limit",
         body:
-          "Dayflow will catch up on its own when your limit resets. To keep going now, add a backup provider.",
+          "DayLedger will catch up on its own when your limit resets. To keep going now, add a backup provider.",
         steps: [],
         command: nil
       )
@@ -276,7 +276,7 @@ struct TimelineFailureClassification {
       return TimelineFailureToastContent(
         title: "Your selected model isn't available",
         body:
-          "The model Dayflow tried to use isn't available on your \(provider) account. Pick a different one.",
+          "The model DayLedger tried to use isn't available on your \(provider) account. Pick a different one.",
         steps: [],
         command: nil
       )
@@ -331,7 +331,7 @@ struct TimelineFailureClassification {
     }
   }
 
-  /// The provider Dayflow can sign back in to with its own Sign in button, when being signed
+  /// The provider DayLedger can sign back in to with its own Sign in button, when being signed
   /// out is the problem. AWS sessions and API-key providers have no such button.
   func signInProvider(fallbackProviderLabel: String?) -> LLMProviderID? {
     guard kind == .providerLoginExpired else { return nil }
@@ -387,7 +387,7 @@ enum TimelineFailureClassifier {
   static func classify(_ error: Error) -> TimelineFailureClassification {
     let lower = error.localizedDescription.lowercased()
     // The error's type and code come first: macOS writes network errors in the user's language,
-    // and Dayflow's own reply checks are translated too, so their text can't be matched.
+    // and DayLedger's own reply checks are translated too, so their text can't be matched.
     let failureKind: TimelineFailureKind
     if let known = Self.kind(forTypeOf: error) {
       failureKind = known
@@ -431,7 +431,7 @@ enum TimelineFailureClassifier {
     "OpenAICompatibleProvider",
   ]
 
-  /// Dayflow's own checks on a model's reply. Some of these types are private to their
+  /// DayLedger's own checks on a model's reply. Some of these types are private to their
   /// provider, so they are matched by name.
   private static let replyCheckTypeNames = [
     "ClaudeOutputValidationError", "ClaudeStrictJSONParserError", "ClaudeCardGenerationError",
@@ -512,7 +512,7 @@ enum TimelineFailureClassifier {
   /// Ordered: first matching rule wins, so specific/actionable rules must
   /// stay above the broad transient and model-flaky catch-alls.
   private static let rules: [(kind: TimelineFailureKind, patterns: [String])] = [
-    // Dayflow's own checks on the model's reply. These messages can quote a
+    // DayLedger's own checks on the model's reply. These messages can quote a
     // card title ("Card 1 'Fixing OAuth login' is only 8 minutes long"), so
     // they must match before the short patterns below read words in the title.
     (
@@ -538,7 +538,7 @@ enum TimelineFailureClassifier {
       [
         "is not supported when using codex with a chatgpt account",
         "is not found for api version", "not_found_error",
-        // A gateway in front of Claude that doesn't know the model Dayflow asks for.
+        // A gateway in front of Claude that doesn't know the model DayLedger asks for.
         "is not a valid llm model",
       ]
     ),

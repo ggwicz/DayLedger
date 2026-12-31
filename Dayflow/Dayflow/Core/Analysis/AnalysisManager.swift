@@ -1,6 +1,6 @@
 //
 //  AnalysisManager.swift
-//  Dayflow
+//  DayLedger
 //
 //  Re‑written 2025‑05‑07 to use the new `GeminiServicing.processBatch` API.
 //  • Drops the per‑chunk URL plumbing – the service handles stitching/encoding.
@@ -47,7 +47,7 @@ final class AnalysisManager: AnalysisManaging {
 
   private var analysisTimer: Timer?
   private var isProcessing = false
-  private let queue = DispatchQueue(label: "com.dayflow.geminianalysis.queue", qos: .utility)
+  private let queue = DispatchQueue(label: "com.ggwicz.dayledger.geminianalysis.queue", qos: .utility)
 
   // Automatic catch-up: after any batch succeeds, failed batches from the last
   // 24 hours are retried one at a time. The three properties below are only
@@ -105,7 +105,7 @@ final class AnalysisManager: AnalysisManaging {
     )
 
     guard appActiveObserver == nil else { return }
-    // Coming back to Dayflow often means the user just fixed a provider somewhere else, so
+    // Coming back to DayLedger often means the user just fixed a provider somewhere else, so
     // let the next batch try a held provider for real.
     appActiveObserver = NotificationCenter.default.addObserver(
       forName: NSApplication.didBecomeActiveNotification, object: nil, queue: nil

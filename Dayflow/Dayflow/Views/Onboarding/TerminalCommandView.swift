@@ -1,6 +1,6 @@
 //
 //  TerminalCommandView.swift
-//  Dayflow
+//  DayLedger
 //
 //  Terminal command display with copy functionality
 //
@@ -38,7 +38,7 @@ struct TerminalCommandView: View {
           .frame(maxWidth: .infinity, alignment: .leading)
       }
       .overlay(alignment: .trailing) {
-        DayflowSurfaceButton(
+        DayLedgerSurfaceButton(
           action: copyCommand,
           content: {
             HStack(spacing: 6) {

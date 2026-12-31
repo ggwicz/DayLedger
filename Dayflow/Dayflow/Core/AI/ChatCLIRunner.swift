@@ -1,6 +1,6 @@
 //
 //  ChatCLIRunner.swift
-//  Dayflow
+//  DayLedger
 //
 //  Process execution and JSONL parsing for ChatCLI providers.
 //  Handles PTY allocation, shell execution, and streaming event parsing.

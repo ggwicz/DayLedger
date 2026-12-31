@@ -1,10 +1,10 @@
 import XCTest
 
-@testable import Dayflow
+@testable import DayLedger
 
 final class AgentClientRegistrationTests: XCTestCase {
   private let executableURL = URL(fileURLWithPath: "/tmp/codex")
-  private let cliPath = "/Applications/Dayflow.app/Contents/Helpers/dayflow"
+  private let cliPath = "/Applications/DayLedger.app/Contents/Helpers/dayledger"
 
   func testCodexIsTheFirstVisibleClient() {
     XCTAssertEqual(AgentClient.allCases.first, .codex)
@@ -26,32 +26,32 @@ final class AgentClientRegistrationTests: XCTestCase {
 
   func testStatusVerifiesTheExpectedCommandAndArguments() {
     let registration = makeRegistration { arguments in
-      XCTAssertEqual(arguments, ["mcp", "get", "dayflow", "--json"])
+      XCTAssertEqual(arguments, ["mcp", "get", "dayledger", "--json"])
       return self.connectedResult()
     }
 
     XCTAssertEqual(registration.status(), .connected)
   }
 
-  func testConnectReenablesADisabledDayflowRegistration() {
+  func testConnectReenablesADisabledDayLedgerRegistration() {
     var getCount = 0
     var commands: [[String]] = []
     let registration = makeRegistration { arguments in
       commands.append(arguments)
-      if arguments == ["mcp", "get", "dayflow", "--json"] {
+      if arguments == ["mcp", "get", "dayledger", "--json"] {
         getCount += 1
         return getCount == 1 ? self.connectedResult(enabled: false) : self.connectedResult()
       }
-      return .init(stdout: "Added global MCP server 'dayflow'.", stderr: "", exitCode: 0)
+      return .init(stdout: "Added global MCP server 'dayledger'.", stderr: "", exitCode: 0)
     }
 
     XCTAssertEqual(registration.connect(), .connected)
     XCTAssertEqual(
       commands,
       [
-        ["mcp", "get", "dayflow", "--json"],
-        ["mcp", "add", "dayflow", "--", cliPath, "mcp"],
-        ["mcp", "get", "dayflow", "--json"],
+        ["mcp", "get", "dayledger", "--json"],
+        ["mcp", "add", "dayledger", "--", cliPath, "mcp"],
+        ["mcp", "get", "dayledger", "--json"],
       ]
     )
   }
@@ -61,20 +61,20 @@ final class AgentClientRegistrationTests: XCTestCase {
     var getCount = 0
     let registration = makeRegistration { arguments in
       commands.append(arguments)
-      if arguments == ["mcp", "get", "dayflow", "--json"] {
+      if arguments == ["mcp", "get", "dayledger", "--json"] {
         getCount += 1
         return getCount == 1 ? self.missingResult : self.connectedResult()
       }
-      return .init(stdout: "Added global MCP server 'dayflow'.", stderr: "", exitCode: 0)
+      return .init(stdout: "Added global MCP server 'dayledger'.", stderr: "", exitCode: 0)
     }
 
     XCTAssertEqual(registration.connect(), .connected)
     XCTAssertEqual(
       commands,
       [
-        ["mcp", "get", "dayflow", "--json"],
-        ["mcp", "add", "dayflow", "--", cliPath, "mcp"],
-        ["mcp", "get", "dayflow", "--json"],
+        ["mcp", "get", "dayledger", "--json"],
+        ["mcp", "add", "dayledger", "--", cliPath, "mcp"],
+        ["mcp", "get", "dayledger", "--json"],
       ]
     )
   }
@@ -83,14 +83,14 @@ final class AgentClientRegistrationTests: XCTestCase {
     var commands: [[String]] = []
     let registration = makeRegistration { arguments in
       commands.append(arguments)
-      return self.configurationResult(command: "/usr/local/bin/dayflow-wrapper", args: ["serve"])
+      return self.configurationResult(command: "/usr/local/bin/dayledger-wrapper", args: ["serve"])
     }
 
     XCTAssertEqual(
       registration.connect(),
-      .failed("Codex already has a custom MCP server named dayflow. Dayflow left it unchanged.")
+      .failed("Codex already has a custom MCP server named dayledger. DayLedger left it unchanged.")
     )
-    XCTAssertEqual(commands, [["mcp", "get", "dayflow", "--json"]])
+    XCTAssertEqual(commands, [["mcp", "get", "dayledger", "--json"]])
   }
 
   func testConnectRepairsAStaleBundledHelperPath() {
@@ -98,20 +98,20 @@ final class AgentClientRegistrationTests: XCTestCase {
     var commands: [[String]] = []
     let registration = makeRegistration { arguments in
       commands.append(arguments)
-      if arguments == ["mcp", "get", "dayflow", "--json"] {
+      if arguments == ["mcp", "get", "dayledger", "--json"] {
         getCount += 1
         return getCount == 1
           ? self.configurationResult(
-            command: "/Applications/Old/Dayflow.app/Contents/Helpers/dayflow",
+            command: "/Applications/Old/DayLedger.app/Contents/Helpers/dayledger",
             args: ["mcp"]
           )
           : self.connectedResult()
       }
-      return .init(stdout: "Added global MCP server 'dayflow'.", stderr: "", exitCode: 0)
+      return .init(stdout: "Added global MCP server 'dayledger'.", stderr: "", exitCode: 0)
     }
 
     XCTAssertEqual(registration.connect(), .connected)
-    XCTAssertTrue(commands.contains(["mcp", "add", "dayflow", "--", cliPath, "mcp"]))
+    XCTAssertTrue(commands.contains(["mcp", "add", "dayledger", "--", cliPath, "mcp"]))
   }
 
   func testDisconnectRunsRemoveThenVerifiesItIsGone() {
@@ -119,50 +119,50 @@ final class AgentClientRegistrationTests: XCTestCase {
     var commands: [[String]] = []
     let registration = makeRegistration { arguments in
       commands.append(arguments)
-      if arguments == ["mcp", "get", "dayflow", "--json"] {
+      if arguments == ["mcp", "get", "dayledger", "--json"] {
         getCount += 1
         return getCount == 1 ? self.connectedResult() : self.missingResult
       }
-      return .init(stdout: "Removed global MCP server 'dayflow'.", stderr: "", exitCode: 0)
+      return .init(stdout: "Removed global MCP server 'dayledger'.", stderr: "", exitCode: 0)
     }
 
     XCTAssertEqual(registration.disconnect(), .disconnected)
     XCTAssertEqual(
       commands,
       [
-        ["mcp", "get", "dayflow", "--json"],
-        ["mcp", "remove", "dayflow"],
-        ["mcp", "get", "dayflow", "--json"],
+        ["mcp", "get", "dayledger", "--json"],
+        ["mcp", "remove", "dayledger"],
+        ["mcp", "get", "dayledger", "--json"],
       ]
     )
   }
 
-  func testDisconnectRemovesADisabledDayflowRegistration() {
+  func testDisconnectRemovesADisabledDayLedgerRegistration() {
     var getCount = 0
     var commands: [[String]] = []
     let registration = makeRegistration { arguments in
       commands.append(arguments)
-      if arguments == ["mcp", "get", "dayflow", "--json"] {
+      if arguments == ["mcp", "get", "dayledger", "--json"] {
         getCount += 1
         return getCount == 1 ? self.connectedResult(enabled: false) : self.missingResult
       }
-      return .init(stdout: "Removed global MCP server 'dayflow'.", stderr: "", exitCode: 0)
+      return .init(stdout: "Removed global MCP server 'dayledger'.", stderr: "", exitCode: 0)
     }
 
     XCTAssertEqual(registration.disconnect(), .disconnected)
     XCTAssertEqual(
       commands,
       [
-        ["mcp", "get", "dayflow", "--json"],
-        ["mcp", "remove", "dayflow"],
-        ["mcp", "get", "dayflow", "--json"],
+        ["mcp", "get", "dayledger", "--json"],
+        ["mcp", "remove", "dayledger"],
+        ["mcp", "get", "dayledger", "--json"],
       ]
     )
   }
 
   func testConnectSurfacesCodexFailureDetails() {
     let registration = makeRegistration { arguments in
-      if arguments == ["mcp", "get", "dayflow", "--json"] {
+      if arguments == ["mcp", "get", "dayledger", "--json"] {
         return self.missingResult
       }
       return .init(stdout: "", stderr: "permission denied", exitCode: 1)
@@ -170,14 +170,14 @@ final class AgentClientRegistrationTests: XCTestCase {
 
     XCTAssertEqual(
       registration.connect(),
-      .failed("Codex couldn't connect to Dayflow: permission denied")
+      .failed("Codex couldn't connect to DayLedger: permission denied")
     )
   }
 
   private var missingResult: CodexMCPRegistration.CommandResult {
     .init(
       stdout: "",
-      stderr: "Error: No MCP server named 'dayflow' found.",
+      stderr: "Error: No MCP server named 'dayledger' found.",
       exitCode: 1
     )
   }
@@ -205,7 +205,7 @@ final class AgentClientRegistrationTests: XCTestCase {
     enabled: Bool = true
   ) -> CodexMCPRegistration.CommandResult {
     let configuration: [String: Any] = [
-      "name": "dayflow",
+      "name": "dayledger",
       "enabled": enabled,
       "transport": [
         "type": "stdio",

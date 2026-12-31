@@ -4,7 +4,7 @@ import SwiftUI
 import UserNotifications
 
 struct DailyWorkflowGrid: View {
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
 
   let rows: [DailyWorkflowGridRow]
   let timelineWindow: DailyWorkflowTimelineWindow
@@ -390,7 +390,7 @@ func workflowTooltip(
 }
 
 struct DailyWorkflowTooltip: View {
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
 
   let durationMinutes: Double
   let title: String

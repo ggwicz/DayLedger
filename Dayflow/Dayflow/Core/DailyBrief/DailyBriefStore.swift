@@ -1,12 +1,12 @@
 //
 //  DailyBriefStore.swift
-//  Dayflow
+//  DayLedger
 //
 //  Owns the Daily brief: decides when to run it, stores each day's brief and
 //  what the user did with it, keeps saved images and feedback, and drives
 //  which brief screen is on top.
 //
-//  Files live in ~/Library/Application Support/Dayflow/daily_brief/:
+//  Files live in ~/Library/Application Support/DayLedger/daily_brief/:
 //    <day>/brief.json        one brief per logical day (4am boundary)
 //    <day>/images/           screenshots the brief shows (copied, so they outlive recordings)
 //    saved/saved.json        saved images index, plus the image files
@@ -229,7 +229,7 @@ final class DailyBriefStore: ObservableObject {
 
   nonisolated static func rootDirectory() -> URL {
     URL(fileURLWithPath: NSHomeDirectory())
-      .appendingPathComponent("Library/Application Support/Dayflow/daily_brief", isDirectory: true)
+      .appendingPathComponent("Library/Application Support/DayLedger/daily_brief", isDirectory: true)
   }
 
   nonisolated static func briefDirectory(for day: String) -> URL {
@@ -578,7 +578,7 @@ final class DailyBriefStore: ObservableObject {
 
   private static let introSeenKey = "dailyBriefIntroSeen"
 
-  /// The "Introducing Dayflow Daily Briefs" walkthrough is covering the brief. It shows the
+  /// The "Introducing DayLedger Daily Briefs" walkthrough is covering the brief. It shows the
   /// first time the brief opens, and again next time if it was closed some other way.
   @Published private(set) var showsIntro = false
 
@@ -904,7 +904,7 @@ final class DailyBriefStore: ObservableObject {
     persistBrief()
   }
 
-  /// Runs that ended while Dayflow wasn't watching (it quit, or the run outlived it) leave
+  /// Runs that ended while DayLedger wasn't watching (it quit, or the run outlived it) leave
   /// an exit code next to their output, so pick those up.
   func refreshDocketRuns() {
     guard let day = brief?.day else { return }

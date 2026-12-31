@@ -1,6 +1,6 @@
 //
 //  DaySummaryStats.swift
-//  Dayflow
+//  DayLedger
 //
 //  Pure stat computation for the "Your day so far" panel. Everything here is
 //  parameter-driven and safe to call from a background task — DaySummaryView

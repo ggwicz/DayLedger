@@ -1,6 +1,6 @@
 //
-//  DayflowApp.swift
-//  Dayflow
+//  DayLedgerApp.swift
+//  DayLedger
 //
 
 import SwiftUI
@@ -76,11 +76,11 @@ struct AppRootView: View {
   }
 }
 
-struct DayflowApp: App {
+struct DayLedgerApp: App {
   @NSApplicationDelegateAdaptor(AppDelegate.self) var delegate
   @AppStorage("didOnboard") private var didOnboard = false
   @StateObject private var systemAppearance = SystemAppearanceObserver()
-  @AppStorage(DayflowAppearance.storageKey) private var appearance: DayflowAppearance = .system
+  @AppStorage(DayLedgerAppearance.storageKey) private var appearance: DayLedgerAppearance = .system
   @AppStorage("useBlankUI") private var useBlankUI = false
   // Must be the shared instance: the agent bridge (AgentWriteHandlers) writes to
   // CategoryStore.shared, and a second in-memory copy here would overwrite those
@@ -98,7 +98,7 @@ struct DayflowApp: App {
   }
 
   var body: some Scene {
-    Window("Dayflow", id: "main") {
+    Window("DayLedger", id: "main") {
       ZStack {
         // Main app UI or onboarding
         Group {
@@ -111,7 +111,7 @@ struct DayflowApp: App {
             OnboardingFlow()
               .environmentObject(AppState.shared)
               .environmentObject(categoryStore)
-              .dayflowTheme(.light)
+              .dayLedgerTheme(.light)
           }
         }
       }
@@ -120,7 +120,7 @@ struct DayflowApp: App {
         MainWindowRegistrationView()
 
         if didOnboard {
-          DayflowWindowBackground()
+          DayLedgerWindowBackground()
             .ignoresSafeArea()
             .allowsHitTesting(false)
             .accessibilityHidden(true)
@@ -130,7 +130,7 @@ struct DayflowApp: App {
       .preferredColorScheme(
         didOnboard ? appearance.colorScheme(system: systemAppearance.colorScheme) : .light
       )
-      .resolveDayflowTheme()
+      .resolveDayLedgerTheme()
       .resolveStylePreview()
       .onAppear {
         NSApp.activate(ignoringOtherApps: true)
@@ -254,8 +254,8 @@ final class MainWindowController {
 }
 
 /// Full-window gradient behind the main app (Figma: dark linear / light radial).
-private struct DayflowWindowBackground: View {
-  @Environment(\.dayflowTheme) private var theme
+private struct DayLedgerWindowBackground: View {
+  @Environment(\.dayLedgerTheme) private var theme
 
   var body: some View {
     GeometryReader { proxy in

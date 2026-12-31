@@ -1,6 +1,6 @@
 //
 //  DocketDeckView.swift
-//  Dayflow
+//  DayLedger
 //
 //  "Take these off your plate": today's docket tasks as a stack of cards. The front card
 //  can be swiped (drag, or a two-finger trackpad swipe) left to dismiss or right to hand

@@ -1,13 +1,13 @@
 ---
 name: standup
-description: Draft a standup or daily status update from the user's Dayflow timeline. Use when the user asks for a standup, daily update, or "what did I do yesterday".
+description: Draft a standup or daily status update from the user's DayLedger timeline. Use when the user asks for a standup, daily update, or "what did I do yesterday".
 ---
 
-# Standup from Dayflow
+# Standup from DayLedger
 
 1. Work out which day the user means. "Yesterday" on a Monday usually means
    Friday; ask only if it is unclear.
-2. Call `get_daily` for that date. If Dayflow already wrote a Daily, use its
+2. Call `get_daily` for that date. If DayLedger already wrote a Daily, use its
    highlights, tasks, and blockers as the starting point.
 3. If there is no Daily, call `get_timeline` for the day and build the update
    from the activities, skipping `Idle`, `System`, and distraction entries.

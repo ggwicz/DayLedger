@@ -1,6 +1,6 @@
 //
 //  BrowserPrivacyPreferences.swift
-//  Dayflow
+//  DayLedger
 //
 //  What the user chose to hide in a browser. Everything stored here is a
 //  boolean or a category name — never a URL, and never anything read off a
@@ -99,7 +99,7 @@ enum BrowserPrivacyPreferences {
       return settings.hidePrivateWindows ? .hide(reason: .privateWindow) : .record
     }
 
-    // A window Dayflow can't classify is always recorded. (An "If Dayflow can't tell" setting that
+    // A window DayLedger can't classify is always recorded. (An "If DayLedger can't tell" setting that
     // could hide the whole browser was removed; its old saved value is ignored.)
     if privacy == .unknown {
       return .record

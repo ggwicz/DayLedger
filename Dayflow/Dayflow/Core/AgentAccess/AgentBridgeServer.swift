@@ -1,12 +1,12 @@
 //
 //  AgentBridgeServer.swift
-//  Dayflow
+//  DayLedger
 //
-//  The app side of the agent write channel. The bundled `dayflow` CLI (and
+//  The app side of the agent write channel. The bundled `dayledger` CLI (and
 //  its MCP server) read the database directly, but writes come here, because
 //  the app owns the category store and its UI must refresh when data changes.
 //
-//  Transport: a Unix domain socket at ~/Library/Application Support/Dayflow/
+//  Transport: a Unix domain socket at ~/Library/Application Support/DayLedger/
 //  agent.sock, mode 0600. One JSON request line per connection, one JSON
 //  response line back. The server only runs while "Allow edits" is on.
 //
@@ -27,18 +27,18 @@ final class AgentBridgeServer {
 
   private var listenFD: Int32 = -1
   private var acceptSource: DispatchSourceRead?
-  private let queue = DispatchQueue(label: "com.dayflow.agent-bridge", qos: .userInitiated)
+  private let queue = DispatchQueue(label: "com.ggwicz.dayledger.agent-bridge", qos: .userInitiated)
 
   static var socketPath: String {
     let appSupport = FileManager.default.urls(
       for: .applicationSupportDirectory, in: .userDomainMask)[0]
-    return appSupport.appendingPathComponent("Dayflow/agent.sock").path
+    return appSupport.appendingPathComponent("DayLedger/agent.sock").path
   }
 
   private static var writeLogPath: String {
     let appSupport = FileManager.default.urls(
       for: .applicationSupportDirectory, in: .userDomainMask)[0]
-    return appSupport.appendingPathComponent("Dayflow/agent-writes.log").path
+    return appSupport.appendingPathComponent("DayLedger/agent-writes.log").path
   }
 
   // MARK: - Lifecycle
@@ -142,12 +142,12 @@ final class AgentBridgeServer {
     }
 
     guard (message["protocol_version"] as? Int) == 1 else {
-      return failure("protocol_mismatch", "Update Dayflow. The CLI and app disagree on protocol.")
+      return failure("protocol_mismatch", "Update DayLedger. The CLI and app disagree on protocol.")
     }
 
     // Authoritative permission check, independent of whether the CLI checked.
     guard AgentAccessPreferences.editsEnabled else {
-      return failure("edits_disabled", "Editing is off in Dayflow → Settings → MCP / CLI.")
+      return failure("edits_disabled", "Editing is off in DayLedger → Settings → MCP / CLI.")
     }
 
     let arguments = message["arguments"] as? [String: Any] ?? [:]

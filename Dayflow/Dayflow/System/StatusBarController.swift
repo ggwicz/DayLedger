@@ -97,7 +97,7 @@ final class StatusBarController: NSObject, NSMenuDelegate {
 
     switch RecordingControl.currentMode() {
     case .active:
-      menu.addItem(.sectionHeader(title: String(localized: "Pause Dayflow")))
+      menu.addItem(.sectionHeader(title: String(localized: "Pause DayLedger")))
       menu.addItem(pauseStripItem())
     case .pausedTimed(let endTime):
       let time = endTime.formatted(date: .omitted, time: .shortened)
@@ -109,18 +109,18 @@ final class StatusBarController: NSObject, NSMenuDelegate {
 
     menu.addItem(.separator())
     menu.addItem(
-      actionItem(String(localized: "Open Dayflow"), #selector(openDayflow), symbol: "macwindow"))
+      actionItem(String(localized: "Open DayLedger"), #selector(openDayLedger), symbol: "macwindow"))
     menu.addItem(actionItem(String(localized: "Open Recordings"), #selector(openRecordingsFolder)))
     menu.addItem(.separator())
     menu.addItem(
       actionItem(
-        String(localized: "Quit Completely"), #selector(quitDayflow), keyEquivalent: "q",
+        String(localized: "Quit Completely"), #selector(quitDayLedger), keyEquivalent: "q",
         symbol: "power", tint: .systemRed))
   }
 
   /// "Claude is signed out · 3 hrs waiting · Click to sign in"
   private func problemItem(_ problem: TimelineFailureToastPayload) -> NSMenuItem {
-    var parts = [problem.title ?? String(localized: "Dayflow needs a hand")]
+    var parts = [problem.title ?? String(localized: "DayLedger needs a hand")]
     if let waiting = problem.waitingText {
       parts.append(String(localized: "\(waiting) waiting"))
     }
@@ -134,7 +134,7 @@ final class StatusBarController: NSObject, NSMenuDelegate {
 
   private func resumeItem() -> NSMenuItem {
     actionItem(
-      String(localized: "Resume Dayflow"), #selector(resumeRecording), symbol: "play.circle",
+      String(localized: "Resume DayLedger"), #selector(resumeRecording), symbol: "play.circle",
       tint: .systemBlue)
   }
 
@@ -191,10 +191,10 @@ final class StatusBarController: NSObject, NSMenuDelegate {
     }
   }
 
-  /// Opens Dayflow on the fix-it card, starting the browser sign-in when that is the fix.
+  /// Opens DayLedger on the fix-it card, starting the browser sign-in when that is the fix.
   @objc private func fixProviderProblem() {
     guard let problem = ProviderProblemCenter.shared.problem else { return }
-    openDayflow()
+    openDayLedger()
     NotificationCenter.default.post(name: .navigateToTimeline, object: nil)
     if let provider = problem.signInProviderID {
       ProviderSignIn.shared.start(provider)
@@ -212,13 +212,13 @@ final class StatusBarController: NSObject, NSMenuDelegate {
     let saved = ProviderProblemCenter.shared.acceptBackupOffer(backup)
     // Saving failed, so show the card, which can take the user to Settings.
     if !saved {
-      openDayflow()
+      openDayLedger()
       NotificationCenter.default.post(name: .navigateToTimeline, object: nil)
       ProviderProblemCenter.shared.showCardAgain()
     }
   }
 
-  @objc private func openDayflow() {
+  @objc private func openDayLedger() {
     let showDockIcon = UserDefaults.standard.object(forKey: "showDockIcon") as? Bool ?? true
     if showDockIcon {
       NSApp.setActivationPolicy(.regular)
@@ -233,7 +233,7 @@ final class StatusBarController: NSObject, NSMenuDelegate {
     NSWorkspace.shared.open(StorageManager.shared.recordingsRoot)
   }
 
-  @objc private func quitDayflow() {
+  @objc private func quitDayLedger() {
     AppDelegate.permitTermination()
     NSApp.terminate(nil)
   }

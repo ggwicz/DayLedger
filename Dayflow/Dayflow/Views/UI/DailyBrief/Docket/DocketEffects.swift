@@ -1,6 +1,6 @@
 //
 //  DocketEffects.swift
-//  Dayflow
+//  DayLedger
 //
 //  The front card's light effects from the prototype:
 //    Scan    on entrance, the card's text appears from the top down behind a wide, soft,

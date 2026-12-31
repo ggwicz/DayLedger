@@ -65,7 +65,7 @@ extension MainView {
       return
     }
 
-    // New users: wait until Dayflow has real data (3 prior days of activity)
+    // New users: wait until DayLedger has real data (3 prior days of activity)
     // before asking them to set targets. Not marked handled, so the prompt
     // starts appearing the day the threshold is crossed.
     let activeDays = StorageManager.shared.countDistinctTimelineDays(excludingDay: promptDay)

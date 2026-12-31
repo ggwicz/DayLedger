@@ -13,7 +13,7 @@ struct ActivityCard: View {
   var onTitleChange: ((String, TimelineActivity) -> Void)? = nil
   var onNavigateToCategoryEditor: (() -> Void)? = nil
   var onRetryBatchCompleted: ((Int64) -> Void)? = nil
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
   @Environment(\.stylePreviewAfter) private var stylePreviewAfter
   @EnvironmentObject private var appState: AppState
   @EnvironmentObject private var categoryStore: CategoryStore
@@ -142,7 +142,7 @@ struct ActivityCard: View {
                 .font(.system(size: 14, weight: .semibold))
                 .foregroundColor(.gray.opacity(0.7))
               Text(
-                "Cards are generated about every 15 minutes. If Dayflow is on and no cards show up within 30 minutes, please report a bug."
+                "Cards are generated about every 15 minutes. If DayLedger is on and no cards show up within 30 minutes, please report a bug."
               )
               .font(.custom("Figtree", size: 13))
               .foregroundColor(.gray.opacity(0.6))
@@ -154,7 +154,7 @@ struct ActivityCard: View {
               Text("Recording is off")
                 .font(.system(size: 14, weight: .semibold))
                 .foregroundColor(.gray.opacity(0.7))
-              Text("Dayflow recording is currently turned off, so cards aren’t being produced.")
+              Text("DayLedger recording is currently turned off, so cards aren’t being produced.")
                 .font(.custom("Figtree", size: 13))
                 .foregroundColor(.gray.opacity(0.6))
                 .multilineTextAlignment(.center)
@@ -417,7 +417,7 @@ struct ActivityCard: View {
     }
     return String(
       localized:
-        "This time couldn't be turned into cards yet. Dayflow will try again automatically. Your recording is saved."
+        "This time couldn't be turned into cards yet. DayLedger will try again automatically. Your recording is saved."
     )
   }
 
@@ -490,7 +490,7 @@ struct ActivityCard: View {
     if !isProcessing, let provider = providerProblems.problem?.signInProviderID,
       activity.waitingTitle == "Waiting for \(ProviderSignIn.displayName(for: provider))"
     {
-      // Waiting on a signed-out provider: signing in is the fix, and Dayflow retries after.
+      // Waiting on a signed-out provider: signing in is the fix, and DayLedger retries after.
       // Cards waiting for the internet or a retry after sleep keep their Retry button.
       signInButton(for: provider)
     } else if isProcessing {

@@ -1,9 +1,9 @@
 //
-//  DayflowTheme.swift
-//  Dayflow
+//  DayLedgerTheme.swift
+//  DayLedger
 //
 //  Single source of truth for light/dark styling. Every value here comes from
-//  the Figma "Interface refresh" file. Views read `@Environment(\.dayflowTheme)`
+//  the Figma "Interface refresh" file. Views read `@Environment(\.dayLedgerTheme)`
 //  instead of hardcoding hex colors so both appearances stay side by side.
 //
 
@@ -12,12 +12,12 @@ import SwiftUI
 // MARK: - Appearance preference
 
 /// User-facing appearance choice. Defaults to following the system.
-enum DayflowAppearance: String, CaseIterable, Identifiable {
+enum DayLedgerAppearance: String, CaseIterable, Identifiable {
   case system
   case light
   case dark
 
-  static let storageKey = "dayflowAppearance"
+  static let storageKey = "dayLedgerAppearance"
 
   var id: String { rawValue }
 
@@ -62,7 +62,7 @@ final class SystemAppearanceObserver: ObservableObject {
 
 // MARK: - Theme tokens
 
-struct DayflowTheme {
+struct DayLedgerTheme {
   let isDark: Bool
 
   // Window
@@ -226,14 +226,14 @@ struct DayflowTheme {
 
 // MARK: - Light
 
-extension DayflowTheme {
+extension DayLedgerTheme {
   /// The in-progress "After" light palette.
   static let light = lightPalette(after: true)
   /// The shipped light palette, rendered when the style preview is "Before".
   static let lightBefore = lightPalette(after: false)
 
-  private static func lightPalette(after: Bool) -> DayflowTheme {
-    DayflowTheme(
+  private static func lightPalette(after: Bool) -> DayLedgerTheme {
+    DayLedgerTheme(
       isDark: false,
       windowBackground: AnyShapeStyle(
         after
@@ -441,14 +441,14 @@ extension DayflowTheme {
 
 // MARK: - Dark
 
-extension DayflowTheme {
+extension DayLedgerTheme {
   /// The in-progress "After" dark palette.
   static let dark = darkPalette(after: true)
   /// The shipped dark palette, rendered when the style preview is "Before".
   static let darkBefore = darkPalette(after: false)
 
-  private static func darkPalette(after: Bool) -> DayflowTheme {
-    DayflowTheme(
+  private static func darkPalette(after: Bool) -> DayLedgerTheme {
+    DayLedgerTheme(
       isDark: true,
       windowBackground: AnyShapeStyle(
         LinearGradient(
@@ -650,27 +650,27 @@ extension DayflowTheme {
 
 // MARK: - Environment plumbing
 
-private struct DayflowThemeKey: EnvironmentKey {
-  static let defaultValue = DayflowTheme.light
+private struct DayLedgerThemeKey: EnvironmentKey {
+  static let defaultValue = DayLedgerTheme.light
 }
 
 extension EnvironmentValues {
-  var dayflowTheme: DayflowTheme {
-    get { self[DayflowThemeKey.self] }
-    set { self[DayflowThemeKey.self] = newValue }
+  var dayLedgerTheme: DayLedgerTheme {
+    get { self[DayLedgerThemeKey.self] }
+    set { self[DayLedgerThemeKey.self] = newValue }
   }
 }
 
 /// Resolves the theme from the effective color scheme and injects it.
 /// Attach once at the root of a window; every descendant reads
-/// `@Environment(\.dayflowTheme)`.
-private struct DayflowThemeResolver: ViewModifier {
+/// `@Environment(\.dayLedgerTheme)`.
+private struct DayLedgerThemeResolver: ViewModifier {
   @Environment(\.colorScheme) private var colorScheme
   @ObservedObject private var preview = StylePreview.shared
 
   func body(content: Content) -> some View {
     content.environment(
-      \.dayflowTheme,
+      \.dayLedgerTheme,
       colorScheme == .dark
         ? (preview.showAfter ? .dark : .darkBefore)
         : (preview.showAfter ? .light : .lightBefore))
@@ -678,14 +678,14 @@ private struct DayflowThemeResolver: ViewModifier {
 }
 
 extension View {
-  func resolveDayflowTheme() -> some View {
-    modifier(DayflowThemeResolver())
+  func resolveDayLedgerTheme() -> some View {
+    modifier(DayLedgerThemeResolver())
   }
 
   /// Forces a subtree to a specific theme regardless of the system appearance.
   /// Used by onboarding, which is designed light-only.
-  func dayflowTheme(_ theme: DayflowTheme) -> some View {
-    environment(\.dayflowTheme, theme)
+  func dayLedgerTheme(_ theme: DayLedgerTheme) -> some View {
+    environment(\.dayLedgerTheme, theme)
       .environment(\.colorScheme, theme.isDark ? .dark : .light)
   }
 }
@@ -695,7 +695,7 @@ extension View {
 extension Color {
   /// A color that resolves per appearance (light / dark) automatically, for
   /// static design tokens like `SettingsStyle` that can't read the environment.
-  static func dayflowAdaptive(light: NSColor, dark: NSColor) -> Color {
+  static func dayLedgerAdaptive(light: NSColor, dark: NSColor) -> Color {
     Color(
       nsColor: NSColor(name: nil) { appearance in
         let isDark = appearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua

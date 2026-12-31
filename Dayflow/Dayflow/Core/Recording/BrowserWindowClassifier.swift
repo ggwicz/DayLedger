@@ -1,6 +1,6 @@
 //
 //  BrowserWindowClassifier.swift
-//  Dayflow
+//  DayLedger
 //
 //  Decides whether a browser window is a private-browsing window, from the
 //  labels its accessibility tree exposes. Pure string logic: no accessibility

@@ -1,5 +1,5 @@
 import XCTest
-@testable import Dayflow
+@testable import DayLedger
 
 final class TimeParsingTests: XCTestCase {
     func testValidTimes() {

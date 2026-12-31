@@ -5,7 +5,7 @@ import SwiftUI
 // MARK: - Work Status Card
 
 struct WorkStatusCard: View {
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
 
   let status: ChatWorkStatus
   @Binding var showDetails: Bool
@@ -40,7 +40,7 @@ struct WorkStatusCard: View {
             .font(.custom("Figtree", size: 11).weight(.semibold))
             .foregroundColor(theme.textSecondary)
           }
-          .buttonStyle(DayflowPressScaleButtonStyle(pressedScale: 0.97))
+          .buttonStyle(DayLedgerPressScaleButtonStyle(pressedScale: 0.97))
           .pointingHandCursor()
         }
 
@@ -165,7 +165,7 @@ struct AnimatedEllipsis: View {
 }
 
 struct ToolStatusRow: View {
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
 
   let tool: ChatWorkStatus.ToolRun
   let showDetails: Bool

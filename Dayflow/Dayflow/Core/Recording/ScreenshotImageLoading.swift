@@ -1,6 +1,6 @@
 //
 //  ScreenshotImageLoading.swift
-//  Dayflow
+//  DayLedger
 //
 //  The one place consumers go to get pixels for a `Screenshot` row.
 //  Everything decodes through `FrameStore`, so callers never care whether

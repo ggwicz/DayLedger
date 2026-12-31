@@ -1,6 +1,6 @@
 import XCTest
 
-@testable import Dayflow
+@testable import DayLedger
 
 final class GeminiAPIHelperTests: XCTestCase {
   func testConnectionChecksTheKeyWithOneModelListRequest() async throws {

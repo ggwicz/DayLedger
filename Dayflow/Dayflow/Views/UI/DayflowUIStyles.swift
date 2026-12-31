@@ -1,6 +1,6 @@
 //
-//  DayflowUIStyles.swift
-//  Dayflow
+//  DayLedgerUIStyles.swift
+//  DayLedger
 //
 //  Reusable styling components for the new UI
 //
@@ -8,8 +8,8 @@
 import SwiftUI
 
 extension View {
-  /// Applies complete Dayflow style with rounded rectangle shape
-  func dayflowStyle(
+  /// Applies complete DayLedger style with rounded rectangle shape
+  func dayLedgerStyle(
     cornerRadius: CGFloat = 735.4068,
     backgroundColor: Color = .white
   ) -> some View {
@@ -18,15 +18,15 @@ extension View {
       .cornerRadius(cornerRadius)
   }
 
-  /// Applies complete Dayflow style with circle shape
-  func dayflowCircleStyle(backgroundColor: Color = .white) -> some View {
+  /// Applies complete DayLedger style with circle shape
+  func dayLedgerCircleStyle(backgroundColor: Color = .white) -> some View {
     self
       .background(backgroundColor)
       .clipShape(Circle())
   }
 }
 
-struct DayflowCircleButton<Content: View>: View {
+struct DayLedgerCircleButton<Content: View>: View {
   let action: () -> Void
   let size: CGSize
   let pressedScale: CGFloat
@@ -61,7 +61,7 @@ struct DayflowCircleButton<Content: View>: View {
       .contentShape(Circle())
     }
     .buttonStyle(
-      DayflowPressScaleButtonStyle(pressedScale: pressedScale, animation: pressAnimation)
+      DayLedgerPressScaleButtonStyle(pressedScale: pressedScale, animation: pressAnimation)
     )
     .contentShape(Circle())
     .hoverScaleEffect(scale: 1.02)
@@ -69,7 +69,7 @@ struct DayflowCircleButton<Content: View>: View {
   }
 }
 
-struct DayflowPillButton: View {
+struct DayLedgerPillButton: View {
   let text: String
   let font: Font
   let foregroundColor: Color
@@ -106,6 +106,6 @@ struct DayflowPillButton: View {
         view.padding(.horizontal, horizontalPadding)
           .frame(height: height)
       }
-      .dayflowStyle()
+      .dayLedgerStyle()
   }
 }

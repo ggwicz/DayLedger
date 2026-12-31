@@ -1,6 +1,6 @@
 //
 //  WindowSizeReader.swift
-//  Dayflow
+//  DayLedger
 //
 //  Reads the size of the hosting NSWindow and reports it to SwiftUI.
 //

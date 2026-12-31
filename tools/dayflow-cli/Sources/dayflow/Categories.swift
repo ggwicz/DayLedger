@@ -1,9 +1,9 @@
 //
 //  Categories.swift
-//  dayflow-cli
+//  dayledger-cli
 //
 //  Categories live in the app's preferences (the `colorCategories` key in
-//  teleportlabs.com.Dayflow), not in SQLite. We read that domain directly —
+//  com.ggwicz.DayLedger), not in SQLite. We read that domain directly —
 //  reads across processes are what CFPreferences is for — and fall back to
 //  the app's own default set when the key is absent, which is exactly what
 //  CategoryStore does on load.
@@ -18,7 +18,7 @@ struct Category {
   let isIdle: Bool
 }
 
-private let dayflowDefaultsDomain = "teleportlabs.com.Dayflow"
+private let dayLedgerDefaultsDomain = "com.ggwicz.DayLedger"
 
 /// Matches CategoryPersistence.defaultCategories in the app.
 private let defaultCategories: [Category] = [
@@ -35,7 +35,7 @@ private let defaultCategories: [Category] = [
 func loadCategories() -> [Category] {
   // The stored value is a JSON-encoded [TimelineCategory] written by the app.
   guard
-    let defaults = UserDefaults(suiteName: dayflowDefaultsDomain),
+    let defaults = UserDefaults(suiteName: dayLedgerDefaultsDomain),
     let data = defaults.data(forKey: "colorCategories")
   else { return defaultCategories }
 

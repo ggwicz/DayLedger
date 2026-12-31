@@ -1,6 +1,6 @@
 //
 //  AgentWriteHandlers.swift
-//  Dayflow
+//  DayLedger
 //
 //  The write operations the agent bridge accepts, mapped onto the same code
 //  paths the UI uses: CategoryStore for categories, StorageManager for cards

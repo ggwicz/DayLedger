@@ -1,6 +1,6 @@
 //
 //  CategoryDonutChart.swift
-//  Dayflow
+//  DayLedger
 //
 //  A donut chart showing time breakdown by category using Swift Charts
 //
@@ -61,7 +61,7 @@ struct CategoryTimeData: Identifiable {
 // MARK: - Main View
 
 struct CategoryDonutChart: View {
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
   @Environment(\.stylePreviewAfter) private var stylePreviewAfter
 
   let data: [CategoryTimeData]

@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct GoalReviewCard: View {
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
 
   let kind: DayGoalCategoryKind
   let title: String
@@ -108,7 +108,7 @@ struct GoalReviewCard: View {
 }
 
 private struct GoalCategoryBreakdown: View {
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
 
   let categories: [DayGoalCategoryResult]
 
@@ -172,7 +172,7 @@ private struct GoalCategoryBreakdown: View {
 }
 
 private struct GoalIconBubble: View {
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
 
   let kind: DayGoalCategoryKind
 

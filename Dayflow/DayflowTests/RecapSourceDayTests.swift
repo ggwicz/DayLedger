@@ -1,7 +1,7 @@
 import GRDB
 import XCTest
 
-@testable import Dayflow
+@testable import DayLedger
 
 final class RecapSourceDayTests: XCTestCase {
   func testRecapPrefersTheLatestDayThatMeetsTheMinimum() throws {

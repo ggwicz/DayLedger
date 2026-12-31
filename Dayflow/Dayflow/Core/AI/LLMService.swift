@@ -1,6 +1,6 @@
 //
 //  LLMService.swift
-//  Dayflow
+//  DayLedger
 //
 
 import AppKit
@@ -1118,7 +1118,7 @@ final class LLMService: LLMServicing {
         let batchEndDate = Date(timeIntervalSince1970: TimeInterval(batchEndTs))
 
         // A batch that was never sent, or was cut short by sleep or a lost connection, is
-        // waiting rather than failed: nothing is wrong that Dayflow can't retry on its own.
+        // waiting rather than failed: nothing is wrong that DayLedger can't retry on its own.
         var heldError = error as? BatchHeldError
         if heldError == nil {
           // Only a provider that needs the internet is stopped by being offline. A batch that

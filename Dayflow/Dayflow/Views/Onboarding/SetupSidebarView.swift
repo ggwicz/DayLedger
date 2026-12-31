@@ -1,6 +1,6 @@
 //
 //  SetupSidebarView.swift
-//  Dayflow
+//  DayLedger
 //
 //  Sidebar navigation for LLM provider setup flow
 //
@@ -95,7 +95,7 @@ struct SetupSidebarItem: View {
       .frame(maxWidth: .infinity, alignment: .leading)
       .contentShape(Rectangle())
     }
-    .buttonStyle(DayflowPressScaleButtonStyle(pressedScale: 0.97))
+    .buttonStyle(DayLedgerPressScaleButtonStyle(pressedScale: 0.97))
     .disabled(!isEnabled)
     .pointingHandCursor(enabled: isEnabled && !isSelected)
     .scaleEffect(isHovered && isEnabled && !isSelected ? 1.02 : 1.0)

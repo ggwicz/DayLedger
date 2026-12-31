@@ -1,6 +1,6 @@
 //
 //  LogoBadgeView.swift
-//  Dayflow
+//  DayLedger
 //
 //  Plain logo asset renderer.
 //

@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Release helper for Dayflow: builds, signs, notarizes, and packages a DMG for distribution.
+# Release helper for DayLedger: builds, signs, notarizes, and packages a DMG for distribution.
 #
 # Usage:
 #   ./scripts/release_dmg.sh
 #
 # Optional env vars:
-#   SCHEME           - Xcode scheme (default: Dayflow)
+#   SCHEME           - Xcode scheme (default: DayLedger)
 #   CONFIG           - Xcode configuration (default: Release)
 #   DERIVED_DATA     - Derived data path (default: build)
-#   APP_NAME         - App name (default: Dayflow)
-#   ENTITLEMENTS     - Entitlements plist path (default: Dayflow/Dayflow/Dayflow.entitlements)
+#   APP_NAME         - App name (default: DayLedger)
+#   ENTITLEMENTS     - Entitlements plist path (default: DayLedger/DayLedger/DayLedger.entitlements)
 #   SIGN_ID          - Codesign identity (e.g. "Developer ID Application: Your Name (TEAMID)")
 #   VOL_NAME         - DMG volume name (defaults to APP_NAME)
 #   DMG_NAME         - Output DMG name (defaults to "${APP_NAME}.dmg")
@@ -30,22 +30,22 @@ if [[ -f "${SCRIPT_DIR}/release.env" ]]; then
   source "${SCRIPT_DIR}/release.env"
 fi
 
-SCHEME=${SCHEME:-Dayflow}
+SCHEME=${SCHEME:-DayLedger}
 CONFIG=${CONFIG:-Release}
 DERIVED_DATA=${DERIVED_DATA:-build}
-APP_NAME=${APP_NAME:-Dayflow}
-ENTITLEMENTS=${ENTITLEMENTS:-Dayflow/Dayflow/Dayflow.entitlements}
+APP_NAME=${APP_NAME:-DayLedger}
+ENTITLEMENTS=${ENTITLEMENTS:-DayLedger/DayLedger/DayLedger.entitlements}
 VOL_NAME=${VOL_NAME:-$APP_NAME}
 DMG_NAME=${DMG_NAME:-"${APP_NAME}.dmg"}
 
 APP_PATH="${DERIVED_DATA}/Build/Products/${CONFIG}/${APP_NAME}.app"
 # Work in a non-iCloud temporary directory to avoid fileprovider xattrs
-SANITIZED_DIR=${SANITIZED_DIR:-$(mktemp -d -t dayflow_sign)}
+SANITIZED_DIR=${SANITIZED_DIR:-$(mktemp -d -t dayledger_sign)}
 trap 'rm -rf "${SANITIZED_DIR}"' EXIT
 SANITIZED_APP="${SANITIZED_DIR}/${APP_NAME}.app"
 
 # Fixed project location inside repo
-PROJECT_PATH=${PROJECT_PATH:-Dayflow/Dayflow.xcodeproj}
+PROJECT_PATH=${PROJECT_PATH:-DayLedger/DayLedger.xcodeproj}
 if [[ ! -d "$PROJECT_PATH" ]]; then
   echo "ERROR: Xcode project not found at $PROJECT_PATH" >&2
   exit 1
@@ -104,14 +104,14 @@ else
   cp "${ENTITLEMENTS}" "${RESOLVED_ENTS}"
 fi
 
-# Sign the bundled dayflow CLI before the app container seals over it.
+# Sign the bundled dayledger CLI before the app container seals over it.
 # It's a plain hardened-runtime binary with no entitlements of its own.
-CLI_BINARY="${SANITIZED_APP}/Contents/Helpers/dayflow"
+CLI_BINARY="${SANITIZED_APP}/Contents/Helpers/dayledger"
 if [[ -f "${CLI_BINARY}" ]]; then
   codesign -vvv --force -o runtime --timestamp --sign "${SIGN_ID}" "${CLI_BINARY}"
 else
-  echo "WARNING: bundled dayflow CLI not found at ${CLI_BINARY}." >&2
-  echo "         The 'Embed Dayflow CLI' build phase may not have run." >&2
+  echo "WARNING: bundled dayledger CLI not found at ${CLI_BINARY}." >&2
+  echo "         The 'Embed DayLedger CLI' build phase may not have run." >&2
 fi
 
 # Now sign the top-level app bundle (no --deep), using resolved entitlements
@@ -147,7 +147,7 @@ fi
 rm -f "${DMG_NAME}"
 
 # Window size and positions tuned for docs/assets/dmg-background.png (1550×960 @2x, displays as 775×480)
-# Dayflow app on left, Applications folder on right (swapped from typical layout)
+# DayLedger app on left, Applications folder on right (swapped from typical layout)
 create-dmg \
   --volname "${VOL_NAME}" \
   --background "${DMG_BG}" \

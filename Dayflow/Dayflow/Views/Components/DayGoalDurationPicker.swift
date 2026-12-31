@@ -2,7 +2,7 @@ import AppKit
 import SwiftUI
 
 struct GoalDurationPicker: View {
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
 
   @Binding var minutes: Int
 
@@ -58,7 +58,7 @@ struct GoalDurationPicker: View {
 
 private struct GoalNumberColumn: View {
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
 
   @Binding var value: Int
   let range: ClosedRange<Int>

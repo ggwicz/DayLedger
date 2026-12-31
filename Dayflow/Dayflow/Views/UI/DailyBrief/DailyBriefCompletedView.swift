@@ -1,6 +1,6 @@
 //
 //  DailyBriefCompletedView.swift
-//  Dayflow
+//  DayLedger
 //
 //  "Everything you completed": every completed item from past briefs,
 //  grouped by the day the work happened, plus "Summarize for my review",

@@ -1,6 +1,6 @@
 //
 //  ChatView.swift
-//  Dayflow
+//  DayLedger
 //
 //  Chat interface for asking questions about activity data.
 //
@@ -22,7 +22,7 @@ let chatViewMemoryUpdatedFormatter: DateFormatter = {
 }()
 
 struct ChatView: View {
-  @Environment(\.dayflowTheme) var theme
+  @Environment(\.dayLedgerTheme) var theme
 
   @ObservedObject var chatService = ChatService.shared
   @StateObject var scrollModel = ChatScrollModel()

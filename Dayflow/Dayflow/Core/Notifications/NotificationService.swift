@@ -1,6 +1,6 @@
 //
 //  NotificationService.swift
-//  Dayflow
+//  DayLedger
 //
 //  Main orchestrator for Daily notifications.
 //  Handles scheduling, permission requests, and notification tap responses.
@@ -66,9 +66,9 @@ final class NotificationService: NSObject, ObservableObject {
     ])
   }
 
-  /// Tells the user about a provider problem only they can fix, when Dayflow isn't in front
+  /// Tells the user about a provider problem only they can fix, when DayLedger isn't in front
   /// of them. At most once a day per kind of problem. Asks for notification permission if the
-  /// user was never asked, because without it nothing reaches someone who has Dayflow closed.
+  /// user was never asked, because without it nothing reaches someone who has DayLedger closed.
   func notifyProviderProblem(_ payload: TimelineFailureToastPayload) {
     let logicalDay = Date().getDayInfoFor4AMBoundary().dayString
     let lastSentDayByKind =
@@ -76,7 +76,7 @@ final class NotificationService: NSObject, ObservableObject {
       as? [String: String] ?? [:]
     guard lastSentDayByKind[payload.failureKind] != logicalDay else { return }
 
-    // Dayflow counts as in front only with a window on screen, where the card shows. An active
+    // DayLedger counts as in front only with a window on screen, where the card shows. An active
     // app with every window closed shows the user nothing.
     let windowIsOnScreen = NSApp.windows.contains {
       $0.isVisible && !$0.isMiniaturized && $0.canBecomeMain
@@ -107,7 +107,7 @@ final class NotificationService: NSObject, ObservableObject {
         sentDayByKind, forKey: Self.providerProblemLastSentDayByKindKey)
 
       let content = UNMutableNotificationContent()
-      content.title = payload.title ?? String(localized: "Dayflow needs a hand")
+      content.title = payload.title ?? String(localized: "DayLedger needs a hand")
       var body = payload.message
       if let waiting = payload.waitingText {
         body += " " + String(localized: "\(waiting) of recording is waiting.")
@@ -157,9 +157,9 @@ final class NotificationService: NSObject, ObservableObject {
       guard Self.canScheduleNotifications(for: status) else { return }
 
       let content = UNMutableNotificationContent()
-      content.title = String(localized: "Your first Dayflow cards are ready")
+      content.title = String(localized: "Your first DayLedger cards are ready")
       content.body = String(
-        localized: "Take a look at what Dayflow picked up from your last few minutes of work.")
+        localized: "Take a look at what DayLedger picked up from your last few minutes of work.")
       content.sound = .default
       do {
         try await center.add(
@@ -435,7 +435,7 @@ extension NotificationService: UNUserNotificationCenterDelegate {
       return
     }
 
-    // Someone already looking at Dayflow sees the cards arrive; no banner needed.
+    // Someone already looking at DayLedger sees the cards arrive; no banner needed.
     if identifier.hasPrefix("gettingStarted.") {
       completionHandler([])
       return

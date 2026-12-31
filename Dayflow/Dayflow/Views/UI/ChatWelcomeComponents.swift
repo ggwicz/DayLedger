@@ -8,7 +8,7 @@ struct WelcomePrompt {
 }
 
 struct WelcomeSuggestionRow: View {
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
 
   let prompt: WelcomePrompt
   let action: () -> Void
@@ -70,7 +70,7 @@ struct WelcomeSuggestionRow: View {
 // MARK: - Suggestion Chip
 
 struct SuggestionChip: View {
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
 
   let text: String
   let action: () -> Void

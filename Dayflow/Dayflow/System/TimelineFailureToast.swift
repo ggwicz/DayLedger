@@ -11,7 +11,7 @@ struct TimelineFailureToastPayload {
   /// How much recorded time is currently waiting to be turned into cards.
   let waitingSeconds: Int
   let failureKind: String
-  /// Raw `LLMProviderID` Dayflow can sign back in to with its own button, when that is the fix.
+  /// Raw `LLMProviderID` DayLedger can sign back in to with its own button, when that is the fix.
   let signInProvider: String?
   /// Raw `LLMProviderID` of another tool on this Mac that is ready to be the backup provider.
   let backupOfferProvider: String?

@@ -1,6 +1,6 @@
 //
 //  DailyBriefComponents.swift
-//  Dayflow
+//  DayLedger
 //
 //  Small shared pieces for the Daily brief screens: fonts, colors, avatars,
 //  app chips, disk images, and section headings.
@@ -26,35 +26,35 @@ enum DailyBriefFonts {
 
 // MARK: - Colors
 
-/// Brief-specific colors that sit on top of the shared DayflowTheme tokens.
+/// Brief-specific colors that sit on top of the shared DayLedgerTheme tokens.
 enum DailyBriefColors {
-  static func heading(_ theme: DayflowTheme) -> Color {
+  static func heading(_ theme: DayLedgerTheme) -> Color {
     theme.isDark ? theme.textPrimary : Color(hex: "474747")
   }
 
-  static func body(_ theme: DayflowTheme) -> Color {
+  static func body(_ theme: DayLedgerTheme) -> Color {
     theme.isDark ? theme.textSecondary : Color(hex: "333333")
   }
 
-  static func muted(_ theme: DayflowTheme) -> Color {
+  static func muted(_ theme: DayLedgerTheme) -> Color {
     theme.isDark ? theme.textMuted : Color(hex: "9D9D9D")
   }
 
   /// Orange used for due dates and the decision bar.
-  static func accent(_ theme: DayflowTheme) -> Color {
+  static func accent(_ theme: DayLedgerTheme) -> Color {
     theme.isDark ? theme.accentText : Color(hex: "F3A57D")
   }
 
-  static func cardFill(_ theme: DayflowTheme) -> Color {
+  static func cardFill(_ theme: DayLedgerTheme) -> Color {
     theme.isDark ? Color.white.opacity(0.08) : Color.white.opacity(0.8)
   }
 
-  static func cardBorder(_ theme: DayflowTheme) -> Color {
+  static func cardBorder(_ theme: DayLedgerTheme) -> Color {
     theme.isDark ? Color.white.opacity(0.12) : Color(hex: "F0F0F0")
   }
 
   /// The page itself: a soft warm white in light mode, the panel navy in dark mode.
-  static func pageBackground(_ theme: DayflowTheme) -> LinearGradient {
+  static func pageBackground(_ theme: DayLedgerTheme) -> LinearGradient {
     if theme.isDark {
       return LinearGradient(
         colors: [Color(hex: "272A3C"), Color(hex: "2A2B3F")],
@@ -70,7 +70,7 @@ enum DailyBriefColors {
   }
 
   /// Opaque color the header painting fades into.
-  static func pageTop(_ theme: DayflowTheme) -> Color {
+  static func pageTop(_ theme: DayLedgerTheme) -> Color {
     theme.isDark ? Color(hex: "272A3C") : Color(hex: "FBF8F7")
   }
 }
@@ -117,7 +117,7 @@ struct DailyBriefSectionHeading: View {
   let title: String
   var subtitle: String? = nil
 
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
 
   var body: some View {
     VStack(alignment: .leading, spacing: 6) {
@@ -249,7 +249,7 @@ struct DailyBriefAppIcon: View {
 struct DailyBriefAppChip: View {
   let app: String
 
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
 
   var body: some View {
     HStack(spacing: 5) {
@@ -312,7 +312,7 @@ private struct DailyBriefDismissButton: ViewModifier {
   let action: () -> Void
 
   @State private var isHovering = false
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
 
   /// Room left of a list row for the X. The hover area grows into it so the X
   /// stays visible while the pointer moves onto it.

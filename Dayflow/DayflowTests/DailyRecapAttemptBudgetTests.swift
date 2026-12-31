@@ -1,10 +1,10 @@
 import XCTest
 
-@testable import Dayflow
+@testable import DayLedger
 
 final class DailyRecapAttemptBudgetTests: XCTestCase {
   func testRepeatedSchedulerChecksStopAfterThreeAttempts() throws {
-    let suite = "Dayflow.DailyRecapAttemptBudgetTests.\(UUID().uuidString)"
+    let suite = "DayLedger.DailyRecapAttemptBudgetTests.\(UUID().uuidString)"
     let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
     defer { defaults.removePersistentDomain(forName: suite) }
     let budget = DailyRecapAttemptBudget(defaults: defaults)
@@ -18,7 +18,7 @@ final class DailyRecapAttemptBudgetTests: XCTestCase {
   }
 
   func testRecreatingTheBudgetPreservesAttemptsAndExhaustion() throws {
-    let suite = "Dayflow.DailyRecapAttemptBudgetTests.\(UUID().uuidString)"
+    let suite = "DayLedger.DailyRecapAttemptBudgetTests.\(UUID().uuidString)"
     let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
     defer { defaults.removePersistentDomain(forName: suite) }
 
@@ -33,7 +33,7 @@ final class DailyRecapAttemptBudgetTests: XCTestCase {
   }
 
   func testNextDailyRecapGetsItsOwnAttempts() throws {
-    let suite = "Dayflow.DailyRecapAttemptBudgetTests.\(UUID().uuidString)"
+    let suite = "DayLedger.DailyRecapAttemptBudgetTests.\(UUID().uuidString)"
     let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
     defer { defaults.removePersistentDomain(forName: suite) }
     let budget = DailyRecapAttemptBudget(defaults: defaults)

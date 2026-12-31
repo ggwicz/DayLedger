@@ -1,6 +1,6 @@
 //
 //  GettingStartedChecklistCard.swift
-//  Dayflow
+//  DayLedger
 //
 //  "Your first day" checklist that sits above the day summary on the
 //  timeline for the first week after onboarding. Every item checks itself
@@ -12,7 +12,7 @@ import AppKit
 import SwiftUI
 
 struct GettingStartedChecklistCard: View {
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
   @EnvironmentObject private var appState: AppState
 
   @AppStorage(GettingStarted.Keys.isActive) private var isActive = false
@@ -99,7 +99,7 @@ struct GettingStartedChecklistCard: View {
   private var header: some View {
     VStack(alignment: .leading, spacing: 8) {
       HStack(spacing: 8) {
-        Text("Your first day with Dayflow")
+        Text("Your first day with DayLedger")
           .font(.custom("Figtree", size: 13))
           .fontWeight(.semibold)
           .foregroundColor(theme.textPrimary)
@@ -147,7 +147,7 @@ struct GettingStartedChecklistCard: View {
   private var firstCardsRow: some View {
     let subtitle: String
     if hasFirstCards {
-      subtitle = String(localized: "Dayflow is turning your screen time into cards")
+      subtitle = String(localized: "DayLedger is turning your screen time into cards")
     } else if appState.isRecording {
       subtitle = String(localized: "Usually ready about 15 minutes after recording starts")
     } else {
@@ -210,7 +210,7 @@ struct GettingStartedChecklistCard: View {
   }
 
   private func rowButton(title: String, action: @escaping () -> Void) -> some View {
-    DayflowSurfaceButton(
+    DayLedgerSurfaceButton(
       action: action,
       content: {
         Text(title)
@@ -266,7 +266,7 @@ private enum ChecklistStatus: Equatable {
 }
 
 private struct ChecklistRow<Trailing: View>: View {
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
 
   let status: ChecklistStatus
   let title: String

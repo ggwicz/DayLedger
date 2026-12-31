@@ -1,6 +1,6 @@
 //
 //  DocketListView.swift
-//  Dayflow
+//  DayLedger
 //
 //  The docket as a list: every task today with its prompt and where it stands (New,
 //  Dismissed, In progress, Ready for review, Reviewed). Clicking a row's title opens it to

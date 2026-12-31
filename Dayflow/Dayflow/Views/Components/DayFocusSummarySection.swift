@@ -1,6 +1,6 @@
 //
 //  DayFocusSummarySection.swift
-//  Dayflow
+//  DayLedger
 //
 //  Focus section for the Day Summary right rail.
 //
@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct DayFocusSummarySection: View {
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
   @Environment(\.stylePreviewAfter) private var stylePreviewAfter
 
   let totalFocusText: String
@@ -86,7 +86,7 @@ struct DayFocusSummarySection: View {
 }
 
 private struct TotalFocusCard: View {
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
   @Environment(\.stylePreviewAfter) private var stylePreviewAfter
 
   let value: String
@@ -122,7 +122,7 @@ private struct TotalFocusCard: View {
 // Figma summary card: translucent fill, hairline border, soft inner glow
 // (dark) or a faint drop shadow (light). Shared by the focus cards.
 struct DaySummaryCardModifier: ViewModifier {
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
 
   func body(content: Content) -> some View {
     let shape = RoundedRectangle(cornerRadius: 8, style: .continuous)

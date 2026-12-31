@@ -10,7 +10,7 @@ struct DateNavigationControls: View {
   // Emil Kowalski-style "expand and contract" press: a deeper press-in (scale
   // 0.88) with an underdamped spring so the release overshoots slightly past
   // 1.0 before settling. Applied only to the two chevrons — other
-  // DayflowCircleButton callers keep the subtler 0.97/critically-damped feel.
+  // DayLedgerCircleButton callers keep the subtler 0.97/critically-damped feel.
   private static let chevronPressedScale: CGFloat = 0.88
   private static let chevronPressAnimation: Animation = .spring(
     response: 0.32, dampingFraction: 0.58
@@ -18,7 +18,7 @@ struct DateNavigationControls: View {
 
   var body: some View {
     HStack(spacing: 12) {
-      DayflowCircleButton(
+      DayLedgerCircleButton(
         pressedScale: Self.chevronPressedScale,
         pressAnimation: Self.chevronPressAnimation
       ) {
@@ -36,15 +36,15 @@ struct DateNavigationControls: View {
         showDatePicker = true
         lastDateNavMethod = "picker"
       }) {
-        DayflowPillButton(
+        DayLedgerPillButton(
           text: formatDateForDisplay(selectedDate),
           fixedWidth: calculateOptimalPillWidth()
         )
       }
-      .buttonStyle(DayflowPressScaleButtonStyle(pressedScale: 0.97))
+      .buttonStyle(DayLedgerPressScaleButtonStyle(pressedScale: 0.97))
       .pointingHandCursor()
 
-      DayflowCircleButton(
+      DayLedgerCircleButton(
         pressedScale: Self.chevronPressedScale,
         pressAnimation: Self.chevronPressAnimation
       ) {

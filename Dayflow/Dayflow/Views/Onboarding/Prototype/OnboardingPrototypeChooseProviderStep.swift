@@ -1,6 +1,6 @@
 //
 //  OnboardingPrototypeChooseProviderStep.swift
-//  Dayflow
+//  DayLedger
 //
 
 import SwiftUI
@@ -119,7 +119,7 @@ struct OnboardingPrototypeChooseProviderStep: View {
 
   var body: some View {
     VStack(spacing: 0) {
-      Text("Choose a way to run Dayflow")
+      Text("Choose a way to run DayLedger")
         .font(.custom("InstrumentSerif-Regular", size: 40))
         .tracking(-1.2)
         .multilineTextAlignment(.center)
@@ -371,7 +371,7 @@ struct OnboardingPrototypeChooseProviderStep: View {
   }
 
   private func selectButton(for provider: ComparisonProvider) -> some View {
-    DayflowSurfaceButton(
+    DayLedgerSurfaceButton(
       action: {
         onSelect(provider.providerID)
       },

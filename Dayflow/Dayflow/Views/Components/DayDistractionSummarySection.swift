@@ -1,6 +1,6 @@
 //
 //  DayDistractionSummarySection.swift
-//  Dayflow
+//  DayLedger
 //
 //  Distraction section for the Day Summary right rail.
 //
@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct DayDistractionSummarySection: View {
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
 
   let totalCapturedText: String
   let totalDistractedText: String

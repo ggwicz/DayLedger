@@ -7,14 +7,14 @@ import UniformTypeIdentifiers
 //
 // Weekly sections keep their colors in static `Design` enums, which can't read
 // the SwiftUI theme environment. These resolve per appearance instead, using
-// the same values as the light/dark DayflowTheme tokens.
+// the same values as the light/dark DayLedgerTheme tokens.
 enum WeeklyPalette {
   private static func hex(_ value: String, alpha: CGFloat = 1) -> NSColor {
     (NSColor(hex: value) ?? .black).withAlphaComponent(alpha)
   }
 
   private static func adaptive(_ light: NSColor, _ dark: NSColor) -> Color {
-    Color.dayflowAdaptive(light: light, dark: dark)
+    Color.dayLedgerAdaptive(light: light, dark: dark)
   }
 
   // "After" is clear in both modes so the weekly page shows the shared
@@ -313,7 +313,7 @@ struct WeeklyView: View {
       .filter { !$0.isEmpty }
       .joined(separator: "-")
 
-    return "dayflow-weekly-\(weekSlug)-\(graphicSlug).png"
+    return "dayledger-weekly-\(weekSlug)-\(graphicSlug).png"
   }
 
   private func showPreviousWeek() {
@@ -749,12 +749,12 @@ private enum WeeklyExportWatermarkPlacement {
 private struct WeeklyExportWatermark: View {
   var body: some View {
     HStack(spacing: 6) {
-      Image("DayflowLogo")
+      Image("DayLedgerLogo")
         .resizable()
         .scaledToFit()
         .frame(width: 16, height: 16)
 
-      WeeklyGeneratedWithDayflowText()
+      WeeklyGeneratedWithDayLedgerText()
     }
     .padding(.leading, 7)
     .padding(.trailing, 9)
@@ -771,14 +771,14 @@ private struct WeeklyExportWatermark: View {
   }
 }
 
-private struct WeeklyGeneratedWithDayflowText: View {
+private struct WeeklyGeneratedWithDayLedgerText: View {
   var body: some View {
     HStack(spacing: 3) {
       Text("Generated with")
         .font(.custom("Figtree-SemiBold", size: 10))
         .foregroundStyle(WeeklyPalette.secondaryText)
 
-      Text("Dayflow")
+      Text("DayLedger")
         .font(.custom("Figtree-Bold", size: 10))
         .foregroundStyle(WeeklyPalette.title)
     }

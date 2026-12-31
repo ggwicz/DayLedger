@@ -34,9 +34,9 @@ enum AppLanguagePreferences {
 
   static func selection(in defaults: UserDefaults = .standard) -> AppLanguage {
     // Read only the app domain: the global AppleLanguages array is the system
-    // preference, not an explicit override for Dayflow.
+    // preference, not an explicit override for DayLedger.
     let domain = defaults.persistentDomain(
-      forName: Bundle.main.bundleIdentifier ?? "teleportlabs.com.Dayflow")
+      forName: Bundle.main.bundleIdentifier ?? "com.ggwicz.DayLedger")
     guard let languages = domain?[key] as? [String], !languages.isEmpty else { return .system }
     return selection(for: languages)
   }

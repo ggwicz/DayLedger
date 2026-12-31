@@ -1,8 +1,8 @@
 {
   "mcpServers": {
-    "dayflow": {
+    "dayledger": {
       "command": "/bin/sh",
-      "args": ["./bin/dayflow-mcp"],
+      "args": ["./bin/dayledger-mcp"],
       "cwd": "."
     }
   }

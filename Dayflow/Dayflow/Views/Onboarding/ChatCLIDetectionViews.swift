@@ -124,14 +124,14 @@ struct ChatCLIDetectionStepView: View {
       }
 
       Text(
-        "Tip: Once both are installed, you can choose which provider Dayflow uses from Settings → AI Provider."
+        "Tip: Once both are installed, you can choose which provider DayLedger uses from Settings → AI Provider."
       )
       .font(.custom("Figtree", size: 16))
       .foregroundColor(Color(hex: "333333"))
 
       VStack(alignment: .leading, spacing: 8) {
         VStack(alignment: .leading, spacing: 14) {
-          Text("Choose which provider Dayflow should use")
+          Text("Choose which provider DayLedger should use")
             .font(.custom("Figtree", size: 14))
             .fontWeight(.medium)
             .foregroundColor(Color(hex: "333333"))
@@ -150,7 +150,7 @@ struct ChatCLIDetectionStepView: View {
             .stroke(Color(hex: "EDE5E1"), lineWidth: 1)
         )
 
-        DayflowSurfaceButton(
+        DayLedgerSurfaceButton(
           action: {
             if !isChecking {
               onRetry()
@@ -189,12 +189,12 @@ struct ChatCLIDetectionStepView: View {
     if selectedTool == .claude {
       return String(
         localized:
-          "Dayflow uses Claude Code with your paid Claude plan. If it isn't on this Mac yet, Dayflow can install it and sign you in below."
+          "DayLedger uses Claude Code with your paid Claude plan. If it isn't on this Mac yet, DayLedger can install it and sign you in below."
       )
     }
     return String(
       localized:
-        "Dayflow can talk to ChatGPT (via the Codex CLI) or Claude Code. You only need one installed and signed in on this Mac. After installing, run `codex login` or `claude login` in Terminal to connect it to your account."
+        "DayLedger can talk to ChatGPT (via the Codex CLI) or Claude Code. You only need one installed and signed in on this Mac. After installing, run `codex login` or `claude login` in Terminal to connect it to your account."
     )
   }
 
@@ -276,7 +276,7 @@ struct ChatCLIToolStatusRow: View {
 
       // Install button if needed
       if shouldShowInstallButton {
-        DayflowSurfaceButton(
+        DayLedgerSurfaceButton(
           action: onInstall,
           content: {
             HStack(spacing: 6) {
@@ -380,7 +380,7 @@ struct ClaudeOneClickSetupCard: View {
     case needsInstall
     case installing
     case installFailed
-    /// The installer finished, but Dayflow still can't find `claude`.
+    /// The installer finished, but DayLedger still can't find `claude`.
     case installedNotFound
     case needsSignIn
     case signingIn
@@ -482,7 +482,7 @@ struct ClaudeOneClickSetupCard: View {
     case .needsInstall:
       return String(
         localized:
-          "Dayflow can install Claude Code for you. It takes about a minute and doesn't need your Mac password. You'll need a paid Claude plan, like Pro or Max, to use it."
+          "DayLedger can install Claude Code for you. It takes about a minute and doesn't need your Mac password. You'll need a paid Claude plan, like Pro or Max, to use it."
       )
     case .installFailed:
       return String(
@@ -492,7 +492,7 @@ struct ClaudeOneClickSetupCard: View {
     case .installedNotFound:
       return String(
         localized:
-          "Dayflow can't find it yet. Click Check below. If that doesn't work, quit and reopen Dayflow."
+          "DayLedger can't find it yet. Click Check below. If that doesn't work, quit and reopen DayLedger."
       )
     case .installing:
       return String(
@@ -500,7 +500,7 @@ struct ClaudeOneClickSetupCard: View {
     case .needsSignIn:
       return String(
         localized:
-          "Claude Code is installed. Sign in with the Claude account that has your paid plan, and Dayflow will continue on its own."
+          "Claude Code is installed. Sign in with the Claude account that has your paid plan, and DayLedger will continue on its own."
       )
     case .signingIn:
       return String(
@@ -575,7 +575,7 @@ struct ClaudeOneClickSetupCard: View {
   private func primaryButton(
     _ title: String, systemImage: String, action: @escaping () -> Void
   ) -> some View {
-    DayflowSurfaceButton(
+    DayLedgerSurfaceButton(
       action: action,
       content: {
         HStack(spacing: 6) {

@@ -1,6 +1,6 @@
 //
 //  LLMTypes.swift
-//  Dayflow
+//  DayLedger
 //
 
 import Foundation

@@ -1,6 +1,6 @@
 //
 //  DocketSummaryCard.swift
-//  Dayflow
+//  DayLedger
 //
 //  Shown in place of the stack once every task is dismissed or handed off: a peach to
 //  lavender card with a tilted sky-blue tile that reads "N Tasks Reviewed".
@@ -65,7 +65,7 @@ struct DocketSummaryCard: View {
           .foregroundStyle(DocketColors.ink)
           .modifier(DocketRise(t: t, start: 0.28, duration: 0.9, distance: 10))
         Text(
-          "Check in on the status of each task in the list view.\nCome back tomorrow to see what else Dayflow can complete for you."
+          "Check in on the status of each task in the list view.\nCome back tomorrow to see what else DayLedger can complete for you."
         )
         .font(DailyBriefFonts.sans(14))
         .foregroundStyle(DocketColors.countHover)

@@ -1,6 +1,6 @@
 //
 //  SiteCategoryCatalog.swift
-//  Dayflow
+//  DayLedger
 //
 //  Maps a URL to one of a handful of sensitive site categories, using a list
 //  of domains bundled with the app. Nothing here touches the network: the

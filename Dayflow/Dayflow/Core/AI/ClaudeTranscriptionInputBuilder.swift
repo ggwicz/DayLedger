@@ -211,7 +211,7 @@ struct ClaudeTranscriptionInputBuilder: Sendable {
     self.temporaryDirectoryRoot =
       temporaryDirectoryRoot
       ?? FileManager.default.temporaryDirectory.appendingPathComponent(
-        "DayflowClaudeTranscription", isDirectory: true)
+        "DayLedgerClaudeTranscription", isDirectory: true)
   }
 
   func prepare(screenshots: [Screenshot]) async throws -> ClaudePreparedTranscriptionInput {
@@ -299,7 +299,7 @@ struct ClaudeTranscriptionInputBuilder: Sendable {
     guard token.count >= 3, !token.contains(where: \.isNumber) else { return nil }
 
     let canonicalNames = [
-      "Arc", "Brave Browser", "Codex", "Dayflow", "Discord", "FaceTime", "Figma",
+      "Arc", "Brave Browser", "Codex", "DayLedger", "Discord", "FaceTime", "Figma",
       "Finder", "Firefox", "Ghostty", "Google Chrome", "Granola", "League of Legends",
       "Mail", "Marii", "Messages", "Microsoft Edge", "Notion", "Photos", "Safari",
       "Slack", "System Settings", "Terminal", "Visual Studio Code", "Xcode",

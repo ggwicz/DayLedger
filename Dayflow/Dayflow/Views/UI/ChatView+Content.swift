@@ -409,7 +409,7 @@ extension ChatView {
             .frame(width: 42, height: 42)
 
             VStack(alignment: .leading, spacing: 2) {
-              Text("Ask about your Dayflow data")
+              Text("Ask about your DayLedger data")
                 .font(.custom("InstrumentSerif-Regular", size: 30))
                 .foregroundColor(theme.textPrimary)
 
@@ -483,7 +483,7 @@ extension ChatView {
         text: $inputText,
         isFocused: $isInputFocused,
         focusToken: composerFocusToken,
-        placeholder: String(localized: "Ask about your Dayflow data..."),
+        placeholder: String(localized: "Ask about your DayLedger data..."),
         onSubmit: submitCurrentInputIfAllowed
       )
       .frame(maxWidth: .infinity, alignment: .leading)

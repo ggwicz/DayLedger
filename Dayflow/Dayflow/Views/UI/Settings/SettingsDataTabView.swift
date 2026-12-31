@@ -262,7 +262,7 @@ struct SettingsDataTabView: View {
     disabled: Bool = false,
     onDateSelected: @escaping () -> Void
   ) -> some View {
-    DayflowCalendarGrid(selectedDate: date, onDateSelected: onDateSelected)
+    DayLedgerCalendarGrid(selectedDate: date, onDateSelected: onDateSelected)
       .disabled(disabled)
       .opacity(disabled ? 0.7 : 1)
   }
@@ -289,7 +289,7 @@ struct SettingsDataTabView: View {
 
 // MARK: - Custom calendar grid
 
-private struct DayflowCalendarGrid: View {
+private struct DayLedgerCalendarGrid: View {
   @Binding var selectedDate: Date
   var onDateSelected: () -> Void
 

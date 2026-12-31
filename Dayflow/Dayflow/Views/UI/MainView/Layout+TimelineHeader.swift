@@ -1,6 +1,6 @@
 //
 //  Layout+TimelineHeader.swift
-//  Dayflow
+//  DayLedger
 //
 
 import AppKit
@@ -49,7 +49,7 @@ private struct TimelineHeaderVisibility {
 }
 
 private struct TimelineNavigationButton: View {
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
 
   let assetName: String
   var isEnabled = true
@@ -81,7 +81,7 @@ private struct TimelineNavigationButton: View {
       .frame(width: max(arrowSize, hoverCircleSize), height: max(arrowSize, hoverCircleSize))
       .contentShape(Circle())
     }
-    .buttonStyle(DayflowPressScaleButtonStyle(enabled: isEnabled))
+    .buttonStyle(DayLedgerPressScaleButtonStyle(enabled: isEnabled))
     .disabled(!isEnabled)
     .onHover { hovering in
       withAnimation(.easeOut(duration: 0.12)) {
@@ -181,7 +181,7 @@ extension MainView {
     // The liberal allowance (date shows 55pt earlier than strict fit) only
     // applies when the trailing cluster is in its *compact* state. When
     // Pause expands — either the duration-chip menu (~250pt) or the
-    // paused-status text "Dayflow paused for HH:MM" (~290pt) — the trailing
+    // paused-status text "DayLedger paused for HH:MM" (~290pt) — the trailing
     // cluster's leftward occupation already fills the header; piling on
     // a date-allowance at that point produces overlap with the status
     // text. Threshold of 100pt safely partitions compact (idle 73, paused
@@ -253,7 +253,7 @@ extension MainView {
       .contentShape(Capsule(style: .continuous))
     }
     .buttonStyle(
-      DayflowPressScaleButtonStyle(
+      DayLedgerPressScaleButtonStyle(
         pressedScale: 0.985,
         animation: .spring(response: 0.18, dampingFraction: 0.88)
       )
@@ -328,7 +328,7 @@ extension MainView {
       .contentShape(Capsule(style: .continuous))
     }
     .buttonStyle(
-      DayflowPressScaleButtonStyle(
+      DayLedgerPressScaleButtonStyle(
         pressedScale: 0.985,
         animation: .spring(response: 0.18, dampingFraction: 0.88)
       )
@@ -476,7 +476,7 @@ extension MainView {
           }
           .contentShape(Capsule(style: .continuous))
         }
-        // Reverted to PlainButtonStyle: DayflowPressScaleButtonStyle — even
+        // Reverted to PlainButtonStyle: DayLedgerPressScaleButtonStyle — even
         // with `enabled: false` — still wraps the label in `.animation(...)`,
         // which appears to conflict with the outer `.animation(...)` tied to
         // the matchedGeometryEffect gradient. The press-darkening flash is
@@ -517,7 +517,7 @@ extension MainView {
             .strokeBorder(theme.segmentTrackBorder, lineWidth: 0.75)
         )
     }
-    .buttonStyle(DayflowPressScaleButtonStyle(pressedScale: 0.97))
+    .buttonStyle(DayLedgerPressScaleButtonStyle(pressedScale: 0.97))
     .hoverScaleEffect(scale: 1.02)
     .pointingHandCursorOnHover(reassertOnPressEnd: true)
   }

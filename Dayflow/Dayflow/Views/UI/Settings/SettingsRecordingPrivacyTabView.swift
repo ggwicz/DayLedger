@@ -20,14 +20,14 @@ struct SettingsRecordingPrivacyTabView: View {
       SettingsSection(
         title: String(localized: "Recording privacy"),
         subtitle: String(
-          localized: "Choose what Dayflow should hide from screenshots.")
+          localized: "Choose what DayLedger should hide from screenshots.")
       ) {
         SettingsBrowserPrivacySection(viewModel: viewModel, permissions: permissions)
       }
 
       SettingsSection(
         title: String(localized: "Apps"),
-        subtitle: String(localized: "Apps Dayflow should hide whenever they're in front.")
+        subtitle: String(localized: "Apps DayLedger should hide whenever they're in front.")
       ) {
         VStack(alignment: .leading, spacing: 18) {
           searchField

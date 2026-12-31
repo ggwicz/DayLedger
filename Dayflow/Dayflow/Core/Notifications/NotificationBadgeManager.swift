@@ -1,6 +1,6 @@
 //
 //  NotificationBadgeManager.swift
-//  Dayflow
+//  DayLedger
 //
 //  Manages badge state for Dock icon and sidebar indicator.
 //

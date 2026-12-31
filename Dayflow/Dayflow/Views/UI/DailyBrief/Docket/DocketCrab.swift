@@ -1,6 +1,6 @@
 //
 //  DocketCrab.swift
-//  Dayflow
+//  DayLedger
 //
 //  The crab that catches a handed-off card and throws it into the app's message box.
 //  It moves like a flipbook, the way Anthropic animates Clawd: whole pixel poses held for

@@ -1,6 +1,6 @@
 //
 //  GeminiModelPreference.swift
-//  Dayflow
+//  DayLedger
 //
 
 import Foundation

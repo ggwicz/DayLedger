@@ -1,6 +1,6 @@
 //
 //  DailyBriefRangeSummaryView.swift
-//  Dayflow
+//  DayLedger
 //
 //  The "editorial letter" summary of everything completed in a range
 //  (Figma "Everything you completed · Editorial letter" / "Dusk"). It can be
@@ -13,7 +13,7 @@ import UniformTypeIdentifiers
 
 struct DailyBriefRangeSummaryView: View {
   @ObservedObject private var store = DailyBriefStore.shared
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
   let range: DailyBriefSummaryRange
 
   /// Project images, loaded up front so ImageRenderer (which can't wait for
@@ -132,7 +132,7 @@ struct DailyBriefRangeSummaryView: View {
 
     let panel = NSSavePanel()
     panel.allowedContentTypes = [.png]
-    panel.nameFieldStringValue = "Dayflow – \(range.label).png"
+    panel.nameFieldStringValue = "DayLedger – \(range.label).png"
     panel.canCreateDirectories = true
     guard panel.runModal() == .OK, let url = panel.url else { return }
 

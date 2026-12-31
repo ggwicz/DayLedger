@@ -1,6 +1,6 @@
 //
 //  DocketPet.swift
-//  Dayflow
+//  DayLedger
 //
 //  The pet in the "Pet catches it" hand-off (DocketHandoffTransition.swift): Clawd or the
 //  Codex pet comes up out of the Dock over the Trash, jumps and catches the handed-off card,

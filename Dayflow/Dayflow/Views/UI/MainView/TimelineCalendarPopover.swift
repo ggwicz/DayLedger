@@ -1,6 +1,6 @@
 //
 //  TimelineCalendarPopover.swift
-//  Dayflow
+//  DayLedger
 //
 
 import SwiftUI
@@ -26,7 +26,7 @@ struct TimelineCalendarPopover: View {
   static let contentWidth: CGFloat = (columnWidth * 7) + (columnSpacing * 6)
   static let preferredWidth: CGFloat = contentWidth + (horizontalPadding * 2)
 
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
 
   @Binding var isPresented: Bool
   let selectedDate: Date

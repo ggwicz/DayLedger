@@ -1,11 +1,11 @@
 //
 //  DailyBriefGenerator.swift
-//  Dayflow
+//  DayLedger
 //
 //  Builds one day's Daily brief: gathers yesterday's cards and a screenshot per
 //  card, then runs two `claude -p` runs at the same time, each with web search,
 //  the user's own connectors (read-only), recent agent transcripts, and
-//  Dayflow's MCP server. The docket run uses Opus. The extras run (reading,
+//  DayLedger's MCP server. The docket run uses Opus. The extras run (reading,
 //  news, and completed yesterday) uses Haiku and gets a 30-day list of what
 //  past briefs already showed, so it doesn't repeat itself. The two answers
 //  are merged in code into one DailyBriefContent, checked and deduplicated,
@@ -118,9 +118,9 @@ enum DailyBriefGenerator {
   static let readingHardDedupeDays = 60
   static let docketRecentBriefCount = 5
 
-  /// Dayflow's own MCP tools the brief may call without asking. The hook below also
+  /// DayLedger's own MCP tools the brief may call without asking. The hook below also
   /// allows them, and blocks the ones that change data.
-  static let dayflowReadTools = [
+  static let dayLedgerReadTools = [
     "get_time_breakdown", "get_timeline", "get_activity_detail", "search_activities",
     "get_daily", "get_weekly", "list_categories", "get_status",
   ]
@@ -324,7 +324,7 @@ enum DailyBriefGenerator {
         timeoutSeconds: runTimeoutSeconds,
         transcriptURL: transcriptURL,
         tooLongMessage:
-          "Claude took longer than 20 minutes on your brief, so Dayflow stopped it. Try again.",
+          "Claude took longer than 20 minutes on your brief, so DayLedger stopped it. Try again.",
         model: part.model
       )
 
@@ -336,7 +336,7 @@ enum DailyBriefGenerator {
         timeoutSeconds: runTimeoutSeconds,
         transcriptURL: transcriptURL,
         tooLongMessage:
-          "Codex took longer than 20 minutes on your brief, so Dayflow stopped it. Try again."
+          "Codex took longer than 20 minutes on your brief, so DayLedger stopped it. Try again."
       )
 
     case .gemini:
@@ -345,7 +345,7 @@ enum DailyBriefGenerator {
         schema: schema(for: part),
         transcriptURL: transcriptURL,
         tooLongMessage:
-          "Gemini took too long on your brief, so Dayflow stopped it. Try again."
+          "Gemini took too long on your brief, so DayLedger stopped it. Try again."
       )
     }
 
@@ -415,7 +415,7 @@ enum DailyBriefGenerator {
   /// so Claude's permission rule for the candidates folder matches the files it reads.
   private static func makeRunDirectory(for day: String) throws -> URL {
     let base = FileManager.default.temporaryDirectory
-      .appendingPathComponent("dayflow-daily-brief", isDirectory: true)
+      .appendingPathComponent("dayledger-daily-brief", isDirectory: true)
       .appendingPathComponent(day, isDirectory: true)
     let fileManager = FileManager.default
     try? fileManager.removeItem(at: base)
@@ -424,7 +424,7 @@ enum DailyBriefGenerator {
         at: base.appendingPathComponent("candidates", isDirectory: true),
         withIntermediateDirectories: true)
     } catch {
-      throw GenerationError(message: "Dayflow couldn't create a temporary folder for the brief.")
+      throw GenerationError(message: "DayLedger couldn't create a temporary folder for the brief.")
     }
     return URL(fileURLWithPath: resolvedPath(base.path), isDirectory: true)
   }
@@ -558,7 +558,7 @@ enum DailyBriefGenerator {
 
   // MARK: - Prompt pieces
 
-  /// The Mac account's first name, since Dayflow doesn't ask for one.
+  /// The Mac account's first name, since DayLedger doesn't ask for one.
   private static func userName() -> String {
     let fullName = NSFullUserName().trimmingCharacters(in: .whitespacesAndNewlines)
     let firstName = fullName.split(separator: " ").first.map(String.init) ?? ""
@@ -847,7 +847,7 @@ enum DailyBriefGenerator {
 
   // MARK: - Command
 
-  /// Both runs get the same tools: the web, tool search, the user's connectors and Dayflow's
+  /// Both runs get the same tools: the web, tool search, the user's connectors and DayLedger's
   /// own tools (read-only), and Read on the person's Claude Code and Codex transcripts.
   static func commandOptions(part: Part, runDirectory: URL, candidatesDirectory: URL)
     throws -> ClaudeCLIStructuredOutputOptions
@@ -857,7 +857,7 @@ enum DailyBriefGenerator {
     do {
       try readOnlyHookScript.write(to: hookURL, atomically: true, encoding: .utf8)
     } catch {
-      throw GenerationError(message: "Dayflow couldn't prepare the brief's safety check.")
+      throw GenerationError(message: "DayLedger couldn't prepare the brief's safety check.")
     }
 
     // Every MCP tool call goes through the read-only hook first.
@@ -880,28 +880,28 @@ enum DailyBriefGenerator {
     var allowedTools = ["WebSearch", "WebFetch", "ToolSearch"]
     // Claude permission rules use // for absolute paths; / is project-relative.
     allowedTools += DailyBriefThreadIndex.transcriptFolders.map { "Read(/\($0.path)/**)" }
-    allowedTools += dayflowReadTools.map { "mcp__dayflow__\($0)" }
+    allowedTools += dayLedgerReadTools.map { "mcp__dayledger__\($0)" }
 
     return ClaudeCLIStructuredOutputOptions(
       tools: tools,
       jsonSchema: jsonString(schema(for: part)),
-      name: "dayflow-daily-brief-\(part.rawValue)",
+      name: "dayledger-daily-brief-\(part.rawValue)",
       allowedTools: allowedTools,
-      mcpConfigPath: dayflowMCPConfigPath(in: runDirectory, part: part),
+      mcpConfigPath: dayLedgerMCPConfigPath(in: runDirectory, part: part),
       settingsJSON: jsonString(settings),
       loadsUserMCPServers: true
     )
   }
 
-  /// Writes an `--mcp-config` file that adds Dayflow's bundled MCP server, or nil
+  /// Writes an `--mcp-config` file that adds DayLedger's bundled MCP server, or nil
   /// when the bundled CLI is missing (e.g. some debug builds).
-  private static func dayflowMCPConfigPath(in runDirectory: URL, part: Part) -> String? {
+  private static func dayLedgerMCPConfigPath(in runDirectory: URL, part: Part) -> String? {
     // Same path as AgentClientRegistration.cliPath, which is main-actor isolated.
-    let cliPath = Bundle.main.bundleURL.appendingPathComponent("Contents/Helpers/dayflow").path
+    let cliPath = Bundle.main.bundleURL.appendingPathComponent("Contents/Helpers/dayledger").path
     guard FileManager.default.isExecutableFile(atPath: cliPath) else { return nil }
 
     let server: [String: Any] = ["command": cliPath, "args": ["mcp"]]
-    let config: [String: Any] = ["mcpServers": ["dayflow": server]]
+    let config: [String: Any] = ["mcpServers": ["dayledger": server]]
     let url = runDirectory.appendingPathComponent("\(part.rawValue)_mcp.json")
     do {
       try jsonString(config).write(to: url, atomically: true, encoding: .utf8)
@@ -913,13 +913,13 @@ enum DailyBriefGenerator {
 
   /// PreToolUse hook that keeps MCP tools read-only. It reads the hook JSON on
   /// stdin, takes the tool's own name (after the last "__"), and splits it into
-  /// words. Dayflow's server is allowed except its write tools. Other tools are
+  /// words. DayLedger's server is allowed except its write tools. Other tools are
   /// denied when any word is a write verb, allowed when a word is a read verb,
   /// and denied otherwise. Deny is exit 2 with the reason on stderr; allow prints
   /// an explicit allow so connector reads don't stall on a permission prompt.
   static let readOnlyHookScript = #"""
     #!/bin/sh
-    # Dayflow Daily brief: keeps MCP tools (the user's connectors) read-only.
+    # DayLedger Daily brief: keeps MCP tools (the user's connectors) read-only.
 
     input=$(cat | tr '\n' ' ')
     tool=$(printf '%s' "$input" \
@@ -928,7 +928,7 @@ enum DailyBriefGenerator {
       | sed 's/.*:[[:space:]]*"\([^"]*\)"$/\1/')
 
     deny() {
-      echo "Dayflow's daily brief can only read from your tools, so $tool was blocked." >&2
+      echo "DayLedger's daily brief can only read from your tools, so $tool was blocked." >&2
       exit 2
     }
 
@@ -941,13 +941,13 @@ enum DailyBriefGenerator {
 
     lower=$(printf '%s' "$tool" | tr '[:upper:]' '[:lower:]')
 
-    # Dayflow's own server: everything except the tools that change data.
+    # DayLedger's own server: everything except the tools that change data.
     case "$lower" in
-      mcp__dayflow__create_category | mcp__dayflow__delete_category | \
-      mcp__dayflow__update_category | mcp__dayflow__delete_activity | \
-      mcp__dayflow__update_activity | mcp__dayflow__set_day_goal)
+      mcp__dayledger__create_category | mcp__dayledger__delete_category | \
+      mcp__dayledger__update_category | mcp__dayledger__delete_activity | \
+      mcp__dayledger__update_activity | mcp__dayledger__set_day_goal)
         deny ;;
-      mcp__dayflow__*)
+      mcp__dayledger__*)
         allow ;;
     esac
 
@@ -1378,13 +1378,13 @@ enum DailyBriefGenerator {
     case .providerLoginExpired:
       return "Claude isn't signed in. Open Terminal, run `claude`, then type /login."
     case .cliNotInstalled:
-      return "Dayflow couldn't find Claude Code on this Mac."
+      return "DayLedger couldn't find Claude Code on this Mac."
     case .outOfCredits, .paymentPastDue, .apiKeyProblem, .accountBlocked:
       return "Claude's account has a billing or API key problem, so the brief couldn't run."
     case .modelMisconfigured:
       return "Your Claude account can't use the Opus model the brief needs."
     case .transient:
-      return "Dayflow couldn't reach Claude. Try again in a bit."
+      return "DayLedger couldn't reach Claude. Try again in a bit."
     case .modelFlaky:
       return "Claude's answer came back in an unexpected shape. Try again."
     default:

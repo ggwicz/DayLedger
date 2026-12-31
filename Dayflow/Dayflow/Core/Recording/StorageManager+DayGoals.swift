@@ -17,7 +17,7 @@ extension StorageManager {
 
   /// Number of distinct timeline days with recorded activity, excluding the
   /// given day. Used to hold the daily goal prompt back until a new user has
-  /// actually used Dayflow for a few days.
+  /// actually used DayLedger for a few days.
   func countDistinctTimelineDays(excludingDay day: String) -> Int {
     (try? timedRead("countDistinctTimelineDays") { db in
       try Int.fetchOne(

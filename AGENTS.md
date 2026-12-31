@@ -17,11 +17,11 @@
 
 - **Tech Stack:** Swift in Swift 5 language mode, SwiftUI and AppKit, macOS 14.0 deployment target, GRDB over SQLite, XCTest
 - **Package Manager:** Swift Package Manager, resolved by Xcode
-- **Setup Command:** `xcodebuild -resolvePackageDependencies -project Dayflow/Dayflow.xcodeproj -scheme Dayflow`
-- **Test Command:** `xcodebuild test -project Dayflow/Dayflow.xcodeproj -scheme Dayflow -destination 'platform=macOS' -only-testing:DayflowTests`
-- **Single Test Command:** `xcodebuild test -project Dayflow/Dayflow.xcodeproj -scheme Dayflow -destination 'platform=macOS' -only-testing:DayflowTests/<TestClass>`
+- **Setup Command:** `xcodebuild -resolvePackageDependencies -project DayLedger/DayLedger.xcodeproj -scheme DayLedger`
+- **Test Command:** `xcodebuild test -project DayLedger/DayLedger.xcodeproj -scheme DayLedger -destination 'platform=macOS' -only-testing:DayLedgerTests`
+- **Single Test Command:** `xcodebuild test -project DayLedger/DayLedger.xcodeproj -scheme DayLedger -destination 'platform=macOS' -only-testing:DayLedgerTests/<TestClass>`
 - **Lint/Format:** none configured
-- **Build Command:** `xcodebuild build -project Dayflow/Dayflow.xcodeproj -scheme Dayflow -configuration Debug -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO`
+- **Build Command:** `xcodebuild build -project DayLedger/DayLedger.xcodeproj -scheme DayLedger -configuration Debug -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO`
 - **Required Env Vars:** none for a local build. Release scripts read `scripts/release.env`: `SIGN_ID`, `NOTARY_PROFILE`
 
 ## Commits
@@ -53,15 +53,15 @@ Rules for one directory live in `<directory>/AGENTS.md` with a sibling `CLAUDE.m
 
 ## Layout
 
-- `Dayflow/Dayflow.xcodeproj` — Xcode project; one shared scheme, `Dayflow`
-- `Dayflow/Dayflow/` — app source: `App/`, `Core/<Feature>/`, `Views/`, `System/`, `Utilities/`, `Models/`, `Menu/`
-- `Dayflow/DayflowTests/`, `Dayflow/DayflowUITests/` — XCTest unit and interface tests
-- `Dayflow/Config/` — build configuration; `LocalSecrets.xcconfig` is gitignored
-- `tools/dayflow-cli/` — Swift package for the `dayflow` command-line tool and MCP server; the app build embeds it
-- `plugins/dayflow/` — agent plugin: MCP launcher and skills
+- `DayLedger/DayLedger.xcodeproj` — Xcode project; one shared scheme, `DayLedger`
+- `DayLedger/DayLedger/` — app source: `App/`, `Core/<Feature>/`, `Views/`, `System/`, `Utilities/`, `Models/`, `Menu/`
+- `DayLedger/DayLedgerTests/`, `DayLedger/DayLedgerUITests/` — XCTest unit and interface tests
+- `DayLedger/Config/` — build configuration; `LocalSecrets.xcconfig` is gitignored
+- `tools/dayledger-cli/` — Swift package for the `dayledger` command-line tool and MCP server; the app build embeds it
+- `plugins/dayledger/` — agent plugin: MCP launcher and skills
 - `scripts/` — release and notarization scripts
 - `docs/specs/`, `docs/plans/` — specifications and plans
-- Generated, never hand-edited: `Dayflow/Dayflow/Resources/DailyBriefIntro.html`; regenerate with `python3 scripts/daily_brief_intro/build.py`
+- Generated, never hand-edited: `DayLedger/DayLedger/Resources/DailyBriefIntro.html`; regenerate with `python3 scripts/daily_brief_intro/build.py`
 
 ## Never
 
@@ -73,8 +73,8 @@ Rules for one directory live in `<directory>/AGENTS.md` with a sibling `CLAUDE.m
 
 ## Gotchas
 
-- `Dayflow/Dayflow/` is a file-system-synchronized group that copies resources flat into the bundle; two resources with the same file name collide.
-- The two test files in the top-level `DayflowTests/` belong to no target and never run; add tests under `Dayflow/DayflowTests/`.
+- `DayLedger/DayLedger/` is a file-system-synchronized group that copies resources flat into the bundle; two resources with the same file name collide.
+- The two test files in the top-level `DayLedgerTests/` belong to no target and never run; add tests under `DayLedger/DayLedgerTests/`.
 - Unit tests are hosted in the app, so a test run launches it.
 - The project's development team is the original author's; a build without `CODE_SIGNING_ALLOWED=NO` fails signing on any other machine.
 - Git in this checkout refuses the original project's address; the manual steps are in the [upstream remote note](docs/upstream-remote.md).

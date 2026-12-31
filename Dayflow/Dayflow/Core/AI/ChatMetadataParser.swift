@@ -1,6 +1,6 @@
 //
 //  ChatMetadataParser.swift
-//  Dayflow
+//  DayLedger
 //
 //  Regex extraction of the trailing ```suggestions``` and ```memory``` blocks
 //  the chat prompts ask the model to emit. Pure string manipulation.

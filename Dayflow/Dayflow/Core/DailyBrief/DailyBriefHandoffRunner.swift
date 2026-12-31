@@ -1,10 +1,10 @@
 //
 //  DailyBriefHandoffRunner.swift
-//  Dayflow
+//  DayLedger
 //
 //  Sends a docket task's prompt to an agent, the two ways the gear menu offers:
 //    paste  copy the prompt, open the Claude or ChatGPT app, and press ⌘V for the user
-//           (only when Dayflow has Accessibility access; otherwise they paste themselves)
+//           (only when DayLedger has Accessibility access; otherwise they paste themselves)
 //    run    run `claude -p` or `codex exec` in the background, in the task's folder,
 //           writing everything it prints to a file in the brief folder. When it ends,
 //           its exit code goes to "<output>.exit", so a later launch can still tell

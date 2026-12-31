@@ -86,7 +86,7 @@ struct SidebarView: View {
 }
 
 struct SidebarIconButton: View {
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
 
   let icon: SidebarIcon
   let isSelected: Bool
@@ -115,7 +115,7 @@ struct SidebarIconButton: View {
       .frame(width: SidebarMetrics.itemSize, height: SidebarMetrics.itemSize)
       .contentShape(Rectangle())
     }
-    .buttonStyle(DayflowPressScaleButtonStyle())
+    .buttonStyle(DayLedgerPressScaleButtonStyle())
     .contentShape(Rectangle())
     .hoverScaleEffect(scale: 1.02)
     .pointingHandCursor()

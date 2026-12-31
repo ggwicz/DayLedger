@@ -1,6 +1,6 @@
 //
 //  AppDelegate.swift
-//  Dayflow
+//  DayLedger
 //
 
 import AppKit

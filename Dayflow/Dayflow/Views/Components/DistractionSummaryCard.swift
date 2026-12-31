@@ -1,6 +1,6 @@
 //
 //  DistractionSummaryCard.swift
-//  Dayflow
+//  DayLedger
 //
 //  Summary block showing captured vs distracted time and a distraction pattern note
 //
@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct DistractionSummaryCard: View {
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
 
   let totalCaptured: String
   let totalDistracted: String

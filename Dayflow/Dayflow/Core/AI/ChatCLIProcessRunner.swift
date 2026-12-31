@@ -7,7 +7,7 @@ enum ClaudeCLISessionMode: Sendable, Equatable {
   case ephemeral
   /// Start a resumable conversation with a provider-generated UUID.
   case start(id: String)
-  /// Continue the exact conversation started by Dayflow.
+  /// Continue the exact conversation started by DayLedger.
   case resume(id: String)
 }
 
@@ -117,7 +117,7 @@ struct ClaudeCLIExecutionProfile: Sendable {
     )
   }
 
-  // Do not add `--safe-mode` here. Some Claude CLI versions installed by Dayflow
+  // Do not add `--safe-mode` here. Some Claude CLI versions installed by DayLedger
   // users do not support that flag, so these profiles restrict tools and slash
   // commands explicitly instead.
   fileprivate func commandArguments(sessionMode: ClaudeCLISessionMode) -> [String] {
@@ -126,13 +126,13 @@ struct ClaudeCLIExecutionProfile: Sendable {
     case .optimizedTranscription, .optimizedTranscriptionCorrection:
       return transcriptionCommandArguments(
         systemPrompt: Self.optimizedTranscriptionSystemPrompt,
-        name: "dayflow-transcription",
+        name: "dayledger-transcription",
         persistenceArguments: persistenceArguments)
 
     case .oneStepTimeline:
       return transcriptionCommandArguments(
         systemPrompt: Self.oneStepTimelineSystemPrompt,
-        name: "dayflow-timeline",
+        name: "dayledger-timeline",
         tools: LoginShellRunner.shellEscape(""),
         settings: #"{"alwaysThinkingEnabled":true,"effortLevel":"medium"}"#,
         persistenceArguments: persistenceArguments)
@@ -146,7 +146,7 @@ struct ClaudeCLIExecutionProfile: Sendable {
           "Return only the JSON requested by the user. Do not use tools."
         ),
         "--prompt-suggestions", "false",
-        "--name", "dayflow-card-generation",
+        "--name", "dayledger-card-generation",
       ] + persistenceArguments
 
     case .structuredOutput:
@@ -229,7 +229,7 @@ struct ChatCLIProcessRunner {
   enum Constants {
     static let readChunkSize = 64 * 1024
     static let timeoutSeconds: TimeInterval = 300
-    static let codexFallbackDirectoryPrefix = "Dayflow-codex-home-"
+    static let codexFallbackDirectoryPrefix = "DayLedger-codex-home-"
     /// How often a "CLI not found" failure may trigger a fresh read of the shell environment.
     static let notFoundRefreshInterval: TimeInterval = 10 * 60
   }
@@ -434,7 +434,7 @@ struct ChatCLIProcessRunner {
     return cmdParts
   }
 
-  /// Claude flags Dayflow can safely leave off when the installed Claude CLI is too old to
+  /// Claude flags DayLedger can safely leave off when the installed Claude CLI is too old to
   /// know them. An unknown flag makes Claude reject the whole call ("unknown option"), so
   /// skipping one of these is better than failing. Flags that limit tools, MCP servers or
   /// permissions are not listed here: if Claude doesn't know those, the call should fail.
@@ -533,7 +533,7 @@ struct ChatCLIProcessRunner {
   }
 
   /// The shell found no CLI to run. Read the shell again (at most once per
-  /// interval), so a CLI installed after Dayflow started works on the next run.
+  /// interval), so a CLI installed after DayLedger started works on the next run.
   func reportNotFoundAndRefreshShellEnvironment(tool: ChatCLITool) {
     _ = ShellEnvironment.shared.current().readAt
     ShellEnvironment.shared.refreshIfOlder(

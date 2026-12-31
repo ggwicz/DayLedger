@@ -1,6 +1,6 @@
 //
 //  ActiveDisplayTracker.swift
-//  Dayflow
+//  DayLedger
 //
 //  Tracks the CGDirectDisplayID under the mouse with debounce to avoid
 //  flapping when the cursor grazes multi-monitor borders.
@@ -18,7 +18,7 @@ final class ActiveDisplayTracker: ObservableObject {
   private var screensObserver: Any?
 
   // Debounce state (accessed only from stateQueue - manually synchronized)
-  private let stateQueue = DispatchQueue(label: "com.dayflow.ActiveDisplayTracker.state")
+  private let stateQueue = DispatchQueue(label: "com.ggwicz.dayledger.ActiveDisplayTracker.state")
   nonisolated(unsafe) private var candidateID: CGDirectDisplayID?
   nonisolated(unsafe) private var candidateSince: Date?
 

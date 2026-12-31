@@ -1,6 +1,6 @@
 //
 //  DailyBriefHeatmap.swift
-//  Dayflow
+//  DayLedger
 //
 //  The activity strip under the brief's painting: one row of small squares per
 //  category, one column per time slot, for the day the brief was built from.
@@ -15,7 +15,7 @@ struct DailyBriefHeatmap: View {
   let day: String
 
   @ObservedObject private var categoryStore = CategoryStore.shared
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
   @State private var cards: [TimelineCard] = []
 
   private let cellGap: CGFloat = 3

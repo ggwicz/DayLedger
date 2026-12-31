@@ -2,7 +2,7 @@ import SwiftUI
 
 #if os(macOS)
 
-  struct DayflowPressScaleButtonStyle: ButtonStyle {
+  struct DayLedgerPressScaleButtonStyle: ButtonStyle {
     let enabled: Bool
     let pressedScale: CGFloat
     let animation: Animation
@@ -19,7 +19,7 @@ import SwiftUI
 
     func makeBody(configuration: Configuration) -> some View {
       configuration.label
-        .dayflowPressScale(
+        .dayLedgerPressScale(
           configuration.isPressed,
           enabled: enabled,
           pressedScale: pressedScale,
@@ -85,7 +85,7 @@ import SwiftUI
       modifier(HoverScaleModifier(enabled: enabled, scale: scale, animation: animation))
     }
 
-    func dayflowPressScale(
+    func dayLedgerPressScale(
       _ isPressed: Bool,
       enabled: Bool = true,
       pressedScale: CGFloat = 0.97,

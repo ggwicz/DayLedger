@@ -1,9 +1,9 @@
 //
 //  DailyBriefMenuBarNotice.swift
-//  Dayflow
+//  DayLedger
 //
-//  The "your brief is ready" card that floats just under the Dayflow menu bar
-//  icon when today's brief finishes. Clicking it opens Dayflow on the Timeline
+//  The "your brief is ready" card that floats just under the DayLedger menu bar
+//  icon when today's brief finishes. Clicking it opens DayLedger on the Timeline
 //  with the brief on top.
 //
 
@@ -147,7 +147,7 @@ final class DailyBriefMenuBarNotice {
       return
     }
 
-    // Step below any other Dayflow card already floating there.
+    // Step below any other DayLedger card already floating there.
     let proposed = NSRect(origin: origin, size: size).insetBy(dx: Self.margin, dy: Self.margin)
     for window in NSApp.windows where window !== panel && window.isVisible && window is NSPanel {
       if window.level >= .floating, window.frame.intersects(proposed) {
@@ -290,7 +290,7 @@ struct DailyBriefMenuBarNoticeCard: View {
         .overlay(Capsule().strokeBorder(Color(hex: "F4C8B1"), lineWidth: 0.5))
         .shadow(color: .black.opacity(0.06), radius: 1, y: 2)
     }
-    .buttonStyle(DayflowPressScaleButtonStyle())
+    .buttonStyle(DayLedgerPressScaleButtonStyle())
   }
 
   private var closeButton: some View {

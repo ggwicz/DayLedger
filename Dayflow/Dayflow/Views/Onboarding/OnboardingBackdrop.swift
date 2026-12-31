@@ -1,6 +1,6 @@
 //
 //  OnboardingBackdrop.swift
-//  Dayflow
+//  DayLedger
 //
 //  Shared onboarding background from the Figma refresh: a warm radial
 //  gradient with soft clouds along the bottom edge. Onboarding is light-only.

@@ -1,6 +1,6 @@
 //
 //  MainView.swift
-//  Dayflow
+//  DayLedger
 //
 //  Timeline UI with transparent design
 //
@@ -15,7 +15,7 @@ struct MainView: View {
   @EnvironmentObject var appState: AppState
   @EnvironmentObject var categoryStore: CategoryStore
   @Environment(\.accessibilityReduceMotion) var reduceMotion
-  @Environment(\.dayflowTheme) var theme
+  @Environment(\.dayLedgerTheme) var theme
   @Environment(\.stylePreviewAfter) var stylePreviewAfter
   @State var selectedIcon: SidebarIcon = .timeline
   @State var selectedDate = timelineDisplayDate(from: Date())

@@ -2,8 +2,8 @@ import Foundation
 
 /// The entry point.
 @main
-enum DayflowMain {
+enum DayLedgerMain {
   static func main() {
-    DayflowApp.main()
+    DayLedgerApp.main()
   }
 }

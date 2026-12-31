@@ -8,7 +8,7 @@ struct CanvasActivityCardStyle {
 }
 
 struct CanvasActivityCard: View {
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
   @AppStorage("showTimelineAppIcons") private var showTimelineAppIcons: Bool = true
   @State private var isHovering = false
 
@@ -251,7 +251,7 @@ struct CanvasCardButtonStyle: ButtonStyle {
 
   func makeBody(configuration: Configuration) -> some View {
     configuration.label
-      .dayflowPressScale(
+      .dayLedgerPressScale(
         configuration.isPressed,
         pressedScale: pressedScale,
         animation: .spring(response: 0.3, dampingFraction: 0.6)

@@ -61,7 +61,7 @@ struct CanvasTimelineDataView: View {
   // Categories turned off in the chip row; their cards render dimmed.
   var mutedCategoryKeys: Set<String> = []
 
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
   @State private var selectedCardId: String? = nil
   @State private var positionedActivities: [CanvasPositionedActivity] = []
   @State private var recordingProjection: TimelineRecordingProjectionWindow?
@@ -536,7 +536,7 @@ struct CanvasTimelineDataView: View {
     statusText(
       iconName: "pause.fill",
       message: String(
-        localized: "Dayflow is paused. Click 'Resume' to generate new activity cards.")
+        localized: "DayLedger is paused. Click 'Resume' to generate new activity cards.")
     )
   }
 
@@ -544,7 +544,7 @@ struct CanvasTimelineDataView: View {
     statusText(
       iconName: "play.fill",
       message: String(
-        localized: "Dayflow isn't recording. Click 'Resume' to generate new activity cards.")
+        localized: "DayLedger isn't recording. Click 'Resume' to generate new activity cards.")
     )
   }
 

@@ -1,6 +1,6 @@
 //
 //  TimelineRateSummaryView.swift
-//  Dayflow
+//  DayLedger
 //
 //  Lightweight footer that holds the Delete button for the selected card.
 //
@@ -19,7 +19,7 @@ struct TimelineRateSummaryView: View {
   var activityID: String? = nil
   var onDelete: (() -> Void)? = nil
 
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
   @Environment(\.stylePreviewAfter) private var stylePreviewAfter
 
   @State private var deleteButtonState: TimelineDeleteButtonState = .idle

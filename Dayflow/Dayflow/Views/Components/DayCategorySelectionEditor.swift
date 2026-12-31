@@ -1,6 +1,6 @@
 //
 //  DayCategorySelectionEditor.swift
-//  Dayflow
+//  DayLedger
 //
 //  Compact category chooser used by the Day Summary right rail.
 //
@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct DayCategorySelectionEditor: View {
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
 
   let categories: [TimelineCategory]
   let selectedCategoryIDs: Set<UUID>

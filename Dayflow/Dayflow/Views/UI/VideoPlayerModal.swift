@@ -1,6 +1,6 @@
 //
 //  VideoPlayerModal.swift
-//  Dayflow
+//  DayLedger
 //
 //  Custom video timeline player with activity segments
 //
@@ -395,7 +395,7 @@ struct VideoExpansionOverlay: View {
 struct ScaleButtonStyle: ButtonStyle {
   func makeBody(configuration: Configuration) -> some View {
     configuration.label
-      .dayflowPressScale(
+      .dayLedgerPressScale(
         configuration.isPressed,
         pressedScale: 0.97,
         animation: .spring(response: 0.2, dampingFraction: 0.6)

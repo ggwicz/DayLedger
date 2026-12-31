@@ -15,7 +15,7 @@ struct EditableCategoryCard: View {
   var onSave: () -> Void
   var onDelete: () -> Void
 
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
   @FocusState private var focusedField: Field?
 
   var body: some View {
@@ -116,7 +116,7 @@ struct EditableCategoryCard: View {
 
         Text(
           category.details.isEmpty
-            ? String(localized: "Add a description to help Dayflow understand your workflow.")
+            ? String(localized: "Add a description to help DayLedger understand your workflow.")
             : category.details
         )
         .font(Font.custom("Figtree", size: 12).weight(.medium))
@@ -189,7 +189,7 @@ struct ColorAssignmentCard: View {
   var showDetails: Bool = true
   var onColorDrop: (String) -> Void
 
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
   @State private var isTargeted = false
 
   private func colorSwatch(_ hex: String) -> some View {

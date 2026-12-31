@@ -1,6 +1,6 @@
 import XCTest
 
-@testable import Dayflow
+@testable import DayLedger
 
 final class ClaudeCLIExecutionProfileTests: XCTestCase {
   private let runner = ChatCLIProcessRunner()
@@ -8,7 +8,7 @@ final class ClaudeCLIExecutionProfileTests: XCTestCase {
   func testOldClaudeCLIDropsOnlyOptionalFlagsItDoesNotKnow() {
     let parts = [
       "claude", "-p", "--disable-slash-commands", "--prompt-suggestions", "false",
-      "--tools", "Read", "--name", "dayflow-timeline", "--strict-mcp-config", "--",
+      "--tools", "Read", "--name", "dayledger-timeline", "--strict-mcp-config", "--",
       "--name",
     ]
     // Like Claude 2.1.71: knows --tools and --disable-slash-commands, not --name or
@@ -52,7 +52,7 @@ final class ClaudeCLIExecutionProfileTests: XCTestCase {
       try argument(after: "--allowedTools", in: parts),
       LoginShellRunner.shellEscape("Read(//tmp/contact-sheet.jpg)")
     )
-    XCTAssertEqual(try argument(after: "--name", in: parts), "dayflow-transcription")
+    XCTAssertEqual(try argument(after: "--name", in: parts), "dayledger-transcription")
     XCTAssertEqual(
       try argument(after: "--settings", in: parts),
       LoginShellRunner.shellEscape(#"{"alwaysThinkingEnabled":false,"effortLevel":"low"}"#)
@@ -100,7 +100,7 @@ final class ClaudeCLIExecutionProfileTests: XCTestCase {
     XCTAssertFalse(parts.contains("--safe-mode"))
     XCTAssertFalse(parts.contains("--bare"))
     XCTAssertEqual(try argument(after: "--tools", in: parts), LoginShellRunner.shellEscape(""))
-    XCTAssertEqual(try argument(after: "--name", in: parts), "dayflow-card-generation")
+    XCTAssertEqual(try argument(after: "--name", in: parts), "dayledger-card-generation")
     XCTAssertFalse(parts.contains("--allowedTools"))
     XCTAssertFalse(parts.contains("--dangerously-skip-permissions"))
   }
@@ -150,7 +150,7 @@ final class ClaudeCLIExecutionProfileTests: XCTestCase {
       try argument(after: "--settings", in: correction),
       try argument(after: "--settings", in: initial)
     )
-    XCTAssertEqual(try argument(after: "--name", in: correction), "dayflow-transcription")
+    XCTAssertEqual(try argument(after: "--name", in: correction), "dayledger-transcription")
   }
 
   func testExistingClaudeCommandOnlyAddsRequestedReasoningEffort() throws {
@@ -176,7 +176,7 @@ final class ClaudeCLIExecutionProfileTests: XCTestCase {
   func testOptimizedProfileAddsThinkingLimitOnlyToClaudeEnvironment() {
     let base = [
       "EXISTING": "value",
-      "CLAUDE_CONFIG_DIR": "/tmp/dayflow-claude-session",
+      "CLAUDE_CONFIG_DIR": "/tmp/dayledger-claude-session",
       "MAX_THINKING_TOKENS": "99",
     ]
 
@@ -188,7 +188,7 @@ final class ClaudeCLIExecutionProfileTests: XCTestCase {
       ),
       [
         "EXISTING": "value",
-        "CLAUDE_CONFIG_DIR": "/tmp/dayflow-claude-session",
+        "CLAUDE_CONFIG_DIR": "/tmp/dayledger-claude-session",
         "MAX_THINKING_TOKENS": "0",
       ]
     )
@@ -217,7 +217,7 @@ final class ClaudeCLIExecutionProfileTests: XCTestCase {
       ),
       [
         "EXISTING": "value",
-        "CLAUDE_CONFIG_DIR": "/tmp/dayflow-claude-session",
+        "CLAUDE_CONFIG_DIR": "/tmp/dayledger-claude-session",
       ]
     )
   }

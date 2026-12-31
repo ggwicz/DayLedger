@@ -1,6 +1,6 @@
 //
 //  DailyBriefThreadIndex.swift
-//  Dayflow
+//  DayLedger
 //
 //  Lists the person's recent Claude Code (desktop app) and Codex threads for the Spring run,
 //  so it can tell when a task was already started and send the hand-off to that thread.

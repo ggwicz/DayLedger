@@ -1,6 +1,6 @@
 import XCTest
 
-@testable import Dayflow
+@testable import DayLedger
 
 final class ProviderPromptPreferencesTests: XCTestCase {
   private final class IgnoringUserDefaults: UserDefaults {

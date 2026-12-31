@@ -1,6 +1,6 @@
 import XCTest
 
-@testable import Dayflow
+@testable import DayLedger
 
 final class ChatStreamingRegressionTests: XCTestCase {
   @MainActor
@@ -31,7 +31,7 @@ final class ChatStreamingRegressionTests: XCTestCase {
   }
 
   func testStreamingMetadataIsHiddenAtEveryTokenBoundary() {
-    let answer = "Dayflow chat test OK."
+    let answer = "DayLedger chat test OK."
     let suffix =
       "\n\n```suggestions\n[\"Follow up?\"]\n```\n\n```memory\nProfile: example\nStyle: brief\n```"
     for length in 1...suffix.count {

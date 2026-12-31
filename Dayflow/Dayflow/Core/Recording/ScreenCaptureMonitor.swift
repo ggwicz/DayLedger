@@ -1,10 +1,10 @@
 //
 //  ScreenCaptureMonitor.swift
-//  Dayflow
+//  DayLedger
 //
 //  Screen availability for ScreenCaptureKit requests.
 //
-//  macOS's permission daemon (tccd) re-checks Dayflow's code signature on
+//  macOS's permission daemon (tccd) re-checks DayLedger's code signature on
 //  every ScreenCaptureKit request. Under a burst of requests it can fail to
 //  match the existing grant and show the "would like to record this computer's
 //  screen" prompt even though access is on. This type tracks whether the screen

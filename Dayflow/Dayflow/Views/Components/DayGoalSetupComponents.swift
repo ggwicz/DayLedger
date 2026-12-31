@@ -3,7 +3,7 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 struct GoalCategoryPool: View {
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
 
   let categories: [TimelineCategory]
   let focusIDs: Set<String>
@@ -65,7 +65,7 @@ struct GoalCategoryPool: View {
 }
 
 struct GoalSetupPanel: View {
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
 
   let kind: DayGoalCategoryKind
   let title: String
@@ -283,7 +283,7 @@ struct GoalSetupPanel: View {
 }
 
 private struct GoalCategoryChip: View {
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
 
   enum Status {
     case untracked

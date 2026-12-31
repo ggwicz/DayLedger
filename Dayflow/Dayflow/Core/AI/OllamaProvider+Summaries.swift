@@ -1,6 +1,6 @@
 //
 //  OllamaProvider+Summaries.swift
-//  Dayflow
+//  DayLedger
 //
 
 import Foundation
@@ -428,7 +428,7 @@ extension OllamaProvider {
         Merged Summary: Ran through the iOS smoke checklist in TestFlight. Hopped into Help Scout to close the urgent tickets.
 
         BAD EXAMPLES:
-        ✗ Title: Coding, gaming, and Swift fixes with AI tools and Dayflow (comma list trying to cover everything)
+        ✗ Title: Coding, gaming, and Swift fixes with AI tools and DayLedger (comma list trying to cover everything)
         ✗ Title: Busy afternoon session (too vague)
         ✗ Summary: Worked on several things across platforms (generic, missing specifics)
         ✗ Summary that omits a named site/app/topic from the inputs

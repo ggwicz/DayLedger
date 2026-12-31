@@ -23,14 +23,14 @@ let cachedDayStringFormatter: DateFormatter = {
 }()
 
 let timelinePerfLogger = Logger(
-  subsystem: Bundle.main.bundleIdentifier ?? "teleportlabs.com.Dayflow",
+  subsystem: Bundle.main.bundleIdentifier ?? "com.ggwicz.DayLedger",
   category: "TimelinePerf"
 )
 
 #if DEBUG
-  private let timelinePerfLogFileURL = URL(fileURLWithPath: "/tmp/dayflow-timeline-perf.log")
+  private let timelinePerfLogFileURL = URL(fileURLWithPath: "/tmp/dayledger-timeline-perf.log")
   private let timelinePerfLogQueue = DispatchQueue(
-    label: "teleportlabs.com.Dayflow.timelinePerfLog")
+    label: "com.ggwicz.dayledger.timelinePerfLog")
   private let timelinePerfTimestampFormatter: ISO8601DateFormatter = {
     let formatter = ISO8601DateFormatter()
     formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]

@@ -1,6 +1,6 @@
 //
 //  DailyBriefLinkImages.swift
-//  Dayflow
+//  DayLedger
 //
 //  Finds the picture a web page shows when it's shared (og:image or
 //  twitter:image) and saves a copy in the brief's images folder. The reading

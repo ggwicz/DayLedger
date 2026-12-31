@@ -1,10 +1,10 @@
 //
 //  JSONOut.swift
-//  dayflow-cli
+//  dayledger-cli
 //
 //  Stable JSON output. Keys are sorted so diffs and golden tests are
 //  deterministic; every top-level object carries schema_version. This is the
-//  same payload a future `dayflow mcp` returns as structuredContent.
+//  same payload a future `dayledger mcp` returns as structuredContent.
 //
 
 import Foundation
@@ -74,7 +74,7 @@ func timelineEnvelope(
     "detail_available": !detailed,
     "hint": detailed
       ? ""
-      : "Summaries are abbreviated. Use `dayflow card <record_id>` for the full write-up of a specific activity."
+      : "Summaries are abbreviated. Use `dayledger card <record_id>` for the full write-up of a specific activity."
       ,
   ]
 }

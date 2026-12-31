@@ -1,6 +1,6 @@
 //
 //  DailyBriefPalette.swift
-//  Dayflow
+//  DayLedger
 //
 //  Gradients from the Daily Figma file. Avatars and document thumbnails get a
 //  random-looking gradient that stays the same for the same name, so a

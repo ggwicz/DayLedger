@@ -1,6 +1,6 @@
 //
 //  IdleBatchClassifier.swift
-//  Dayflow
+//  DayLedger
 //
 //  Pure classification of screenshot batches as fully idle, so the analysis
 //  pipeline can skip the LLM and write an Idle card directly.
@@ -107,7 +107,7 @@ enum IdleBatchClassifier {
     formatter.timeZone = TimeZone.current
 
     let detailedSummary =
-      "Idle period. Dayflow skipped activity summarization for this block."
+      "Idle period. DayLedger skipped activity summarization for this block."
 
     return TimelineCardShell(
       startTimestamp: formatter.string(from: startDate),

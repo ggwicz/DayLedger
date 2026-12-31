@@ -277,8 +277,8 @@ extension MainView {
     // A card that is already up always shows the latest problem, even when its kind changed,
     // so it never describes a problem that has since been replaced.
     let isAlreadyShowing = timelineFailureToastPayload != nil
-    // While Dayflow is hidden nobody sees the card, so it waits (and keeps today's showing)
-    // until Dayflow is in front again.
+    // While DayLedger is hidden nobody sees the card, so it waits (and keeps today's showing)
+    // until DayLedger is in front again.
     guard
       isAlreadyShowing || force
         || (NSApp.isActive
@@ -480,7 +480,7 @@ extension MainView {
 /// (signed out, out of credits...). Shows numbered steps when there's a
 /// concrete fix, otherwise a button into Settings.
 private struct TimelineFailureToastView: View {
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
   let payload: TimelineFailureToastPayload
   let onOpenSettings: () -> Void
   let onDismiss: () -> Void
@@ -547,7 +547,7 @@ private struct TimelineFailureToastView: View {
       return String(localized: "Use \(ProviderSignIn.displayName(for: backupOffer)) as a backup?")
     }
     if isWaitingForSignIn { return String(localized: "Finish signing in") }
-    return payload.title ?? String(localized: "Dayflow needs a hand")
+    return payload.title ?? String(localized: "DayLedger needs a hand")
   }
 
   private var message: String {
@@ -556,19 +556,19 @@ private struct TimelineFailureToastView: View {
       let problem = payload.title ?? String(localized: "\(payload.providerName) isn't working")
       return String(
         localized:
-          "\(problem). \(other) is already set up on this Mac, so Dayflow can use it whenever \(payload.providerName) isn't working. This uses your \(other) plan."
+          "\(problem). \(other) is already set up on this Mac, so DayLedger can use it whenever \(payload.providerName) isn't working. This uses your \(other) plan."
       )
     }
     if isWaitingForSignIn {
       return String(
         localized:
-          "Your browser just opened. Sign in to \(payload.providerName) there and come back. Dayflow will pick up where it left off."
+          "Your browser just opened. Sign in to \(payload.providerName) there and come back. DayLedger will pick up where it left off."
       )
     }
     if signInToolIsMissing {
       return String(
         localized:
-          "Dayflow couldn't find the \(payload.providerName) command-line tool on this Mac, so it can't sign you in. Install it again or pick another provider in Settings."
+          "DayLedger couldn't find the \(payload.providerName) command-line tool on this Mac, so it can't sign you in. Install it again or pick another provider in Settings."
       )
     }
     if signInFailed {
@@ -722,7 +722,7 @@ private struct TimelineFailureToastView: View {
           .foregroundStyle(theme.accent)
           .frame(width: 20, height: 20)
 
-        Text("Dayflow catches up automatically")
+        Text("DayLedger catches up automatically")
           .font(.custom("Figtree", size: 13))
           .foregroundStyle(theme.textPrimary)
           .padding(.top, 1)
@@ -860,7 +860,7 @@ private struct TimelineFailureToastView: View {
           .font(.custom("Figtree", size: 12))
           .foregroundStyle(theme.textMuted)
       } else {
-        Text("Dayflow catches up automatically")
+        Text("DayLedger catches up automatically")
           .font(.custom("Figtree", size: 12))
           .foregroundStyle(theme.textSecondary)
         Spacer(minLength: 0)
@@ -882,7 +882,7 @@ private struct TimelineFailureToastView: View {
 }
 
 private struct ScreenRecordingPermissionNoticeView: View {
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
   let onOpenSettings: () -> Void
   let onDismiss: () -> Void
 
@@ -900,7 +900,7 @@ private struct ScreenRecordingPermissionNoticeView: View {
             .fontWeight(.semibold)
             .foregroundColor(theme.textPrimary)
 
-          Text("Dayflow cannot update your timeline until access is restored.")
+          Text("DayLedger cannot update your timeline until access is restored.")
             .font(.custom("Figtree", size: 12))
             .foregroundColor(theme.textSecondary)
             .fixedSize(horizontal: false, vertical: true)
@@ -917,7 +917,7 @@ private struct ScreenRecordingPermissionNoticeView: View {
         .pointingHandCursorOnHover(reassertOnPressEnd: true)
       }
 
-      DayflowSurfaceButton(
+      DayLedgerSurfaceButton(
         action: onOpenSettings,
         content: {
           HStack(spacing: 6) {

@@ -114,11 +114,11 @@ extension StorageManager {
     let presentAlert = {
       let alert = NSAlert()
       alert.alertStyle = .critical
-      alert.messageText = String(localized: "Dayflow Can't Open Its Database")
+      alert.messageText = String(localized: "DayLedger Can't Open Its Database")
       alert.informativeText = String(
         localized: """
-          Dayflow couldn't open its database and has to quit. This usually happens \
-          when the disk is full. Free up some space and open Dayflow again.
+          DayLedger couldn't open its database and has to quit. This usually happens \
+          when the disk is full. Free up some space and open DayLedger again.
 
           Error: \(error)
           """)

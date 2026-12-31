@@ -75,7 +75,7 @@ final class ClaudeProvider: AgentCLISupporting {
 
 }
 
-/// Deletes Dayflow's short resumable Claude conversation after its optional correction turn.
+/// Deletes DayLedger's short resumable Claude conversation after its optional correction turn.
 /// The normal Claude config remains in place so `claude -p` uses the user's current auth setup.
 struct ClaudeSessionCleanup {
   private let sessionID: String

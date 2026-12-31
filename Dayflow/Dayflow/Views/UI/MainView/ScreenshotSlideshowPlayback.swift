@@ -1,6 +1,6 @@
 //
 //  ScreenshotSlideshowPlayback.swift
-//  Dayflow
+//  DayLedger
 //
 //  Playback engine for the screenshot slideshow: timeline/media state,
 //  the display-tick playback model, and the background frame decoder.
@@ -220,12 +220,12 @@ private final class ScreenshotSlideshowFrameLoader: @unchecked Sendable {
   private let maxPixelSize: Int
   private let decodeQueue: OperationQueue = {
     let queue = OperationQueue()
-    queue.name = "com.dayflow.slideshow.decode"
+    queue.name = "com.ggwicz.dayledger.slideshow.decode"
     queue.qualityOfService = .userInitiated
     queue.maxConcurrentOperationCount = 3
     return queue
   }()
-  private let syncQueue = DispatchQueue(label: "com.dayflow.slideshow.decode.sync")
+  private let syncQueue = DispatchQueue(label: "com.ggwicz.dayledger.slideshow.decode.sync")
   private var cache: [Int: CGImage] = [:]
   private var cacheOrder: [Int] = []
   private var inflight: [Int: [(CGImage?) -> Void]] = [:]

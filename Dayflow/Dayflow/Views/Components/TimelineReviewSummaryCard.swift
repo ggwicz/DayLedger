@@ -1,6 +1,6 @@
 //
 //  TimelineReviewSummaryCard.swift
-//  Dayflow
+//  DayLedger
 //
 //  Review summary card that links to timeline swiping.
 //
@@ -30,7 +30,7 @@ struct TimelineReviewSummarySnapshot {
 }
 
 struct TimelineReviewSummaryCard: View {
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
 
   let summary: TimelineReviewSummarySnapshot
   let cardsToReviewCount: Int

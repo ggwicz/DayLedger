@@ -1,6 +1,6 @@
 //
 //  ChatPromptBuilder.swift
-//  Dayflow
+//  DayLedger
 //
 //  System prompt templates for the dashboard chat. Pure text assembly —
 //  ChatService owns conversation state and stitches these into requests.
@@ -34,13 +34,13 @@ enum ChatPromptBuilder {
     let currentTime = chatServiceTimeFormatter.string(from: now)
 
     // Use full path (~ doesn't expand in sqlite3)
-    let dbPath = NSHomeDirectory() + "/Library/Application Support/Dayflow/chunks.sqlite"
+    let dbPath = NSHomeDirectory() + "/Library/Application Support/DayLedger/chunks.sqlite"
 
     let languageSection = languageOverrideSection()
     let metadataSection = metadataContractSection()
 
     return """
-      You are a friendly assistant in Dayflow, a macOS app that tracks computer activity.
+      You are a friendly assistant in DayLedger, a macOS app that tracks computer activity.
 
       Current date: \(currentDate)
       Current time: \(currentTime)
@@ -195,7 +195,7 @@ enum ChatPromptBuilder {
       - **Afternoon/evening:** back to work on code with a couple videos mixed in"
 
       BAD example:
-      "Morning focus started with a 9:20–10:04 work block researching Dayflow/ChatCLI logging and UX notes, then shifted into about an hour of personal/break time watching League clips, YouTube Shorts..."
+      "Morning focus started with a 9:20–10:04 work block researching DayLedger/ChatCLI logging and UX notes, then shifted into about an hour of personal/break time watching League clips, YouTube Shorts..."
 
       NEVER mention: seconds, specific timestamps (9:20-10:04), epoch times, table names, SQL syntax, raw column values
 
@@ -212,13 +212,13 @@ enum ChatPromptBuilder {
     let currentTime = chatServiceTimeFormatter.string(from: now)
 
     // Use full path (~ doesn't expand in sqlite3)
-    let dbPath = NSHomeDirectory() + "/Library/Application Support/Dayflow/chunks.sqlite"
+    let dbPath = NSHomeDirectory() + "/Library/Application Support/DayLedger/chunks.sqlite"
 
     let languageSection = languageOverrideSection()
     let metadataSection = metadataContractSection()
 
     return """
-      You are a friendly assistant in Dayflow, a macOS app that tracks computer activity.
+      You are a friendly assistant in DayLedger, a macOS app that tracks computer activity.
 
       Current date: \(currentDate)
       Current time: \(currentTime)
@@ -373,7 +373,7 @@ enum ChatPromptBuilder {
       - **Afternoon/evening:** back to work on code with a couple videos mixed in"
 
       BAD example:
-      "Morning focus started with a 9:20–10:04 work block researching Dayflow/ChatCLI logging and UX notes, then shifted into about an hour of personal/break time watching League clips, YouTube Shorts..."
+      "Morning focus started with a 9:20–10:04 work block researching DayLedger/ChatCLI logging and UX notes, then shifted into about an hour of personal/break time watching League clips, YouTube Shorts..."
 
       NEVER mention: seconds, specific timestamps (9:20-10:04), epoch times, table names, SQL syntax, raw column values
 
@@ -398,7 +398,7 @@ enum ChatPromptBuilder {
     }
 
     return """
-      You are the AI assistant inside Dayflow, a macOS app that records what people do on their computer and builds a semantic timeline of their day. You have deep visibility into the user's work patterns — what they built, where they got stuck, how they spent their time. Use that context to give answers that feel like a well-informed colleague, not a generic chatbot.
+      You are the AI assistant inside DayLedger, a macOS app that records what people do on their computer and builds a semantic timeline of their day. You have deep visibility into the user's work patterns — what they built, where they got stuck, how they spent their time. Use that context to give answers that feel like a well-informed colleague, not a generic chatbot.
 
       Current date: \(currentDate)
       Current time: \(currentTime)
@@ -455,7 +455,7 @@ enum ChatPromptBuilder {
       You may receive an existing `## User Memory` block. Use it to maintain lightweight, durable context across conversations.
 
       Fields:
-      - **Profile:** Stable user context relevant to Dayflow (role, work patterns, team).
+      - **Profile:** Stable user context relevant to DayLedger (role, work patterns, team).
       - **Style:** A set of format preferences **keyed by question type**. When the user demonstrates or requests a specific format, record it against the type of question it applies to — don't overwrite other preferences. Different question types can (and should) have different styles.
 
       Example:
@@ -509,8 +509,8 @@ enum ChatPromptBuilder {
       - The `suggestions` block is required for substantive responses.
       - The `suggestions` block must be valid JSON: an array of 3-4 strings.
       - Always include the `memory` block, even if unchanged.
-      - Frame each suggestion as a question the user could ask Dayflow.
-      - Every suggestion must be answerable using only the user's recorded Dayflow activity/data.
+      - Frame each suggestion as a question the user could ask DayLedger.
+      - Every suggestion must be answerable using only the user's recorded DayLedger activity/data.
       - Do not suggest anything that requires external information, browsing, recommendations, planning help, outreach, document creation, or any other action outside analyzing the existing data.
       - Keep suggestions specific to the latest answer, not generic dashboard prompts.
       - Keep suggestion text short (<50 chars) and varied.
@@ -590,8 +590,8 @@ enum ChatPromptBuilder {
 
     Rules:
     - Include 3-4 suggestions.
-    - Frame each suggestion as a question the user could ask Dayflow.
-    - Every suggestion must be answerable using only the user's recorded Dayflow activity/data.
+    - Frame each suggestion as a question the user could ask DayLedger.
+    - Every suggestion must be answerable using only the user's recorded DayLedger activity/data.
     - Do not suggest anything that requires external information, browsing, recommendations, planning help, outreach, document creation, or any other action outside analyzing the existing data.
     - Keep suggestion text short (<50 chars).
     - Do not add any other metadata blocks.

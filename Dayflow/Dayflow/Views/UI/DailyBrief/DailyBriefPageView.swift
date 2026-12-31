@@ -1,6 +1,6 @@
 //
 //  DailyBriefPageView.swift
-//  Dayflow
+//  DayLedger
 //
 //  The Daily brief page: the Daybreak header with the date, "Take these off your plate"
 //  (the docket as a card stack or list), the other sections the model filled, saved
@@ -97,7 +97,7 @@ struct DailyBriefPageView: View {
       DocketMenuLayer(anchors: anchors)
     }
     // The prototype is light only, so the brief stays light in dark mode.
-    .dayflowTheme(.light)
+    .dayLedgerTheme(.light)
     .onDisappear {
       ui.openMenu = nil
       ui.askTitle = nil
@@ -160,11 +160,11 @@ struct DailyBriefPageView: View {
     } else if store.includesDocket {
       DailyBriefStateMessage(
         title: "Nothing to hand off today",
-        detail: "Dayflow didn't find tasks from yesterday that an agent could pick up.")
+        detail: "DayLedger didn't find tasks from yesterday that an agent could pick up.")
     } else if store.brief?.content.orderedKinds.isEmpty == true {
       DailyBriefStateMessage(
         title: "A quiet morning",
-        detail: "Dayflow didn't find reading or news from yesterday that cleared the bar.")
+        detail: "DayLedger didn't find reading or news from yesterday that cleared the bar.")
     }
   }
 
@@ -236,7 +236,7 @@ struct DailyBriefPageView: View {
       DailyBriefStateMessage(
         title: "Your brief will appear here tomorrow morning",
         detail:
-          "Dayflow puts it together from yesterday's Timeline once you've recorded for a while.")
+          "DayLedger puts it together from yesterday's Timeline once you've recorded for a while.")
     }
   }
 }
@@ -294,7 +294,7 @@ private struct DailyBriefStateMessage: View {
   var showsRetry = false
 
   @ObservedObject private var store = DailyBriefStore.shared
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
 
   var body: some View {
     VStack(spacing: 10) {
@@ -328,7 +328,7 @@ private struct DailyBriefStateMessage: View {
 private struct DailyBriefLoadingView: View {
   let startedAt: Date
 
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
   @State private var phase: CGFloat = 0
 
   private let message = "Putting together your morning…"
@@ -390,7 +390,7 @@ private struct DailyBriefSavedRow: View {
   let brief: DailyBrief?
 
   @ObservedObject private var store = DailyBriefStore.shared
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
 
   private var completed: [DailyBriefCompletedItem] {
     Array((brief?.content.completedYesterday ?? []).prefix(3))
@@ -474,7 +474,7 @@ private struct DailyBriefSavedRow: View {
 /// very bottom, with the last run's debug stats underneath.
 private struct DailyBriefFooter: View {
   @ObservedObject private var store = DailyBriefStore.shared
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
   #if DEBUG
     @State private var isEditingInstructions = false
     @State private var isEditingPrompt = false
@@ -565,7 +565,7 @@ private struct DailyBriefFooter: View {
 #if DEBUG
   private struct DailyBriefDebugStats: View {
     @ObservedObject private var store = DailyBriefStore.shared
-    @Environment(\.dayflowTheme) private var theme
+    @Environment(\.dayLedgerTheme) private var theme
 
     private var isFailed: Bool {
       if case .failed = store.runState { return true }
@@ -768,7 +768,7 @@ private struct DailyBriefPromptEditor: View {
   @Binding var isPresented: Bool
 
   @ObservedObject private var store = DailyBriefStore.shared
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
   @State private var part: DailyBriefGenerator.Part = .docket
   /// One draft per part, so switching between them keeps unsaved edits.
   @State private var drafts: [DailyBriefGenerator.Part: String] = [:]
@@ -875,7 +875,7 @@ private struct DailyBriefOverrideEditor: View {
   @Binding var isPresented: Bool
 
   @ObservedObject private var store = DailyBriefStore.shared
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
   @State private var draft = ""
 
   var body: some View {

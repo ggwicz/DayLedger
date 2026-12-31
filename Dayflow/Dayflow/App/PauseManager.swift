@@ -1,6 +1,6 @@
 //
 //  PauseManager.swift
-//  Dayflow
+//  DayLedger
 //
 //  Manages pause functionality for recording.
 //  Timed pauses are session-local, while indefinite pause keeps recording off until resumed.

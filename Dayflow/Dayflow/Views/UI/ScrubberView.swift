@@ -1,6 +1,6 @@
 //
 //  ScrubberView.swift
-//  Dayflow
+//  DayLedger
 //
 //  Minimal custom scrubber with baseline, draggable playhead, time chip,
 //  and filmstrip thumbnails generated from the video.
@@ -24,13 +24,13 @@ final class FilmstripGenerator {
 
   private let queue: OperationQueue = {
     let q = OperationQueue()
-    q.name = "com.dayflow.filmstripgen"
+    q.name = "com.ggwicz.dayledger.filmstripgen"
     q.maxConcurrentOperationCount = 1
     q.qualityOfService = .userInitiated
     return q
   }()
 
-  private let syncQueue = DispatchQueue(label: "com.dayflow.filmstripgen.sync")
+  private let syncQueue = DispatchQueue(label: "com.ggwicz.dayledger.filmstripgen.sync")
   private var cache: [String: [NSImage]] = [:]
   private var inflight: [String: [(Int, [NSImage]) -> Void]] = [:]
 

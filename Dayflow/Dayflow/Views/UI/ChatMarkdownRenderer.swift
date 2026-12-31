@@ -1,10 +1,10 @@
 //
 //  ChatMarkdownRenderer.swift
-//  Dayflow
+//  DayLedger
 //
 //  Markdown rendering for dashboard chat bubbles, backed by MarkdownUI so
 //  assistant replies get full GitHub-flavored markdown (tables, nested lists,
-//  task lists, thematic breaks) with Dayflow's warm visual style.
+//  task lists, thematic breaks) with DayLedger's warm visual style.
 //
 
 import AppKit
@@ -12,23 +12,23 @@ import MarkdownUI
 import SwiftUI
 
 struct ChatMarkdownContentView: View {
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
 
   let content: String
 
   var body: some View {
     Markdown(content)
-      .markdownTheme(.dayflowChat(theme))
+      .markdownTheme(.dayLedgerChat(theme))
       .textSelection(.enabled)
   }
 }
 
-// MARK: - Dayflow chat theme
+// MARK: - DayLedger chat theme
 
 extension Theme {
   /// Matches the previous hand-rolled renderer: Figtree 13pt medium body text
   /// in #333333, warm parchment code blocks, and the soft tan quote bar.
-  static func dayflowChat(_ theme: DayflowTheme) -> Theme {
+  static func dayLedgerChat(_ theme: DayLedgerTheme) -> Theme {
     Theme()
       .text {
         FontFamily(.custom("Figtree"))
@@ -136,7 +136,7 @@ extension Theme {
 
 private struct ChatCodeBlockView: View {
   let configuration: CodeBlockConfiguration
-  let theme: DayflowTheme
+  let theme: DayLedgerTheme
 
   @State private var didCopy = false
 

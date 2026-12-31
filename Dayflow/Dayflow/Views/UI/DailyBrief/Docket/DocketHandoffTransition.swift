@@ -1,22 +1,22 @@
 //
 //  DocketHandoffTransition.swift
-//  Dayflow
+//  DayLedger
 //
-//  How Dayflow gets out of the way when a task is pasted into Claude or ChatGPT. Switching
-//  apps straight away looked like Dayflow had crashed, so each style below shows the hand-off
+//  How DayLedger gets out of the way when a task is pasted into Claude or ChatGPT. Switching
+//  apps straight away looked like DayLedger had crashed, so each style below shows the hand-off
 //  instead. The gear menu has a toggle so they can be compared:
 //    instant     switch straight to the app (the old behavior)
 //    cardGenie   the card floats above everything while the app comes forward, then genies
 //                down into the app's message box, where the prompt appears
-//    appGenie    Dayflow genies into the app's Dock icon, then the app genies back out of it
-//    slide       Dayflow slides off to the left as the app slides in, like switching desktops
+//    appGenie    DayLedger genies into the app's Dock icon, then the app genies back out of it
+//    slide       DayLedger slides off to the left as the app slides in, like switching desktops
 //    zoom        the card grows into the app's window, like opening an app on an iPhone
 //    crab        a pixel crab catches the card, holds it while the app comes forward, then
 //                throws it into the message box (the crab is in DocketCrab.swift)
-//    catchOnTop  Dayflow stays put: a pet comes up out of the Dock, catches the card, walks
+//    catchOnTop  DayLedger stays put: a pet comes up out of the Dock, catches the card, walks
 //                with it while the app opens on top, throws it into the message box, and
 //                the prompt types in (the pet is in DocketPet.swift)
-//    inApp       Dayflow stays put: the card swipes off as usual, the app opens on top, and
+//    inApp       DayLedger stays put: the card swipes off as usual, the app opens on top, and
 //                the prompt types in
 //
 //  The last two also work when the app isn't open yet: it launches, and the pet waits with
@@ -24,7 +24,7 @@
 //
 //  We can't animate another app's window, so everything happens in a transparent, click-
 //  through window above every app. It draws the card live, and the windows as pictures taken
-//  with ScreenCaptureKit (Dayflow already has Screen Recording access). Each picture sits
+//  with ScreenCaptureKit (DayLedger already has Screen Recording access). Each picture sits
 //  exactly where its real window is, so swapping one for the other is invisible.
 //
 //  Rectangles here are in global screen points, top-left origin (what Accessibility and the
@@ -55,10 +55,10 @@ enum DocketTransitionStyle: String, CaseIterable {
   var displayName: String {
     switch self {
     case .catchOnTop: return "Pet catches it, app on top"
-    case .inApp: return "App pops up over Dayflow"
+    case .inApp: return "App pops up over DayLedger"
     case .instant: return "Instant"
     case .cardGenie: return "Card into message box"
-    case .appGenie: return "Dayflow into Dock, app out"
+    case .appGenie: return "DayLedger into Dock, app out"
     case .slide: return "Slide across"
     case .zoom: return "Card opens into app"
     case .crab: return "Crab catches and throws"
@@ -69,13 +69,13 @@ enum DocketTransitionStyle: String, CaseIterable {
     switch self {
     case .catchOnTop:
       return
-        "A pet comes up out of the Dock, catches the card and throws it into the message box as the app opens over Dayflow."
-    case .inApp: return "The card swipes off, the app opens over Dayflow, and the prompt types in."
+        "A pet comes up out of the Dock, catches the card and throws it into the message box as the app opens over DayLedger."
+    case .inApp: return "The card swipes off, the app opens over DayLedger, and the prompt types in."
     case .instant: return "Switches straight to the app, like before."
     case .cardGenie:
       return "The card floats above while the app opens, then genies into its message box."
-    case .appGenie: return "Dayflow genies into the app’s Dock icon, then the app genies out of it."
-    case .slide: return "Dayflow slides away as the app slides in, like switching desktops."
+    case .appGenie: return "DayLedger genies into the app’s Dock icon, then the app genies out of it."
+    case .slide: return "DayLedger slides away as the app slides in, like switching desktops."
     case .zoom: return "The card grows into the app’s window, like opening an app on iPhone."
     case .crab: return "A pixel crab catches the card and throws it into the message box."
     }
@@ -86,7 +86,7 @@ enum DocketTransitionStyle: String, CaseIterable {
     self == .cardGenie || self == .zoom || self == .crab || self == .catchOnTop
   }
 
-  /// Dayflow stays where it is and the app opens on top of it, launching first if needed.
+  /// DayLedger stays where it is and the app opens on top of it, launching first if needed.
   var opensOnTop: Bool { self == .catchOnTop || self == .inApp }
 }
 
@@ -108,7 +108,7 @@ enum DocketCardExit {
   case thrown
   /// It vanishes in place, and the overlay draws it and carries it into the app.
   case carried
-  /// It stays in place for a moment, so the picture of Dayflow's window includes it.
+  /// It stays in place for a moment, so the picture of DayLedger's window includes it.
   case keptInPicture
 }
 
@@ -122,10 +122,10 @@ enum DocketHandoffDirector {
   private static var runID = 0
   /// The overlay screen's top-left corner, in global top-left coordinates.
   private static var overlayOrigin = CGPoint.zero
-  private static weak var dayflowWindow: NSWindow?
-  /// The Dock and slide styles leave Dayflow hidden, as if minimized, until the user
+  private static weak var dayLedgerWindow: NSWindow?
+  /// The Dock and slide styles leave DayLedger hidden, as if minimized, until the user
   /// comes back to it. Showing it again behind the app would look like a glitch.
-  private static var keepsDayflowHidden = false
+  private static var keepsDayLedgerHidden = false
   private static var isWatchingForReturn = false
   /// The deep link to the thread this run hands the prompt to (see DailyBriefAgent.threadLink).
   /// The first open of the app during the run uses it, so the app lands on that thread.
@@ -196,7 +196,7 @@ enum DocketHandoffDirector {
   }
 
   /// Copies the prompt, puts the overlay up and starts a run. Whatever happens, the overlay
-  /// comes down (and Dayflow shows again) after `timeout` seconds.
+  /// comes down (and DayLedger shows again) after `timeout` seconds.
   private static func begin(
     prompt: String, style: DocketTransitionStyle, window: NSWindow, screen: NSScreen,
     timeout: Double
@@ -208,14 +208,14 @@ enum DocketHandoffDirector {
     isRunning = true
     runID += 1
     let id = runID
-    dayflowWindow = window
+    dayLedgerWindow = window
     watchForReturn()
     openOverlay(on: screen, style: style)
 
     Task { @MainActor in
       try? await Task.sleep(for: .seconds(timeout))
       guard runID == id else { return }
-      keepsDayflowHidden = false
+      keepsDayLedgerHidden = false
       closeOverlay()
     }
     return id
@@ -226,7 +226,7 @@ enum DocketHandoffDirector {
   /// Card into message box, from the moment the fingers lift:
   ///   0.0   the overlay's copy of the card replaces the real one and rises a little
   ///         while it straightens (0.25s)
-  ///   ~0.15 Dayflow has a picture of its own window and has found the message box, both
+  ///   ~0.15 DayLedger has a picture of its own window and has found the message box, both
   ///         done while the card rose. The app comes forward under that picture.
   ///   ~0.25 the picture dissolves (0.2s), so the app appears instead of jumping in
   ///   ~0.35 the card genies into the message box (0.5s)
@@ -236,11 +236,11 @@ enum DocketHandoffDirector {
   ) async {
     lift(card)
     let boxSearch = Task.detached { findMessageBox(pid: pid, within: 0.35) }
-    if let window = dayflowWindow {
+    if let window = dayLedgerWindow {
       let id = CGWindowID(window.windowNumber)
       if let picture = await capture([id])[id] {
-        model.dayflowFrame = local(globalRect(fromAppKit: window.frame))
-        model.dayflowImage = picture
+        model.dayLedgerFrame = local(globalRect(fromAppKit: window.frame))
+        model.dayLedgerImage = picture
       }
     }
     await genieCard(
@@ -248,7 +248,7 @@ enum DocketHandoffDirector {
   }
 
   /// Card opens into app:
-  ///   0.0   the card rises and straightens while Dayflow takes a picture of the app (~0.1s)
+  ///   0.0   the card rises and straightens while DayLedger takes a picture of the app (~0.1s)
   ///   ~0.1  the card grows into the app's window and fades into its picture (0.5s)
   ///   ~0.6  the real window comes forward under the picture, which goes; the box glows
   ///         as the prompt is pasted
@@ -273,13 +273,13 @@ enum DocketHandoffDirector {
       agent: agent, pid: pid, box: await boxSearch.value, windowFrame: agentWindow.frame)
   }
 
-  /// Dayflow into Dock, app out. The card stays where the fingers left it, so it's in
+  /// DayLedger into Dock, app out. The card stays where the fingers left it, so it's in
   /// the picture.
-  ///   0.0   Dayflow takes pictures of both windows and finds the Dock icon (~0.1s)
-  ///   ~0.1  the picture replaces Dayflow and genies into the app's Dock icon (0.45s)
+  ///   0.0   DayLedger takes pictures of both windows and finds the Dock icon (~0.1s)
+  ///   ~0.1  the picture replaces DayLedger and genies into the app's Dock icon (0.45s)
   ///   ~0.45 the app's picture genies out of the icon (0.45s), overlapping the first
   ///   ~0.9  the real window comes forward under its picture; the box glows as the
-  ///         prompt is pasted. Dayflow stays hidden until the user comes back.
+  ///         prompt is pasted. DayLedger stays hidden until the user comes back.
   private static func appGenie(
     agent: DailyBriefAgent, pid: pid_t, agentWindow: AgentWindow, screen: NSScreen
   ) async {
@@ -292,28 +292,28 @@ enum DocketHandoffDirector {
       return
     }
     model.dockFrame = local(await dockSearch.value ?? fallbackDockIcon(on: screen))
-    model.dayflowImage = pictures.dayflow
+    model.dayLedgerImage = pictures.dayledger
     model.agentImage = pictures.agent
     model.agentGenie = 1
     model.showsAgent = false
-    hideDayflow()
+    hideDayLedger()
 
-    withAnimation(.timingCurve(0.55, 0, 0.75, 0.9, duration: 0.45)) { model.dayflowGenie = 1 }
+    withAnimation(.timingCurve(0.55, 0, 0.75, 0.9, duration: 0.45)) { model.dayLedgerGenie = 1 }
     try? await Task.sleep(for: .seconds(0.35))
     model.showsAgent = true
     withAnimation(.timingCurve(0.2, 0.55, 0.3, 1, duration: 0.45)) { model.agentGenie = 0 }
     try? await Task.sleep(for: .seconds(0.45))
-    model.dayflowImage = nil
+    model.dayLedgerImage = nil
     await finishOnRealWindow(
       agent: agent, pid: pid, box: await boxSearch.value, windowFrame: agentWindow.frame)
   }
 
   /// Slide across. The card stays where the fingers left it, so it's in the picture.
-  ///   0.0   Dayflow takes pictures of both windows (~0.1s)
-  ///   ~0.1  the screen dims and Dayflow slides off to the left as the app slides in
+  ///   0.0   DayLedger takes pictures of both windows (~0.1s)
+  ///   ~0.1  the screen dims and DayLedger slides off to the left as the app slides in
   ///         from the right (0.5s)
   ///   ~0.6  the real window comes forward under its picture and the dimming lifts; the
-  ///         box glows as the prompt is pasted. Dayflow stays hidden until the user
+  ///         box glows as the prompt is pasted. DayLedger stays hidden until the user
   ///         comes back.
   private static func slide(agent: DailyBriefAgent, pid: pid_t, agentWindow: AgentWindow) async {
     let boxSearch = Task.detached { findMessageBox(pid: pid, within: 0.35) }
@@ -322,13 +322,13 @@ enum DocketHandoffDirector {
         agent: agent, pid: pid, box: await boxSearch.value, windowFrame: agentWindow.frame)
       return
     }
-    model.dayflowImage = pictures.dayflow
+    model.dayLedgerImage = pictures.dayledger
     model.agentImage = pictures.agent
-    hideDayflow()
+    hideDayLedger()
     withAnimation(.easeOut(duration: 0.15)) { model.backdrop = 0.45 }
     withAnimation(.spring(response: 0.5, dampingFraction: 1)) { model.slide = 1 }
     try? await Task.sleep(for: .seconds(0.5))
-    model.dayflowImage = nil
+    model.dayLedgerImage = nil
     await finishOnRealWindow(
       agent: agent, pid: pid, box: await boxSearch.value, windowFrame: agentWindow.frame)
   }
@@ -336,7 +336,7 @@ enum DocketHandoffDirector {
   /// Crab catches and throws, from the moment the fingers lift. The crab steps at 12
   /// frames a second (one frame is ~0.083s); the card's flight is smooth.
   ///   0.0   the crab rises out of the ground under the card and raises its claws (5 frames),
-  ///         while Dayflow takes a picture of its window to cover the switch
+  ///         while DayLedger takes a picture of its window to cover the switch
   ///   ~0.33 the card snaps down onto the claws, shrinking to a third (3 frames)
   ///   ~0.58 the crab bobs with the card while the app comes forward under the picture,
   ///         which dissolves; this covers however long the app and its message box take
@@ -355,11 +355,11 @@ enum DocketHandoffDirector {
     model.crab = DocketCrab(move: .catching, start: Date(), ground: ground)
 
     let started = Date()
-    if let window = dayflowWindow {
+    if let window = dayLedgerWindow {
       let id = CGWindowID(window.windowNumber)
       if let picture = await capture([id])[id] {
-        model.dayflowFrame = local(globalRect(fromAppKit: window.frame))
-        model.dayflowImage = picture
+        model.dayLedgerFrame = local(globalRect(fromAppKit: window.frame))
+        model.dayLedgerImage = picture
       }
     }
     // Let the rise finish (the picture usually takes less time than that).
@@ -389,7 +389,7 @@ enum DocketHandoffDirector {
     model.crab?.start = Date()
 
     guard await bringForward(agent) else { return }
-    withAnimation(.easeOut(duration: 0.2)) { model.dayflowOpacity = 0 }
+    withAnimation(.easeOut(duration: 0.2)) { model.dayLedgerOpacity = 0 }
     let box = await boxSearch.value
     let target =
       box?.frame ?? fallbackMessageBox(in: frontWindow(of: pid)?.frame ?? agentWindow.frame)
@@ -417,7 +417,7 @@ enum DocketHandoffDirector {
     withAnimation(.timingCurve(0.3, 0.1, 0.55, 1, duration: 0.45)) { model.throwProgress = 1 }
     try? await Task.sleep(for: .seconds(0.45))
     model.card = nil
-    model.dayflowImage = nil
+    model.dayLedgerImage = nil
 
     // Cheer while the box glows, then go in a puff of dust.
     model.crab?.move = .cheering
@@ -468,7 +468,7 @@ enum DocketHandoffDirector {
   ///   0.0   the overlay's copy of the card replaces the real one and flies out, up and
   ///         over toward the Trash; the pet comes up out of the Dock over it
   ///   ~0.67 the pet jumps and catches the card on its raised hands, the card shrinking
-  ///   ~0.75 the app's window springs up on top of Dayflow (a picture of it, then the real
+  ///   ~0.75 the app's window springs up on top of DayLedger (a picture of it, then the real
   ///         one under it); if the app isn't open yet it launches at 0.2 instead
   ///   ~1.5  the pet walks left with the card held up (or waits, bobbing, until the app's
   ///         window is up and its message box found)
@@ -522,7 +522,7 @@ enum DocketHandoffDirector {
     await wait(for: run, until: run.plan.end)
   }
 
-  /// In app: the deck throws the card off as usual; then the app pops up over Dayflow and
+  /// In app: the deck throws the card off as usual; then the app pops up over DayLedger and
   /// the prompt types in.
   private static func inApp(prompt: String, agent: DailyBriefAgent) async {
     let pid = runningApp(agent)?.processIdentifier
@@ -538,7 +538,7 @@ enum DocketHandoffDirector {
     await typeIn(prompt, box: opened.box, at: opened.boxFrame)
   }
 
-  /// Brings the app up over Dayflow. When it has a window, a picture of it springs up in
+  /// Brings the app up over DayLedger. When it has a window, a picture of it springs up in
   /// place (as macOS opens a window) and the real one comes forward under it. Otherwise the
   /// app launches and this waits for its window. Returns the message box (nil when it can't
   /// be found) and where it is, or nil when the app never came up.
@@ -635,7 +635,7 @@ enum DocketHandoffDirector {
 
   /// Types the prompt into the message box: it's pasted in about 30 pieces over
   /// `typingSeconds`, so it appears as if typed, line breaks and all (a typed Return would
-  /// send the message). Before each piece goes on the clipboard, Dayflow waits until the
+  /// send the message). Before each piece goes on the clipboard, DayLedger waits until the
   /// app has taken the last one, when the box says how long its text is. The whole prompt
   /// is left on the clipboard. Without Accessibility access it shows "Press ⌘V to paste".
   private static func typeIn(_ prompt: String, box: MessageBox?, at target: CGRect) async {
@@ -706,13 +706,13 @@ enum DocketHandoffDirector {
     }
   }
 
-  /// Brings the app forward under the picture of Dayflow (when there is one), dissolves
+  /// Brings the app forward under the picture of DayLedger (when there is one), dissolves
   /// the picture, genies the card into the message box and pastes.
   private static func genieCard(
     into box: MessageBox?, agent: DailyBriefAgent, pid: pid_t, fallbackFrame: CGRect
   ) async {
     guard await bringForward(agent) else { return }
-    withAnimation(.easeOut(duration: 0.2)) { model.dayflowOpacity = 0 }
+    withAnimation(.easeOut(duration: 0.2)) { model.dayLedgerOpacity = 0 }
     try? await Task.sleep(for: .seconds(0.1))
 
     let target = box?.frame ?? fallbackMessageBox(in: frontWindow(of: pid)?.frame ?? fallbackFrame)
@@ -721,7 +721,7 @@ enum DocketHandoffDirector {
     withAnimation(.timingCurve(0.45, 0, 0.35, 1, duration: 0.5)) { model.cardGenie = 1 }
     try? await Task.sleep(for: .seconds(0.5))
     model.card = nil
-    model.dayflowImage = nil
+    model.dayLedgerImage = nil
     await land(in: box, at: target)
   }
 
@@ -733,25 +733,25 @@ enum DocketHandoffDirector {
     guard await bringForward(agent) else { return }
     try? await Task.sleep(for: .milliseconds(60))
     model.agentImage = nil
-    model.dayflowImage = nil
+    model.dayLedgerImage = nil
     model.card = nil
     withAnimation(.easeOut(duration: 0.15)) { model.backdrop = 0 }
     await land(in: box, at: box?.frame ?? fallbackMessageBox(in: windowFrame))
   }
 
-  /// Takes pictures of Dayflow and the app, and notes where both windows are.
+  /// Takes pictures of DayLedger and the app, and notes where both windows are.
   private static func capturePictures(agentWindow: AgentWindow) async -> (
-    dayflow: CGImage, agent: CGImage
+    dayledger: CGImage, agent: CGImage
   )? {
-    guard let window = dayflowWindow else { return nil }
-    let dayflowID = CGWindowID(window.windowNumber)
-    let pictures = await capture([dayflowID, agentWindow.id])
-    guard let dayflow = pictures[dayflowID], let agent = pictures[agentWindow.id] else {
+    guard let window = dayLedgerWindow else { return nil }
+    let dayLedgerID = CGWindowID(window.windowNumber)
+    let pictures = await capture([dayLedgerID, agentWindow.id])
+    guard let dayledger = pictures[dayLedgerID], let agent = pictures[agentWindow.id] else {
       return nil
     }
-    model.dayflowFrame = local(globalRect(fromAppKit: window.frame))
+    model.dayLedgerFrame = local(globalRect(fromAppKit: window.frame))
     model.agentFrame = local(agentWindow.frame)
-    return (dayflow, agent)
+    return (dayledger, agent)
   }
 
   // MARK: Paste
@@ -768,7 +768,7 @@ enum DocketHandoffDirector {
     try? await Task.sleep(for: .seconds(0.35))
   }
 
-  /// Focuses the message box and presses ⌘V. Without Accessibility access Dayflow can't,
+  /// Focuses the message box and presses ⌘V. Without Accessibility access DayLedger can't,
   /// so it shows "Press ⌘V to paste" where the prompt should go.
   private static func pasteAndHint(into box: MessageBox?, at target: CGRect) async {
     if AXIsProcessTrusted() {
@@ -805,30 +805,30 @@ enum DocketHandoffDirector {
     return link
   }
 
-  // MARK: Dayflow's window
+  // MARK: DayLedger's window
 
-  private static func hideDayflow() {
-    dayflowWindow?.alphaValue = 0
-    keepsDayflowHidden = true
+  private static func hideDayLedger() {
+    dayLedgerWindow?.alphaValue = 0
+    keepsDayLedgerHidden = true
   }
 
-  /// Fades Dayflow back in when the user returns to it (Dock, ⌘Tab, a click).
+  /// Fades DayLedger back in when the user returns to it (Dock, ⌘Tab, a click).
   private static func watchForReturn() {
     guard !isWatchingForReturn else { return }
     isWatchingForReturn = true
     NotificationCenter.default.addObserver(
       forName: NSApplication.didBecomeActiveNotification, object: nil, queue: .main
     ) { _ in
-      MainActor.assumeIsolated { showDayflowAgain() }
+      MainActor.assumeIsolated { showDayLedgerAgain() }
     }
   }
 
-  private static func showDayflowAgain() {
-    guard keepsDayflowHidden, !isRunning else { return }
-    keepsDayflowHidden = false
+  private static func showDayLedgerAgain() {
+    guard keepsDayLedgerHidden, !isRunning else { return }
+    keepsDayLedgerHidden = false
     NSAnimationContext.runAnimationGroup { context in
       context.duration = 0.2
-      dayflowWindow?.animator().alphaValue = 1
+      dayLedgerWindow?.animator().alphaValue = 1
     }
   }
 
@@ -849,10 +849,10 @@ enum DocketHandoffDirector {
     model.reset(style: .instant, screenSize: model.screenSize)
     isRunning = false
     runID += 1
-    // The user may have come back to Dayflow while the transition was still running.
-    if !keepsDayflowHidden || NSApp.isActive {
-      keepsDayflowHidden = false
-      dayflowWindow?.alphaValue = 1
+    // The user may have come back to DayLedger while the transition was still running.
+    if !keepsDayLedgerHidden || NSApp.isActive {
+      keepsDayLedgerHidden = false
+      dayLedgerWindow?.alphaValue = 1
     }
   }
 
@@ -1131,28 +1131,28 @@ final class DocketTransitionModel: ObservableObject {
   @Published var catchRun: DocketCatchRun?
 
   // Window pictures
-  @Published var dayflowImage: CGImage?
-  @Published var dayflowFrame: CGRect = .zero
-  /// cardGenie dissolves Dayflow's picture to reveal the app underneath.
-  @Published var dayflowOpacity: Double = 1
+  @Published var dayLedgerImage: CGImage?
+  @Published var dayLedgerFrame: CGRect = .zero
+  /// cardGenie dissolves DayLedger's picture to reveal the app underneath.
+  @Published var dayLedgerOpacity: Double = 1
   @Published var agentImage: CGImage?
   @Published var agentFrame: CGRect = .zero
   @Published var showsAgent = true
   /// The app's picture springs up from 98% as it opens on top (catchOnTop, inApp).
   @Published var agentScale: Double = 1
   @Published var dockFrame: CGRect = .zero
-  /// 0 is Dayflow's window, 1 is inside the Dock icon.
-  @Published var dayflowGenie: Double = 0
+  /// 0 is DayLedger's window, 1 is inside the Dock icon.
+  @Published var dayLedgerGenie: Double = 0
   /// 1 is inside the Dock icon, 0 is the app's window.
   @Published var agentGenie: Double = 0
-  /// 0 shows Dayflow in place, 1 shows the app in place.
+  /// 0 shows DayLedger in place, 1 shows the app in place.
   @Published var slide: Double = 0
   @Published var backdrop: Double = 0
 
   /// The message box's glow as the prompt lands.
   @Published var glowFrame: CGRect?
   @Published var glow: Double = 0
-  /// Where to say "Press ⌘V to paste", when Dayflow can't paste itself.
+  /// Where to say "Press ⌘V to paste", when DayLedger can't paste itself.
   @Published var hintFrame: CGRect?
 
   func reset(style: DocketTransitionStyle, screenSize: CGSize) {
@@ -1172,13 +1172,13 @@ final class DocketTransitionModel: ObservableObject {
       cardRidesCrab = false
       throwTarget = .zero
       throwProgress = 0
-      dayflowImage = nil
-      dayflowOpacity = 1
+      dayLedgerImage = nil
+      dayLedgerOpacity = 1
       agentImage = nil
       showsAgent = true
       agentScale = 1
       catchRun = nil
-      dayflowGenie = 0
+      dayLedgerGenie = 0
       agentGenie = 0
       slide = 0
       backdrop = 0
@@ -1199,21 +1199,21 @@ private struct DocketTransitionView: View {
     ZStack(alignment: .topLeading) {
       Color.black.opacity(model.backdrop)
 
-      if let image = model.dayflowImage {
+      if let image = model.dayLedgerImage {
         switch model.style {
         case .appGenie:
-          placed(picture(image), in: model.dayflowFrame)
+          placed(picture(image), in: model.dayLedgerFrame)
             .modifier(
               DocketGenieEffect(
-                progress: model.dayflowGenie, source: model.dayflowFrame, target: model.dockFrame,
+                progress: model.dayLedgerGenie, source: model.dayLedgerFrame, target: model.dockFrame,
                 size: size))
         case .slide:
           placed(
-            picture(image), in: model.dayflowFrame.offsetBy(dx: -model.slide * size.width, dy: 0))
+            picture(image), in: model.dayLedgerFrame.offsetBy(dx: -model.slide * size.width, dy: 0))
         default:
           // Covers the switch, then dissolves to show the app underneath.
-          placed(picture(image), in: model.dayflowFrame)
-            .opacity(model.dayflowOpacity)
+          placed(picture(image), in: model.dayLedgerFrame)
+            .opacity(model.dayLedgerOpacity)
         }
       }
 
@@ -1230,7 +1230,7 @@ private struct DocketTransitionView: View {
             picture(image), in: model.agentFrame.offsetBy(dx: (1 - model.slide) * size.width, dy: 0)
           )
         case .catchOnTop, .inApp:
-          // Opening on top of Dayflow, with a window's shadow.
+          // Opening on top of DayLedger, with a window's shadow.
           placed(
             picture(image)
               .shadow(color: Color.black.opacity(0.28), radius: 20, y: 10)
@@ -1282,7 +1282,7 @@ private struct DocketTransitionView: View {
       }
     }
     .frame(width: size.width, height: size.height, alignment: .topLeading)
-    .dayflowTheme(.light)
+    .dayLedgerTheme(.light)
     .allowsHitTesting(false)
   }
 

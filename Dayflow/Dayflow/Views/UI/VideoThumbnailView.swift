@@ -1,6 +1,6 @@
 //
 //  VideoThumbnailView.swift
-//  Dayflow
+//  DayLedger
 //
 //  Video thumbnail component for the new UI
 //  Updated to support hero animation (Emil Kowalski: shared element transitions)

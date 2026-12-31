@@ -1,8 +1,8 @@
 //
 //  SettingsPermissionsTabView.swift
-//  Dayflow
+//  DayLedger
 //
-//  The macOS permissions Dayflow needs, with live state and the same
+//  The macOS permissions DayLedger needs, with live state and the same
 //  grant flow onboarding uses. Most existing users finished onboarding before
 //  Accessibility was asked for, so this is where they can turn it on.
 //
@@ -16,7 +16,7 @@ struct SettingsPermissionsTabView: View {
     SettingsSection(
       title: String(localized: "Permissions"),
       subtitle: String(
-        localized: "macOS access Dayflow needs. These stay off until you turn them on.")
+        localized: "macOS access DayLedger needs. These stay off until you turn them on.")
     ) {
       rows
     }
@@ -36,7 +36,7 @@ struct SettingsPermissionsTabView: View {
     SystemPermissionRow(
       title: SystemPermission.accessibility.title,
       detail:
-        "Know which app you're in, so cards are labeled right and Dayflow can hide private browsing windows.",
+        "Know which app you're in, so cards are labeled right and DayLedger can hide private browsing windows.",
       isGranted: permissions.accessibilityGranted,
       onGrant: { permissions.grantAccessibility() }
     )
@@ -48,7 +48,7 @@ struct SettingsPermissionsTabView: View {
     // row never offers it.
     SystemPermissionRow(
       title: SystemPermission.screenRecording.title,
-      detail: "Periodic screenshots let Dayflow write your timeline for you.",
+      detail: "Periodic screenshots let DayLedger write your timeline for you.",
       isGranted: permissions.screenRecordingGranted,
       onGrant: { permissions.grantScreenRecording() },
       onQuitAndReopen: permissions.screenRecordingRequested
@@ -58,7 +58,7 @@ struct SettingsPermissionsTabView: View {
 
   private var footnote: some View {
     Text(
-      "Screen Recording usually needs Dayflow to restart before macOS applies it. Accessibility takes effect right away."
+      "Screen Recording usually needs DayLedger to restart before macOS applies it. Accessibility takes effect right away."
     )
     .font(.custom("Figtree", size: 12))
     .foregroundColor(SettingsStyle.secondary)

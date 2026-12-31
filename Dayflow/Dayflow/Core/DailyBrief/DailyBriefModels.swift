@@ -1,6 +1,6 @@
 //
 //  DailyBriefModels.swift
-//  Dayflow
+//  DayLedger
 //
 //  Data for the Daily brief: the morning page that pops up over the Timeline.
 //  One background Claude run fills a DailyBriefContent; the app stores it as a
@@ -108,7 +108,7 @@ struct DailyBriefDecisionItem: Codable, Hashable, Sendable {
   /// yyyy-MM-dd
   var date: String?
   var people: [String]?
-  /// Where it was decided, e.g. "#dayflow".
+  /// Where it was decided, e.g. "#dayledger".
   var place: String?
   var app: String?
   var url: String?
@@ -316,7 +316,7 @@ struct DailyBriefRunStats: Codable, Equatable, Sendable {
   var numTurns: Int?
   /// Tool name → number of calls, e.g. ["WebSearch": 6, "mcp__slack__search": 3].
   var toolCalls: [String: Int]?
-  /// MCP server name → whether it connected, e.g. ["dayflow": "connected",
+  /// MCP server name → whether it connected, e.g. ["dayledger": "connected",
   /// "slack": "failed"]. These are the connectors the run could read from.
   var connectors: [String: String]?
   var cardCount: Int?

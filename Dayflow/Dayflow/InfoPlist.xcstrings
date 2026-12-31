@@ -8,7 +8,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Dayflow"
+            "value" : "DayLedger"
           }
         }
       },
@@ -33,49 +33,49 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dayflow verwendet den Bildschirmzugriff, um deine Zeitleiste zu erstellen. Aufnahmen bleiben auf deinem Mac. Du kannst die Aufnahme jederzeit pausieren oder Aufnahmen löschen."
+            "value" : "DayLedger verwendet den Bildschirmzugriff, um deine Zeitleiste zu erstellen. Aufnahmen bleiben auf deinem Mac. Du kannst die Aufnahme jederzeit pausieren oder Aufnahmen löschen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dayflow uses screen access to create your timeline. Recordings stay on your Mac and you can pause or delete them anytime."
+            "value" : "DayLedger uses screen access to create your timeline. Recordings stay on your Mac and you can pause or delete them anytime."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dayflow utilise l’accès à l’écran pour créer votre chronologie. Les enregistrements restent sur votre Mac ; vous pouvez les mettre en pause ou les supprimer à tout moment."
+            "value" : "DayLedger utilise l’accès à l’écran pour créer votre chronologie. Les enregistrements restent sur votre Mac ; vous pouvez les mettre en pause ou les supprimer à tout moment."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dayflowは画面へのアクセスを使用してタイムラインを作成します。録画はMac上に保存され、いつでも一時停止や削除ができます。"
+            "value" : "DayLedgerは画面へのアクセスを使用してタイムラインを作成します。録画はMac上に保存され、いつでも一時停止や削除ができます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dayflow는 화면 접근 권한으로 타임라인을 만듭니다. 녹화 내용은 Mac에 저장되며 언제든지 일시 정지하거나 삭제할 수 있습니다."
+            "value" : "DayLedger는 화면 접근 권한으로 타임라인을 만듭니다. 녹화 내용은 Mac에 저장되며 언제든지 일시 정지하거나 삭제할 수 있습니다."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dayflow использует доступ к экрану для создания вашей хронологии. Записи остаются на вашем Mac. Вы можете в любой момент приостановить запись или удалить записи."
+            "value" : "DayLedger использует доступ к экрану для создания вашей хронологии. Записи остаются на вашем Mac. Вы можете в любой момент приостановить запись или удалить записи."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dayflow 使用屏幕访问权限创建你的时间线。录制内容保留在你的 Mac 上，你可以随时暂停或删除。"
+            "value" : "DayLedger 使用屏幕访问权限创建你的时间线。录制内容保留在你的 Mac 上，你可以随时暂停或删除。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dayflow 使用螢幕存取權限建立你的時間軸。錄製內容會保留在你的 Mac 上，你可以隨時暫停或刪除。"
+            "value" : "DayLedger 使用螢幕存取權限建立你的時間軸。錄製內容會保留在你的 Mac 上，你可以隨時暫停或刪除。"
           }
         }
       }

@@ -1,13 +1,13 @@
 //
-//  DayflowSurfaceButton.swift
-//  Dayflow
+//  DayLedgerSurfaceButton.swift
+//  DayLedger
 //
 //  Generic content button with unified Emil‑style hover/press interactions
 //
 
 import SwiftUI
 
-struct DayflowSurfaceButton<Content: View>: View {
+struct DayLedgerSurfaceButton<Content: View>: View {
   let action: () -> Void
   @ViewBuilder let content: () -> Content
 
@@ -81,7 +81,7 @@ struct DayflowSurfaceButton<Content: View>: View {
         radius: isHovered ? 2 : 1, x: 0, y: 1
       )
       .brightness(isHovered ? 0.02 : 0)
-      .dayflowPressScale(
+      .dayLedgerPressScale(
         isPressed,
         enabled: !reduceMotion,
         pressedScale: 0.985,

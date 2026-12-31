@@ -1,17 +1,17 @@
 #!/bin/sh
-# Starts Dayflow's MCP server. The server ships inside Dayflow.app so it
+# Starts DayLedger's MCP server. The server ships inside DayLedger.app so it
 # always matches the installed app's database, which is why this plugin
 # carries a launcher rather than its own copy.
 for cli in \
-  "${DAYFLOW_CLI:-}" \
-  "/Applications/Dayflow.app/Contents/Helpers/dayflow" \
-  "$HOME/Applications/Dayflow.app/Contents/Helpers/dayflow" \
-  "/usr/local/bin/dayflow"
+  "${DAYLEDGER_CLI:-}" \
+  "/Applications/DayLedger.app/Contents/Helpers/dayledger" \
+  "$HOME/Applications/DayLedger.app/Contents/Helpers/dayledger" \
+  "/usr/local/bin/dayledger"
 do
   if [ -n "$cli" ] && [ -x "$cli" ]; then
     exec "$cli" mcp
   fi
 done
 
-echo "Dayflow is not installed. Get it at https://github.com/ggwicz/DayLedger, then restart this plugin." >&2
+echo "DayLedger is not installed. Get it at https://github.com/ggwicz/DayLedger, then restart this plugin." >&2
 exit 1

@@ -1,6 +1,6 @@
 //
 //  FlippedTextLayerWorkaround.swift
-//  Dayflow
+//  DayLedger
 //
 
 import ObjectiveC
@@ -33,7 +33,7 @@ enum FlippedTextLayerWorkaround {
 
     let layerClass: AnyClass = CALayer.self
     let originalSelector = #selector(NSObject.didChangeValue(forKey:))
-    let swizzledSelector = #selector(CALayer.dayflow_didChangeValue(forKey:))
+    let swizzledSelector = #selector(CALayer.dayledger_didChangeValue(forKey:))
 
     guard
       let originalMethod = class_getInstanceMethod(layerClass, originalSelector),
@@ -62,9 +62,9 @@ enum FlippedTextLayerWorkaround {
 extension CALayer {
   // Takes NSString to skip bridging on this hot path; the length check rejects
   // nearly every key before a full comparison.
-  @objc fileprivate func dayflow_didChangeValue(forKey key: NSString) {
+  @objc fileprivate func dayledger_didChangeValue(forKey key: NSString) {
     // Implementations are exchanged, so this calls the original.
-    dayflow_didChangeValue(forKey: key)
+    dayledger_didChangeValue(forKey: key)
 
     guard key.length == 18, key.isEqual(to: "contentsAreFlipped"),
       FlippedTextLayerWorkaround.isSwiftUIDrawingLayer(self)

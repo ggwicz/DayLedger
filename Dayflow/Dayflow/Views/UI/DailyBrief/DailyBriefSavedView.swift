@@ -1,6 +1,6 @@
 //
 //  DailyBriefSavedView.swift
-//  Dayflow
+//  DayLedger
 //
 //  "What you saved": a grid of images the user saved from their briefs.
 //  Clicking one shows it large; the X on a tile removes it.

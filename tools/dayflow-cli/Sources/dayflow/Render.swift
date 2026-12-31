@@ -1,6 +1,6 @@
 //
 //  Render.swift
-//  dayflow-cli
+//  dayledger-cli
 //
 //  Human output. Data goes to stdout, diagnostics to stderr. ANSI styling only
 //  when stdout is a real terminal, so piped output stays clean.
@@ -80,7 +80,7 @@ func renderTimeline(_ activities: [Activity], window: DayWindow, detail: Timelin
     printCategoryTotals(activities)
     print("")
     print(
-      "  \(Style.dim)\(activities.count) activities · dayflow timeline --summary for descriptions\(Style.reset)"
+      "  \(Style.dim)\(activities.count) activities · dayledger timeline --summary for descriptions\(Style.reset)"
     )
   }
 }

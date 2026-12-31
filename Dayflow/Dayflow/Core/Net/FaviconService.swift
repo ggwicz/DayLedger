@@ -17,8 +17,8 @@ final class FaviconService {
   // Pattern-based matching (uses contains) - checked before network fetch
   // Order matters: first match wins (more specific patterns go first)
   private let faviconPatterns: [(pattern: String, asset: String)] = [
-    // Dayflow
-    ("dayflow", "DayflowFavicon"),
+    // DayLedger
+    ("dayledger", "DayLedgerFavicon"),
 
     // AI/tools
     ("chat.openai", "ChatGPTLogo"),
@@ -349,7 +349,7 @@ struct FaviconImageView: View {
   let size: CGFloat
   let cornerRadius: CGFloat
 
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
   let backgroundColor: Color?
 
   @State private var image: NSImage?

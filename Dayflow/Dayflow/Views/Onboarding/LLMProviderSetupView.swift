@@ -58,7 +58,7 @@ struct LLMProviderSetupView: View {
                 .foregroundColor(Color(hex: "634342"))
             }
           }
-          .buttonStyle(DayflowPressScaleButtonStyle(pressedScale: 0.97))
+          .buttonStyle(DayLedgerPressScaleButtonStyle(pressedScale: 0.97))
           .padding(.leading, 7)
           .pointingHandCursor()
 
@@ -155,7 +155,7 @@ struct LLMProviderSetupView: View {
   @ViewBuilder
   var nextButton: some View {
     if setupState.isLastStep {
-      DayflowSurfaceButton(
+      DayLedgerSurfaceButton(
         action: completeSetup,
         content: {
           Text("Complete setup").font(.custom("Figtree", size: 16)).fontWeight(.medium)
@@ -172,7 +172,7 @@ struct LLMProviderSetupView: View {
       .disabled(!setupState.canContinue)
       .opacity(!setupState.canContinue ? 0.5 : 1.0)
     } else {
-      DayflowSurfaceButton(
+      DayLedgerSurfaceButton(
         action: handleContinue,
         content: {
           HStack(spacing: 4) {
@@ -219,7 +219,7 @@ struct LLMProviderSetupView: View {
           .foregroundColor(Color(hex: "333333"))
         }
         HStack(alignment: .center, spacing: 12) {
-          DayflowSurfaceButton(
+          DayLedgerSurfaceButton(
             action: {
               setupState.selectEngine(.lmstudio)
               openLMStudioDownload()
@@ -280,7 +280,7 @@ struct LLMProviderSetupView: View {
               .font(.custom("Figtree", size: 14))
               .foregroundColor(Color(hex: "333333"))
 
-            DayflowSurfaceButton(
+            DayLedgerSurfaceButton(
               action: openLMStudioModelDownload,
               content: {
                 HStack(spacing: 8) {
@@ -380,7 +380,7 @@ struct LLMProviderSetupView: View {
             .fontWeight(.semibold)
             .foregroundColor(Color(hex: "333333"))
 
-          Text("This model enables Dayflow to understand what's on your screen")
+          Text("This model enables DayLedger to understand what's on your screen")
             .font(.custom("Figtree", size: 14))
             .foregroundColor(Color(hex: "333333"))
         }
@@ -565,13 +565,13 @@ struct LLMProviderSetupView: View {
       .onReceive(
         NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)
       ) { _ in
-        setupState.recheckCLIsAfterReturningToDayflow()
+        setupState.recheckCLIsAfterReturningToDayLedger()
       }
     }
   }
 
   /// The model is a multi-gigabyte download, and people who sat waiting for it often left. This
-  /// lets them finish now: Dayflow records in the meantime, holds those recordings while the
+  /// lets them finish now: DayLedger records in the meantime, holds those recordings while the
   /// local server can't be reached, and makes the timeline once it's up.
   var finishLocalSetupLaterOption: some View {
     let engineName =
@@ -583,7 +583,7 @@ struct LLMProviderSetupView: View {
         .fontWeight(.semibold)
         .foregroundColor(Color(hex: "333333"))
       Text(
-        "You can finish setup now. Dayflow starts recording right away and makes your timeline once \(engineName) is running with the model."
+        "You can finish setup now. DayLedger starts recording right away and makes your timeline once \(engineName) is running with the model."
       )
       .font(.custom("Figtree", size: 13))
       .foregroundColor(Color(hex: "727272"))
@@ -615,7 +615,7 @@ struct LLMProviderSetupView: View {
           .foregroundColor(Color(hex: "333333"))
 
         Text(
-          "Gemini's free tier lets you run Dayflow for free. All you need is a Google account, no credit card required."
+          "Gemini's free tier lets you run DayLedger for free. All you need is a Google account, no credit card required."
         )
         .font(.custom("Figtree", size: 14))
         .foregroundColor(Color(hex: "333333"))
@@ -788,7 +788,7 @@ struct LLMProviderSetupView: View {
         setupState.saveErrorMessage =
           String(
             localized:
-              "Dayflow couldn't save this endpoint configuration. Your previous configuration is still active."
+              "DayLedger couldn't save this endpoint configuration. Your previous configuration is still active."
           )
         return false
       }
@@ -799,7 +799,7 @@ struct LLMProviderSetupView: View {
       return true
     } catch {
       setupState.saveErrorMessage =
-        String(localized: "Dayflow couldn't finish saving this provider. Please try again.")
+        String(localized: "DayLedger couldn't finish saving this provider. Please try again.")
       return false
     }
   }
@@ -814,7 +814,7 @@ struct LLMProviderSetupView: View {
       setupState.saveErrorMessage =
         String(
           localized:
-            "The provider is configured, but Dayflow couldn't update your routing. Your previous selection is still active."
+            "The provider is configured, but DayLedger couldn't update your routing. Your previous selection is still active."
         )
       return
     }

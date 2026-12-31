@@ -22,43 +22,43 @@ enum SettingsStyle {
   static let rowVerticalPadding: CGFloat = 14
 
   // Type colors (resolve per appearance; dark values mirror the timeline tokens)
-  static let text = Color.dayflowAdaptive(
+  static let text = Color.dayLedgerAdaptive(
     light: NSColor.black.withAlphaComponent(0.9),
     dark: NSColor.white.withAlphaComponent(0.92))
-  static let secondary = Color.dayflowAdaptive(
+  static let secondary = Color.dayLedgerAdaptive(
     light: NSColor.black.withAlphaComponent(0.55),
     dark: NSColor.white.withAlphaComponent(0.6))
-  static let meta = Color.dayflowAdaptive(
+  static let meta = Color.dayLedgerAdaptive(
     light: NSColor.black.withAlphaComponent(0.4),
     dark: NSColor.white.withAlphaComponent(0.45))
 
   // Structure
-  static let divider = Color.dayflowAdaptive(
+  static let divider = Color.dayLedgerAdaptive(
     light: NSColor.black.withAlphaComponent(0.08),
     dark: NSColor.white.withAlphaComponent(0.1))
 
   // Subtle fills (secondary buttons, active tab pill, neutral badges)
-  static let subtleFill = Color.dayflowAdaptive(
+  static let subtleFill = Color.dayLedgerAdaptive(
     light: NSColor.black.withAlphaComponent(0.05),
     dark: NSColor.white.withAlphaComponent(0.08))
 
-  static let editorFill = Color.dayflowAdaptive(
+  static let editorFill = Color.dayLedgerAdaptive(
     light: NSColor.white.withAlphaComponent(0.7),
     dark: NSColor.black.withAlphaComponent(0.18))
-  static let editorBorder = Color.dayflowAdaptive(
+  static let editorBorder = Color.dayLedgerAdaptive(
     light: NSColor.black.withAlphaComponent(0.12),
     dark: NSColor.white.withAlphaComponent(0.12))
 
   // The one accent — used for primary buttons, active tab pill, progress
   // fills, inline links, focused states. Deliberately the only branded
   // color on this surface. Ink brown in light; the Figma peach in dark.
-  static let ink = Color.dayflowAdaptive(
+  static let ink = Color.dayLedgerAdaptive(
     light: NSColor(red: 0.25, green: 0.17, blue: 0, alpha: 1),
     dark: NSColor(red: 1, green: 0.64, blue: 0.47, alpha: 1))
 
   // Filled primary button. Ink in light; the Figma confirm orange in dark so
   // white label text stays readable.
-  static let primaryButtonFill = Color.dayflowAdaptive(
+  static let primaryButtonFill = Color.dayLedgerAdaptive(
     light: NSColor(red: 0.25, green: 0.17, blue: 0, alpha: 1),
     dark: NSColor(red: 0.82, green: 0.4, blue: 0.24, alpha: 1))
 

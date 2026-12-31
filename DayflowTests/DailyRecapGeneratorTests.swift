@@ -1,6 +1,6 @@
 import XCTest
 
-@testable import Dayflow
+@testable import DayLedger
 
 final class DailyRecapGeneratorTests: XCTestCase {
   override func tearDown() {

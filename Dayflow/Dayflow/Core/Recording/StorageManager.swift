@@ -1,6 +1,6 @@
 //
 //  StorageManager.swift
-//  Dayflow
+//  DayLedger
 //
 
 import Foundation
@@ -22,16 +22,16 @@ final class StorageManager: StorageManaging, @unchecked Sendable {
   let dbMaxReaderCount = 5
 
   // Dedicated queue for database writes to prevent main thread blocking
-  let dbWriteQueue = DispatchQueue(label: "com.dayflow.storage.writes", qos: .utility)
+  let dbWriteQueue = DispatchQueue(label: "com.ggwicz.dayledger.storage.writes", qos: .utility)
 
-  let purgeQ = DispatchQueue(label: "com.dayflow.storage.purge", qos: .background)
+  let purgeQ = DispatchQueue(label: "com.ggwicz.dayledger.storage.purge", qos: .background)
   var purgeTimer: DispatchSourceTimer?
   var checkpointTimer: DispatchSourceTimer?
   var backupTimer: DispatchSourceTimer?
 
   init() {
     let appSupport = fileMgr.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-    let baseDir = appSupport.appendingPathComponent("Dayflow", isDirectory: true)
+    let baseDir = appSupport.appendingPathComponent("DayLedger", isDirectory: true)
     let recordingsDir = baseDir.appendingPathComponent("recordings", isDirectory: true)
     let backupDir = baseDir.appendingPathComponent("backups", isDirectory: true)
 

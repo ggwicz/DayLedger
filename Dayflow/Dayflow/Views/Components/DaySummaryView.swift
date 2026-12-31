@@ -1,6 +1,6 @@
 //
 //  DaySummaryView.swift
-//  Dayflow
+//  DayLedger
 //
 //  "Your day so far" dashboard showing category breakdown and focus stats
 //
@@ -26,7 +26,7 @@ struct DaySummaryLoadToken: Equatable, Sendable {
 }
 
 struct DaySummaryView: View {
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
 
   let selectedDate: Date
   let categories: [TimelineCategory]

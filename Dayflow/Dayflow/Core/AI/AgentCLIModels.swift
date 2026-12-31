@@ -1,6 +1,6 @@
 //
 //  AgentCLIModels.swift
-//  Dayflow
+//  DayLedger
 //
 //  High-level LLM provider that uses ChatCLIRunner for CLI execution.
 //

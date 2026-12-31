@@ -1,11 +1,11 @@
 //
-//  DayflowUITestsLaunchTests.swift
-//  DayflowUITests
+//  DayLedgerUITestsLaunchTests.swift
+//  DayLedgerUITests
 //
 
 import XCTest
 
-final class DayflowUITestsLaunchTests: XCTestCase {
+final class DayLedgerUITestsLaunchTests: XCTestCase {
 
     override class var runsForEachTargetApplicationUIConfiguration: Bool {
         true

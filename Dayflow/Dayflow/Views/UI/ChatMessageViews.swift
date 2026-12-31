@@ -5,7 +5,7 @@ import SwiftUI
 // MARK: - Message Bubble
 
 struct MessageBubble: View {
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
 
   let message: ChatMessage
 
@@ -150,7 +150,7 @@ struct ChatMessageRow: View {
 }
 
 struct AssistantMessageFeedbackRow: View {
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
 
   let onCopy: () -> Void
 
@@ -167,7 +167,7 @@ struct AssistantMessageFeedbackRow: View {
 }
 
 struct AssistantMessageIconButton: View {
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
 
   let systemName: String
   let accessibilityLabel: String

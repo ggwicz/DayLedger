@@ -1,6 +1,6 @@
 //
 //  Layout+Panels.swift
-//  Dayflow
+//  DayLedger
 //
 
 import SwiftUI
@@ -503,7 +503,7 @@ private struct TimelineFooterFade<Content: View>: View {
 private struct ShrinkButtonStyle: ButtonStyle {
   func makeBody(configuration: Configuration) -> some View {
     configuration.label
-      .dayflowPressScale(
+      .dayLedgerPressScale(
         configuration.isPressed,
         pressedScale: 0.97,
         animation: .spring(response: 0.25, dampingFraction: 0.7)

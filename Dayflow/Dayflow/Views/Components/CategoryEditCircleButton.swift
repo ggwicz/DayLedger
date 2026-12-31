@@ -2,7 +2,7 @@ import SwiftUI
 
 // Figma: 20pt circle, 0.75pt border, soft inner glow, 12pt pencil.
 struct CategoryEditCircleButton: View {
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
 
   let action: () -> Void
   var diameter: CGFloat = 20
@@ -24,7 +24,7 @@ struct CategoryEditCircleButton: View {
         .overlay(InnerGlow(shape: Circle(), color: theme.editButtonInnerGlow, radius: 3))
         .overlay(Circle().strokeBorder(theme.editButtonBorder, lineWidth: 0.75))
     }
-    .buttonStyle(DayflowPressScaleButtonStyle(pressedScale: 0.97))
+    .buttonStyle(DayLedgerPressScaleButtonStyle(pressedScale: 0.97))
     .hoverScaleEffect(scale: 1.02)
     .pointingHandCursorOnHover(reassertOnPressEnd: true)
     .accessibilityLabel(accessibilityLabel)

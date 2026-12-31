@@ -2,7 +2,7 @@ import AppKit
 import SwiftUI
 
 struct CategoryPickerOverlay: View {
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
 
   let categories: [TimelineCategory]
   let currentCategoryName: String
@@ -118,12 +118,12 @@ struct CategoryPickerOverlay: View {
     let baseFont = Font.custom("Figtree", size: 12)
     let baseColor = theme.isDark ? theme.textTertiary : Color(red: 0.39, green: 0.35, blue: 0.33)
     let linkColor = theme.isDark ? theme.accentText : Color(red: 1.0, green: 0.4, blue: 0.0)
-    let linkURL = URL(string: "dayflow://category-editor")!
+    let linkURL = URL(string: "dayledger://category-editor")!
 
     var intro = AttributedString(
       String(
         localized:
-          "To help Dayflow organize your activities more accurately, try adding more details to the descriptions in your categories "
+          "To help DayLedger organize your activities more accurately, try adding more details to the descriptions in your categories "
       )
     )
     intro.font = baseFont

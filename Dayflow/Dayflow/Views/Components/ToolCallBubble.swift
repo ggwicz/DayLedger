@@ -1,6 +1,6 @@
 //
 //  ToolCallBubble.swift
-//  Dayflow
+//  DayLedger
 //
 //  Animated tool call indicator showing when the AI is fetching data.
 //  Features a shimmer effect while running and smooth state transitions.

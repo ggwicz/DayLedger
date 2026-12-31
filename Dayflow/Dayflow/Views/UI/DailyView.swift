@@ -3,7 +3,7 @@ import Foundation
 import SwiftUI
 
 struct DailyView: View {
-  @Environment(\.dayflowTheme) var theme
+  @Environment(\.dayLedgerTheme) var theme
   @Environment(\.stylePreviewAfter) var stylePreviewAfter
   @Binding var selectedDate: Date
   @EnvironmentObject var categoryStore: CategoryStore

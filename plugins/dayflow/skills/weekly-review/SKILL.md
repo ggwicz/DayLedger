@@ -1,9 +1,9 @@
 ---
 name: weekly-review
-description: Review a week of the user's time from Dayflow: where it went, how it compares, and what stands out. Use for weekly reviews, retros, and "how did my week go".
+description: Review a week of the user's time from DayLedger: where it went, how it compares, and what stands out. Use for weekly reviews, retros, and "how did my week go".
 ---
 
-# Weekly review from Dayflow
+# Weekly review from DayLedger
 
 1. Call `get_weekly` for the week in question (pass any date inside it; weeks
    start Monday at 4 AM). Omit the date for the current week.

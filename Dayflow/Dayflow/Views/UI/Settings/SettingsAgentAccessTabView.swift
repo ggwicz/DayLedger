@@ -1,8 +1,8 @@
 //
 //  SettingsAgentAccessTabView.swift
-//  Dayflow
+//  DayLedger
 //
-//  The "AI Tools" tab: connect MCP clients to the bundled dayflow binary,
+//  The "AI Tools" tab: connect MCP clients to the bundled dayledger binary,
 //  the edits toggle, and the optional terminal command.
 //
 
@@ -27,7 +27,7 @@ struct SettingsAgentAccessTabView: View {
       subtitle:
         String(
           localized:
-            "Let Codex, Claude, Cursor, and other AI tools read your Dayflow timeline. Connections are saved to each tool's user configuration, so Dayflow is available across projects on this Mac. Nothing leaves your Mac except what you send in your own conversations."
+            "Let Codex, Claude, Cursor, and other AI tools read your DayLedger timeline. Connections are saved to each tool's user configuration, so DayLedger is available across projects on this Mac. Nothing leaves your Mac except what you send in your own conversations."
         )
     ) {
       VStack(alignment: .leading, spacing: 0) {
@@ -124,7 +124,7 @@ struct SettingsAgentAccessTabView: View {
           label: viewModel.editsEnabled
             ? String(localized: "Edits are on") : String(localized: "Edits are off"),
           subtitle: viewModel.editsEnabled
-            ? String(localized: "AI tools can make changes through Dayflow while it's running.")
+            ? String(localized: "AI tools can make changes through DayLedger while it's running.")
             : nil,
           showsDivider: false
         ) {
@@ -140,14 +140,14 @@ struct SettingsAgentAccessTabView: View {
       subtitle:
         String(
           localized:
-            "Adds a `dayflow` command so you can see your timeline from any terminal. This isn't a separate package like an npm install: it links to the CLI already inside Dayflow, so the CLI always stays in sync with the app and can't break when the app updates. Nothing is downloaded and your shell configuration isn't touched."
+            "Adds a `dayledger` command so you can see your timeline from any terminal. This isn't a separate package like an npm install: it links to the CLI already inside DayLedger, so the CLI always stays in sync with the app and can't break when the app updates. Nothing is downloaded and your shell configuration isn't touched."
         )
     ) {
       VStack(alignment: .leading, spacing: 12) {
         SettingsRow(
           label: viewModel.terminalInstalled
             ? String(localized: "Installed") : String(localized: "Not installed"),
-          subtitle: viewModel.terminalInstalled ? String(localized: "Try: dayflow timeline") : nil,
+          subtitle: viewModel.terminalInstalled ? String(localized: "Try: dayledger timeline") : nil,
           showsDivider: false
         ) {
           SettingsSecondaryButton(
@@ -458,7 +458,7 @@ final class AgentAccessViewModel: ObservableObject {
   func toggleTerminalCommand() {
     terminalError = nil
     if terminalInstalled {
-      try? FileManager.default.removeItem(atPath: "/usr/local/bin/dayflow")
+      try? FileManager.default.removeItem(atPath: "/usr/local/bin/dayledger")
     } else {
       terminalError = AgentClientRegistration.installTerminalCommand()
     }

@@ -1,6 +1,6 @@
 //
 //  DailyBriefRangeSummarizer.swift
-//  Dayflow
+//  DayLedger
 //
 //  "Everything you completed": turns the completed items saved in past briefs
 //  into a review-ready summary for a range (last 7 days, quarter to date...).
@@ -47,7 +47,7 @@ enum DailyBriefRangeSummarizer {
       let options = ClaudeCLIStructuredOutputOptions(
         tools: "",
         jsonSchema: DailyBriefGenerator.jsonString(schema),
-        name: "dayflow-daily-brief-summary",
+        name: "dayledger-daily-brief-summary",
         settingSources: ""
       )
       run = try DailyBriefGenerator.runStructuredClaude(
@@ -55,7 +55,7 @@ enum DailyBriefRangeSummarizer {
         options: options,
         workingDirectory: FileManager.default.temporaryDirectory,
         timeoutSeconds: timeoutSeconds,
-        tooLongMessage: "Claude took too long on the summary, so Dayflow stopped it. Try again."
+        tooLongMessage: "Claude took too long on the summary, so DayLedger stopped it. Try again."
       )
 
     case .chatGPT:
@@ -64,7 +64,7 @@ enum DailyBriefRangeSummarizer {
         schema: schema,
         workingDirectory: FileManager.default.temporaryDirectory,
         timeoutSeconds: timeoutSeconds,
-        tooLongMessage: "Codex took too long on the summary, so Dayflow stopped it. Try again.",
+        tooLongMessage: "Codex took too long on the summary, so DayLedger stopped it. Try again.",
         webSearch: "disabled",
         model: DailyBriefGenerator.codexSummaryModel,
         reasoningEffort: DailyBriefGenerator.codexSummaryReasoningEffort,
@@ -77,7 +77,7 @@ enum DailyBriefRangeSummarizer {
         prompt: summaryPrompt,
         schema: schema,
         timeoutSeconds: timeoutSeconds,
-        tooLongMessage: "Gemini took too long on the summary, so Dayflow stopped it. Try again.",
+        tooLongMessage: "Gemini took too long on the summary, so DayLedger stopped it. Try again.",
         tools: [],
         model: DailyBriefGenerator.geminiExtrasModel,
         thinkingLevel: DailyBriefGenerator.geminiSummaryThinkingLevel
@@ -153,7 +153,7 @@ enum DailyBriefRangeSummarizer {
     }
 
     return """
-      Here is everything a Dayflow user completed from \(startDay) to \(endDay) \
+      Here is everything a DayLedger user completed from \(startDay) to \(endDay) \
       (\(range.label.lowercased())), one line per accomplishment: [index] day · project · what they did · apps.
 
       \(lines.joined(separator: "\n"))

@@ -1,6 +1,6 @@
 //
 //  GettingStartedTourView.swift
-//  Dayflow
+//  DayLedger
 //
 //  Three-page welcome tour shown once, right after onboarding. It explains
 //  what happens in the background, what a timeline card is, and that it's
@@ -11,7 +11,7 @@ import SwiftUI
 import UserNotifications
 
 struct GettingStartedTourOverlay: View {
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
   let onFinish: () -> Void
 
   var body: some View {
@@ -37,7 +37,7 @@ private enum TourPage: Int, CaseIterable {
   var title: String {
     switch self {
     case .recording:
-      return String(localized: "Dayflow is running in the background")
+      return String(localized: "DayLedger is running in the background")
     case .cards:
       return String(localized: "Every 15 minutes, your day writes itself")
     case .closeWindow:
@@ -50,7 +50,7 @@ private enum TourPage: Int, CaseIterable {
     case .recording:
       return String(
         localized:
-          "It quietly records your screen while you work and keeps the recordings on this Mac. Pause or resume anytime from the Dayflow icon in your menu bar."
+          "It quietly records your screen while you work and keeps the recordings on this Mac. Pause or resume anytime from the DayLedger icon in your menu bar."
       )
     case .cards:
       return String(
@@ -60,7 +60,7 @@ private enum TourPage: Int, CaseIterable {
     case .closeWindow:
       return String(
         localized:
-          "Dayflow keeps working from your menu bar. Your first cards usually show up about 15 minutes after recording starts, and we can send you a notification when they're ready."
+          "DayLedger keeps working from your menu bar. Your first cards usually show up about 15 minutes after recording starts, and we can send you a notification when they're ready."
       )
     }
   }
@@ -74,7 +74,7 @@ private enum TourNotificationState {
 }
 
 struct GettingStartedTourView: View {
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
 
   let onFinish: () -> Void
 
@@ -225,7 +225,7 @@ struct GettingStartedTourView: View {
   }
 
   private func primaryButton(title: String, action: @escaping () -> Void) -> some View {
-    DayflowSurfaceButton(
+    DayLedgerSurfaceButton(
       action: action,
       content: {
         Text(title)
@@ -244,7 +244,7 @@ struct GettingStartedTourView: View {
   }
 
   private func secondaryButton(title: String, action: @escaping () -> Void) -> some View {
-    DayflowSurfaceButton(
+    DayLedgerSurfaceButton(
       action: action,
       content: {
         Text(title)
@@ -315,9 +315,9 @@ struct GettingStartedTourView: View {
 
 // MARK: - Illustrations
 
-/// A little menu bar with the Dayflow menu open, so people know where to find it later.
+/// A little menu bar with the DayLedger menu open, so people know where to find it later.
 private struct TourRecordingIllustration: View {
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
   @State private var isPulsing = false
 
   var body: some View {
@@ -347,7 +347,7 @@ private struct TourRecordingIllustration: View {
       Image(systemName: "apple.logo")
         .font(.system(size: 12))
       Spacer()
-      Image("DayflowLogoMainApp")
+      Image("DayLedgerLogoMainApp")
         .resizable()
         .renderingMode(.original)
         .scaledToFit()
@@ -394,8 +394,8 @@ private struct TourRecordingIllustration: View {
       .padding(.horizontal, 10)
       .padding(.vertical, 7)
 
-      menuRow(symbol: "pause.fill", title: String(localized: "Pause Dayflow"))
-      menuRow(symbol: "macwindow", title: String(localized: "Open Dayflow"))
+      menuRow(symbol: "pause.fill", title: String(localized: "Pause DayLedger"))
+      menuRow(symbol: "macwindow", title: String(localized: "Open DayLedger"))
     }
     .foregroundColor(theme.textPrimary)
     .padding(5)
@@ -427,7 +427,7 @@ private struct TourRecordingIllustration: View {
 
 /// Mock timeline cards dropping in one after another.
 private struct TourCardsIllustration: View {
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
   @State private var visibleCount = 0
 
@@ -515,7 +515,7 @@ private struct TourCardsIllustration: View {
 /// A macOS-style notification banner sliding in, which is exactly what the
 /// person will see when their first cards are ready.
 private struct TourNotificationIllustration: View {
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
   @State private var isShown = false
 
@@ -544,7 +544,7 @@ private struct TourNotificationIllustration: View {
 
   private var banner: some View {
     HStack(alignment: .top, spacing: 10) {
-      Image("DayflowLogoMainApp")
+      Image("DayLedgerLogoMainApp")
         .resizable()
         .renderingMode(.original)
         .scaledToFit()
@@ -552,16 +552,16 @@ private struct TourNotificationIllustration: View {
 
       VStack(alignment: .leading, spacing: 2) {
         HStack {
-          Text("Dayflow")
+          Text("DayLedger")
             .font(.system(size: 12, weight: .semibold))
           Spacer()
           Text("now")
             .font(.system(size: 11))
             .foregroundColor(theme.textMuted)
         }
-        Text("Your first Dayflow cards are ready")
+        Text("Your first DayLedger cards are ready")
           .font(.system(size: 12, weight: .semibold))
-        Text("Take a look at what Dayflow picked up from your last few minutes of work.")
+        Text("Take a look at what DayLedger picked up from your last few minutes of work.")
           .font(.system(size: 12))
           .foregroundColor(theme.textSecondary)
           .fixedSize(horizontal: false, vertical: true)

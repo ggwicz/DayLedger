@@ -1,6 +1,6 @@
 //
 //  LightWindowGradient.swift
-//  Dayflow
+//  DayLedger
 //
 //  The light-mode window background. Matches the Figma "Light - timeline"
 //  mock (Interface refresh / Final): a radial peach→pink→blue gradient

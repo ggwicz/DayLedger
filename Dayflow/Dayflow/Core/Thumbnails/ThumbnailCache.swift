@@ -1,6 +1,6 @@
 //
 //  ThumbnailCache.swift
-//  Dayflow
+//  DayLedger
 //
 //  On-demand thumbnail generation (no caching - memory efficient).
 //
@@ -14,7 +14,7 @@ final class ThumbnailCache {
 
   private let queue: OperationQueue = {
     let q = OperationQueue()
-    q.name = "com.dayflow.thumbnailgen"
+    q.name = "com.ggwicz.dayledger.thumbnailgen"
     q.maxConcurrentOperationCount = 2
     q.qualityOfService = .userInitiated
     return q

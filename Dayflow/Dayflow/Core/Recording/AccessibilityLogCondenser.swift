@@ -1,6 +1,6 @@
 //
 //  AccessibilityLogCondenser.swift
-//  Dayflow
+//  DayLedger
 //
 //  Turns the raw accessibility log for a stretch of time into a short text
 //  record that card generation reads next to the screenshots: window
@@ -532,7 +532,7 @@ private func similarity(_ a: String, _ b: String) -> Double {
 }
 
 /// Rejoins a sentence that a chat app split around inline code or links:
-/// "run", "claude", ", type", "/login", ", and Dayflow will …". A piece that
+/// "run", "claude", ", type", "/login", ", and DayLedger will …". A piece that
 /// starts with punctuation continues the one before it, and so does a short
 /// piece sitting between an unfinished sentence and such a continuation.
 private func gluingInlinePieces(_ items: [ScreenItem]) -> [ScreenItem] {

@@ -1,8 +1,8 @@
 //
 //  DailyBriefIntroView.swift
-//  Dayflow
+//  DayLedger
 //
-//  The "Introducing Dayflow Daily Briefs" walkthrough: four steps, then an envelope whose
+//  The "Introducing DayLedger Daily Briefs" walkthrough: four steps, then an envelope whose
 //  seal opens the first brief. It's a bundled web page, DailyBriefIntro.html, because its
 //  animations were built in HTML; edit them in scripts/daily_brief_intro/src and run build.py.
 //

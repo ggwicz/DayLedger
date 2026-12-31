@@ -1,6 +1,6 @@
 //
 //  DailyBriefGenerator+Providers.swift
-//  Dayflow
+//  DayLedger
 //
 //  Multi-provider support for the Daily brief:
 //  - Claude Code: full brief (Docket on Opus + connectors, Extras on Haiku isolated).
@@ -226,7 +226,7 @@ extension DailyBriefGenerator {
     do {
       try jsonString(strictSchema).write(to: schemaURL, atomically: true, encoding: .utf8)
     } catch {
-      throw GenerationError(message: "Dayflow couldn't prepare Codex's output schema.")
+      throw GenerationError(message: "DayLedger couldn't prepare Codex's output schema.")
     }
     defer { try? FileManager.default.removeItem(at: schemaURL) }
 
@@ -463,7 +463,7 @@ extension DailyBriefGenerator {
       let endpoint = URL(
         string: "https://generativelanguage.googleapis.com/v1beta/models/\(model):generateContent")
     else {
-      throw GenerationError(message: "Dayflow couldn't build the Gemini request URL.")
+      throw GenerationError(message: "DayLedger couldn't build the Gemini request URL.")
     }
 
     var includeResponseSchema = true
@@ -492,7 +492,7 @@ extension DailyBriefGenerator {
       do {
         bodyData = try JSONSerialization.data(withJSONObject: body)
       } catch {
-        throw GenerationError(message: "Dayflow couldn't encode the Gemini request.")
+        throw GenerationError(message: "DayLedger couldn't encode the Gemini request.")
       }
 
       var request = URLRequest(url: endpoint, timeoutInterval: timeoutSeconds)
@@ -737,7 +737,7 @@ extension DailyBriefGenerator {
     case 404:
       return "Your Gemini API key can't access Gemini 4 Hydrogen yet. Try again later."
     case 500, 502, 503, 504:
-      return "Dayflow couldn't reach Gemini. Try again in a bit."
+      return "DayLedger couldn't reach Gemini. Try again in a bit."
     default:
       return "Gemini couldn't finish the brief. Try again."
     }
@@ -757,14 +757,14 @@ extension DailyBriefGenerator {
       case .providerLoginExpired:
         return "Codex isn't signed in. Open Terminal and run `codex login`."
       case .cliNotInstalled:
-        return "Dayflow couldn't find Codex on this Mac."
+        return "DayLedger couldn't find Codex on this Mac."
       case .outOfCredits, .paymentPastDue, .apiKeyProblem, .accountBlocked:
         return
           "Your ChatGPT or Codex account has a billing or access issue, so the brief couldn't run."
       case .modelMisconfigured:
         return "Your Codex account doesn't have access to the model the brief needs."
       case .transient:
-        return "Dayflow couldn't reach Codex. Try again in a bit."
+        return "DayLedger couldn't reach Codex. Try again in a bit."
       case .modelFlaky:
         return "Codex's answer came back in an unexpected shape. Try again."
       default:
@@ -775,7 +775,7 @@ extension DailyBriefGenerator {
         return
           "Gemini web search requires a paid-tier Gemini API key. Enable billing in Google AI Studio, then try again."
       }
-      return "Dayflow couldn't reach Gemini. Try again in a bit."
+      return "DayLedger couldn't reach Gemini. Try again in a bit."
     }
   }
 }

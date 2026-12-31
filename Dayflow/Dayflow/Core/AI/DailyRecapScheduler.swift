@@ -1,6 +1,6 @@
 //
 //  DailyRecapScheduler.swift
-//  Dayflow
+//  DayLedger
 //
 
 import Foundation
@@ -8,7 +8,7 @@ import Foundation
 final class DailyRecapScheduler: @unchecked Sendable {
   static let shared = DailyRecapScheduler()
 
-  private let queue = DispatchQueue(label: "com.dayflow.dailyRecapScheduler", qos: .utility)
+  private let queue = DispatchQueue(label: "com.ggwicz.dayledger.dailyRecapScheduler", qos: .utility)
   private var timer: DispatchSourceTimer?
   private var isRunningCheck = false
   private let attemptBudget = DailyRecapAttemptBudget()

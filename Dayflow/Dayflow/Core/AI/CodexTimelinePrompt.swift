@@ -4,7 +4,7 @@ import Foundation
 /// GPT Luna's graded mistakes, and an output shape that has the model note each frame before it
 /// writes the cards.
 enum CodexTimelinePrompt {
-  static let system = "You generate precise Dayflow timeline cards in valid JSON only."
+  static let system = "You generate precise DayLedger timeline cards in valid JSON only."
 
   static let additionalRules = #"""
     - Write one detailedSummary line per minute by default. Merge minutes into one line only when the frames are the same screen with nothing new on it, and then say so. A minute in which a message arrived, a draft changed, a reply appeared or the page changed gets its own line.

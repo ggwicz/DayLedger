@@ -1,6 +1,6 @@
 //
 //  GeminiAPIHelper.swift
-//  Dayflow
+//  DayLedger
 //
 //  Checks that a Gemini API key works
 //

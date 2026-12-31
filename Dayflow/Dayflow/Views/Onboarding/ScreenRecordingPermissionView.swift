@@ -1,6 +1,6 @@
 //
 //  ScreenRecordingPermissionView.swift
-//  Dayflow
+//  DayLedger
 //
 //  Screen recording permission request using idiomatic ScreenCaptureKit approach
 //
@@ -95,7 +95,7 @@ struct ScreenRecordingPermissionView: View {
           .font(.custom("InstrumentSerif-Regular", size: 28))
           .foregroundColor(.black)
 
-        Text("Dayflow can help understand your day.")
+        Text("DayLedger can help understand your day.")
           .font(.custom("Figtree-Medium", size: 14))
           .foregroundColor(Color(hex: "5B5B5B"))
           .fixedSize(horizontal: false, vertical: true)
@@ -106,19 +106,19 @@ struct ScreenRecordingPermissionView: View {
             Image(systemName: "shield.fill")
               .font(.system(size: 14))
               .foregroundColor(privacyTextColor)
-            Text("Dayflow is built to be private and secure.")
+            Text("DayLedger is built to be private and secure.")
               .font(.custom("Figtree-Bold", size: 14))
               .foregroundColor(privacyTextColor)
               .fixedSize(horizontal: false, vertical: true)
           }
 
           Text(
-            "Dayflow stores all recordings locally on your Mac, and can process everything privately on your device using local AI models."
+            "DayLedger stores all recordings locally on your Mac, and can process everything privately on your device using local AI models."
           )
           .font(.custom("Figtree-Medium", size: 14))
           .foregroundColor(privacyTextColor)
 
-          Text("You are always in control. You can pause or turn off Dayflow whenever you like.")
+          Text("You are always in control. You can pause or turn off DayLedger whenever you like.")
             .font(.custom("Figtree-Medium", size: 14))
             .foregroundColor(privacyTextColor)
         }
@@ -170,7 +170,7 @@ struct ScreenRecordingPermissionView: View {
 
     // Navigation buttons — bottom right
     HStack(spacing: 15) {
-      DayflowSurfaceButton(
+      DayLedgerSurfaceButton(
         action: onBack,
         content: { Text("Back").font(.custom("Figtree-Medium", size: 14)).tracking(-0.48) },
         background: .white,
@@ -182,7 +182,7 @@ struct ScreenRecordingPermissionView: View {
         fixedHeight: 44,
         showShadow: false
       )
-      DayflowSurfaceButton(
+      DayLedgerSurfaceButton(
         action: {
           if allGranted { onNext() }
         },
@@ -221,7 +221,7 @@ struct ScreenRecordingPermissionView: View {
       )
       SystemPermissionRow(
         title: SystemPermission.screenRecording.title,
-        detail: "Periodic screenshots let Dayflow write your timeline for you.",
+        detail: "Periodic screenshots let DayLedger write your timeline for you.",
         isGranted: screenRecordingGranted,
         isEnabled: accessibilityGranted,
         onGrant: grantScreenRecording,

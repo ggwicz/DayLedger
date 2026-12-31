@@ -1,6 +1,6 @@
 //
 //  ChatScrollSupport.swift
-//  Dayflow
+//  DayLedger
 //
 //  Scroll engineering for the chat transcript, ported from shadcn's
 //  message-scroller primitive (github.com/shadcn-ui/ui, @shadcn/react).
@@ -329,7 +329,7 @@ extension View {
 // MARK: - Jump to latest pill
 
 struct JumpToLatestPill: View {
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
 
   let isStreaming: Bool
   let action: () -> Void

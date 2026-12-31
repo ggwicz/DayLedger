@@ -337,7 +337,7 @@ struct ChatContentParser {
 }
 
 struct ChatChartBlockView: View {
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
 
   let spec: ChatChartSpec
 

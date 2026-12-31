@@ -1,6 +1,6 @@
 //
 //  GeminiDirectProvider.swift
-//  Dayflow
+//  DayLedger
 //
 
 import Foundation

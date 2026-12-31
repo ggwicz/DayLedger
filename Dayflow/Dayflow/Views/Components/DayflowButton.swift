@@ -1,14 +1,14 @@
 //
-//  DayflowButton.swift
-//  Dayflow
+//  DayLedgerButton.swift
+//  DayLedger
 //
-//  Custom button component with Dayflow branding
+//  Custom button component with DayLedger branding
 //
 
 import AppKit
 import SwiftUI
 
-struct DayflowButton: View {
+struct DayLedgerButton: View {
   let title: String
   let action: () -> Void
   var width: CGFloat = 160
@@ -115,7 +115,7 @@ struct DayflowButton: View {
               lineWidth: 1.5
             )
         )
-        .dayflowPressScale(
+        .dayLedgerPressScale(
           isPressed,
           enabled: !reduceMotion,
           pressedScale: 0.97,
@@ -135,13 +135,13 @@ struct DayflowButton: View {
   }
 }
 
-struct DayflowButton_Previews: PreviewProvider {
+struct DayLedgerButton_Previews: PreviewProvider {
   static var previews: some View {
     VStack(spacing: 20) {
-      DayflowButton(title: String(localized: "Start"), action: {})
-      DayflowButton(title: String(localized: "Continue"), action: {}, width: 200)
-      DayflowButton(title: String(localized: "Next"), action: {}, width: 120, fontSize: 14)
-      DayflowButton(title: String(localized: "Subtle"), action: {}, isSubtle: true)
+      DayLedgerButton(title: String(localized: "Start"), action: {})
+      DayLedgerButton(title: String(localized: "Continue"), action: {}, width: 200)
+      DayLedgerButton(title: String(localized: "Next"), action: {}, width: 120, fontSize: 14)
+      DayLedgerButton(title: String(localized: "Subtle"), action: {}, isSubtle: true)
     }
     .padding(40)
     .background(Color.gray.opacity(0.1))

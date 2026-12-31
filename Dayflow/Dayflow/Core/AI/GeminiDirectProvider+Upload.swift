@@ -156,7 +156,7 @@ extension GeminiDirectProvider {
     print("   Size: \(data.count / 1024 / 1024) MB")
     print("   MIME Type: \(mimeType)")
 
-    let metadata = GeminiFileMetadata(file: GeminiFileInfo(displayName: "dayflow_video"))
+    let metadata = GeminiFileMetadata(file: GeminiFileInfo(displayName: "dayledger_video"))
     let boundary = UUID().uuidString
 
     var body = Data()

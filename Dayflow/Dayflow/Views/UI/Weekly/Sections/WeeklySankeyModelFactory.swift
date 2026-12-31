@@ -55,8 +55,8 @@ enum WeeklySankeyModelFactory {
         id: "codex", name: "Codex", minutes: 0, barColorHex: "111111",
         icon: .none),
       WeeklySankeyAppInput(
-        id: "dayflow", name: "Dayflow", minutes: 0, barColorHex: "FF7A2F",
-        icon: .asset("DayflowLogoMainApp")),
+        id: "dayledger", name: "DayLedger", minutes: 0, barColorHex: "FF7A2F",
+        icon: .asset("DayLedgerLogoMainApp")),
       WeeklySankeyAppInput(
         id: "claude", name: "Claude", minutes: 0, barColorHex: "D97757",
         icon: .asset("ClaudeLogo")),
@@ -94,7 +94,7 @@ enum WeeklySankeyModelFactory {
 
     let links = [
       link("coding", "codex", 365),
-      link("coding", "dayflow", 145),
+      link("coding", "dayledger", 145),
       link("coding", "claude", 82),
       link("coding", "figma", 55),
       link("coding", "other", 39),
@@ -103,7 +103,7 @@ enum WeeklySankeyModelFactory {
       link("research", "chatgpt", 80),
       link("research", "codex", 76),
       link("research", "x", 55),
-      link("research", "dayflow", 50),
+      link("research", "dayledger", 50),
       link("research", "figma", 30),
       link("communication", "messages", 24),
       link("communication", "browser", 10),
@@ -122,7 +122,7 @@ enum WeeklySankeyModelFactory {
     ]
 
     return build(
-      id: "dayflow-timeline-apr20-apr24",
+      id: "dayledger-timeline-apr20-apr24",
       seedLabel: String(localized: "Timeline data"),
       sourceName: "Apr 20-24",
       categories: categories,

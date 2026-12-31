@@ -1,11 +1,11 @@
 //
 //  AgentClientRegistration.swift
-//  Dayflow
+//  DayLedger
 //
-//  Connects MCP clients to the bundled `dayflow` binary. Clients with their
+//  Connects MCP clients to the bundled `dayledger` binary. Clients with their
 //  own install flow (Cursor, VS Code) get a deeplink and write their own
 //  config after their own consent dialog. Claude Code and Claude Desktop are
-//  configured directly, and only ever the "dayflow" entry we own.
+//  configured directly, and only ever the "dayledger" entry we own.
 //
 //  Configs record an absolute path into the app bundle, which goes stale if
 //  the app moves — repairStaleRegistrations() runs at launch and fixes any
@@ -40,16 +40,16 @@ enum AgentClientRegistration {
 
   /// The bundled CLI. This is what every client config points at.
   /// Lives in Contents/Helpers, NOT Contents/MacOS — the filesystem is
-  /// case-insensitive, so "dayflow" next to the "Dayflow" app executable
+  /// case-insensitive, so "dayledger" next to the "DayLedger" app executable
   /// would overwrite it.
   static var cliPath: String {
-    Bundle.main.bundleURL.appendingPathComponent("Contents/Helpers/dayflow").path
+    Bundle.main.bundleURL.appendingPathComponent("Contents/Helpers/dayledger").path
   }
 
   /// The JSON snippet for clients we don't integrate with directly.
   static var manualConfigSnippet: String {
     """
-    "dayflow": {
+    "dayledger": {
       "command": "\(cliPath)",
       "args": ["mcp"]
     }
@@ -84,7 +84,7 @@ enum AgentClientRegistration {
     }
   }
 
-  /// True when the client's config already has a dayflow entry we can see.
+  /// True when the client's config already has a dayledger entry we can see.
   /// Deeplink clients own their config, so this is only knowable for the two
   /// we write directly.
   static func isConnected(_ client: AgentClient) -> Bool {
@@ -92,9 +92,9 @@ enum AgentClientRegistration {
     case .codex:
       return CodexMCPRegistration(cliPath: cliPath).status() == .connected
     case .claudeCode:
-      return dayflowEntry(inConfigAt: claudeCodeConfigURL) != nil
+      return dayLedgerEntry(inConfigAt: claudeCodeConfigURL) != nil
     case .claudeDesktop:
-      return dayflowEntry(inConfigAt: claudeDesktopConfigURL) != nil
+      return dayLedgerEntry(inConfigAt: claudeDesktopConfigURL) != nil
     case .cursor, .vsCode:
       return false
     }
@@ -114,25 +114,25 @@ enum AgentClientRegistration {
       switch CodexMCPRegistration(cliPath: cliPath).connect() {
       case .connected: return .connected
       case .notInstalled: return .failed("Codex isn't installed on this Mac.")
-      case .disconnected: return .failed("Codex didn't keep the Dayflow connection.")
+      case .disconnected: return .failed("Codex didn't keep the DayLedger connection.")
       case .failed(let message): return .failed(message)
       }
     case .claudeCode:
-      return writeDayflowEntry(configAt: claudeCodeConfigURL)
+      return writeDayLedgerEntry(configAt: claudeCodeConfigURL)
     case .claudeDesktop:
-      return writeDayflowEntry(configAt: claudeDesktopConfigURL)
+      return writeDayLedgerEntry(configAt: claudeDesktopConfigURL)
     case .cursor:
       let config = ["command": cliPath, "args": ["mcp"]] as [String: Any]
       guard let data = try? JSONSerialization.data(withJSONObject: config),
         let url = URL(
           string:
-            "cursor://anysphere.cursor-deeplink/mcp/install?name=dayflow&config=\(data.base64EncodedString())"
+            "cursor://anysphere.cursor-deeplink/mcp/install?name=dayledger&config=\(data.base64EncodedString())"
         )
       else { return .failed("Could not build the Cursor install link.") }
       NSWorkspace.shared.open(url)
       return .openedInstaller
     case .vsCode:
-      let config: [String: Any] = ["name": "dayflow", "command": cliPath, "args": ["mcp"]]
+      let config: [String: Any] = ["name": "dayledger", "command": cliPath, "args": ["mcp"]]
       guard let data = try? JSONSerialization.data(withJSONObject: config),
         let encoded = String(data: data, encoding: .utf8)?.addingPercentEncoding(
           withAllowedCharacters: .alphanumerics),
@@ -147,36 +147,36 @@ enum AgentClientRegistration {
     switch client {
     case .codex:
       _ = CodexMCPRegistration(cliPath: cliPath).disconnect()
-    case .claudeCode: removeDayflowEntry(configAt: claudeCodeConfigURL)
-    case .claudeDesktop: removeDayflowEntry(configAt: claudeDesktopConfigURL)
+    case .claudeCode: removeDayLedgerEntry(configAt: claudeCodeConfigURL)
+    case .claudeDesktop: removeDayLedgerEntry(configAt: claudeDesktopConfigURL)
     case .cursor, .vsCode: break  // Their config; removed in their UI.
     }
   }
 
   // MARK: - Config file editing
 
-  private static func dayflowEntry(inConfigAt url: URL) -> [String: Any]? {
+  private static func dayLedgerEntry(inConfigAt url: URL) -> [String: Any]? {
     guard let data = try? Data(contentsOf: url),
       let config = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
       let servers = config["mcpServers"] as? [String: Any]
     else { return nil }
-    return servers["dayflow"] as? [String: Any]
+    return servers["dayledger"] as? [String: Any]
   }
 
-  /// Adds or updates only the "dayflow" key under mcpServers, preserving
+  /// Adds or updates only the "dayledger" key under mcpServers, preserving
   /// everything else in the file byte-for-byte semantically.
-  private static func writeDayflowEntry(configAt url: URL) -> RegistrationResult {
+  private static func writeDayLedgerEntry(configAt url: URL) -> RegistrationResult {
     var config: [String: Any] = [:]
     if let data = try? Data(contentsOf: url) {
       guard let existing = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else {
         return .failed(
-          "\(url.lastPathComponent) exists but isn't valid JSON, so Dayflow left it alone.")
+          "\(url.lastPathComponent) exists but isn't valid JSON, so DayLedger left it alone.")
       }
       config = existing
     }
 
     var servers = config["mcpServers"] as? [String: Any] ?? [:]
-    servers["dayflow"] = ["type": "stdio", "command": cliPath, "args": ["mcp"]]
+    servers["dayledger"] = ["type": "stdio", "command": cliPath, "args": ["mcp"]]
     config["mcpServers"] = servers
 
     do {
@@ -191,13 +191,13 @@ enum AgentClientRegistration {
     }
   }
 
-  private static func removeDayflowEntry(configAt url: URL) {
+  private static func removeDayLedgerEntry(configAt url: URL) {
     guard let data = try? Data(contentsOf: url),
       var config = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
       var servers = config["mcpServers"] as? [String: Any],
-      servers["dayflow"] != nil
+      servers["dayledger"] != nil
     else { return }
-    servers.removeValue(forKey: "dayflow")
+    servers.removeValue(forKey: "dayledger")
     config["mcpServers"] = servers
     if let updated = try? JSONSerialization.data(
       withJSONObject: config, options: [.prettyPrinted, .sortedKeys])
@@ -209,15 +209,15 @@ enum AgentClientRegistration {
   /// If the app moved since a config was written, its recorded path is dead.
   /// Called at launch; rewrites any entry we own whose command doesn't match
   /// the running bundle. Never touches entries the user added themselves
-  /// beyond the "dayflow" key.
+  /// beyond the "dayledger" key.
   static func repairStaleRegistrations() {
     for url in [claudeCodeConfigURL, claudeDesktopConfigURL] {
-      guard let entry = dayflowEntry(inConfigAt: url),
+      guard let entry = dayLedgerEntry(inConfigAt: url),
         let recorded = entry["command"] as? String,
         recorded != cliPath
       else { continue }
-      _ = writeDayflowEntry(configAt: url)
-      print("ℹ️ AgentAccess: repaired stale dayflow path in \(url.lastPathComponent)")
+      _ = writeDayLedgerEntry(configAt: url)
+      print("ℹ️ AgentAccess: repaired stale dayledger path in \(url.lastPathComponent)")
     }
 
     let codexRegistration = CodexMCPRegistration(cliPath: cliPath)
@@ -229,16 +229,16 @@ enum AgentClientRegistration {
   // MARK: - Terminal command
 
   static var manualTerminalInstallCommand: String {
-    "sudo mkdir -p /usr/local/bin && sudo ln -sf \(LoginShellRunner.shellEscape(cliPath)) /usr/local/bin/dayflow"
+    "sudo mkdir -p /usr/local/bin && sudo ln -sf \(LoginShellRunner.shellEscape(cliPath)) /usr/local/bin/dayledger"
   }
 
   static var terminalCommandInstalled: Bool {
-    (try? FileManager.default.destinationOfSymbolicLink(atPath: "/usr/local/bin/dayflow"))
+    (try? FileManager.default.destinationOfSymbolicLink(atPath: "/usr/local/bin/dayledger"))
       == cliPath
   }
 
   static func installTerminalCommand() -> String? {
-    let linkPath = "/usr/local/bin/dayflow"
+    let linkPath = "/usr/local/bin/dayledger"
     let fileManager = FileManager.default
     do {
       if fileManager.fileExists(atPath: linkPath) {

@@ -13,7 +13,7 @@ struct TabFilterBar: View {
   let onManageCategories: () -> Void
   let onMoveCategory: (_ id: UUID, _ targetID: UUID) -> Void
 
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
   @State private var chipRowWidth: CGFloat = 0
   @State private var draggedCategoryID: UUID?
 
@@ -57,7 +57,7 @@ struct TabFilterBar: View {
   }
 
   struct CategoryChip: View {
-    @Environment(\.dayflowTheme) private var theme
+    @Environment(\.dayLedgerTheme) private var theme
 
     let category: TimelineCategory
     let isIdle: Bool

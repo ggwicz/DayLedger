@@ -1,6 +1,6 @@
 //
 //  DailyBriefEnlargedImageView.swift
-//  Dayflow
+//  DayLedger
 //
 //  A brief image shown large ("Recent site-seeing · enlarged image" in Figma),
 //  with its caption and a Save / Saved toggle. The close X comes from

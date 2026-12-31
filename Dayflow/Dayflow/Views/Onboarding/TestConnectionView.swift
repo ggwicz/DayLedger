@@ -1,6 +1,6 @@
 //
 //  TestConnectionView.swift
-//  Dayflow
+//  DayLedger
 //
 //  Test connection button for Gemini API
 //

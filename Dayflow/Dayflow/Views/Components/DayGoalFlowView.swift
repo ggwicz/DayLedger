@@ -81,7 +81,7 @@ private struct GoalSetupStatPair {
 }
 
 struct DayGoalFlowOverlay: View {
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
 
   let presentation: DayGoalFlowPresentation
   var onDismiss: () -> Void
@@ -118,7 +118,7 @@ struct DayGoalFlowOverlay: View {
 }
 
 struct DayGoalFlowView: View {
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
   @Environment(\.stylePreviewAfter) private var stylePreviewAfter
 
   let review: DayGoalReviewSnapshot
@@ -478,7 +478,7 @@ struct DayGoalFlowView: View {
           }
         )
     }
-    .buttonStyle(DayflowPressScaleButtonStyle(pressedScale: 0.97))
+    .buttonStyle(DayLedgerPressScaleButtonStyle(pressedScale: 0.97))
     .hoverScaleEffect(scale: 1.02)
     .pointingHandCursorOnHover(reassertOnPressEnd: true)
   }
@@ -511,7 +511,7 @@ struct DayGoalFlowView: View {
           }
         )
     }
-    .buttonStyle(DayflowPressScaleButtonStyle(pressedScale: 0.97))
+    .buttonStyle(DayLedgerPressScaleButtonStyle(pressedScale: 0.97))
     .hoverScaleEffect(scale: 1.02)
     .pointingHandCursorOnHover(reassertOnPressEnd: true)
   }

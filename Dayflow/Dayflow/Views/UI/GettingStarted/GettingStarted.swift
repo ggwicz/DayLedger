@@ -1,6 +1,6 @@
 //
 //  GettingStarted.swift
-//  Dayflow
+//  DayLedger
 //
 //  First-day guide shown after onboarding: a short welcome tour, a
 //  "Your first day" checklist on the timeline, and a one-time notification

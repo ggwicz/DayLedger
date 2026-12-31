@@ -1,6 +1,6 @@
 //
 //  DailyBriefSections.swift
-//  Dayflow
+//  DayLedger
 //
 //  One view per brief section. Each section is a row: a serif heading in the
 //  left column and its items on the right (team decisions puts each decision's
@@ -141,7 +141,7 @@ struct DailyBriefDocketSection: View {
   let brief: DailyBrief
 
   @ObservedObject private var store = DailyBriefStore.shared
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
   @State private var newTaskTitle = ""
 
   private var items: [DailyBriefDocketItem] {
@@ -203,7 +203,7 @@ struct DailyBriefCheckbox: View {
   let isChecked: Bool
   let action: () -> Void
 
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
 
   var body: some View {
     Button(action: action) {
@@ -221,7 +221,7 @@ private struct DailyBriefDocketRow: View {
   let item: DailyBriefDocketItem
 
   @ObservedObject private var store = DailyBriefStore.shared
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
 
   var body: some View {
     let isChecked = store.isChecked(.docket, item.title)
@@ -287,7 +287,7 @@ struct DailyBriefLinkChip: View {
   let link: DailyBriefLink
   var onOpen: () -> Void = {}
 
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
 
   var body: some View {
     Button {
@@ -352,7 +352,7 @@ private struct DailyBriefTrackingCard: View {
   let item: DailyBriefTrackingItem
 
   @ObservedObject private var store = DailyBriefStore.shared
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
 
   var body: some View {
     VStack(alignment: .leading, spacing: 6) {
@@ -407,7 +407,7 @@ private struct DailyBriefCompletedList: View {
   let brief: DailyBrief
 
   @ObservedObject private var store = DailyBriefStore.shared
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
 
   private var items: [DailyBriefCompletedItem] {
     (brief.content.completedYesterday ?? []).filter {
@@ -454,7 +454,7 @@ struct DailyBriefCompletedCard: View {
   var height: CGFloat = 136
 
   @ObservedObject private var store = DailyBriefStore.shared
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
 
   var body: some View {
     ZStack(alignment: .topLeading) {
@@ -529,7 +529,7 @@ private struct DailyBriefDecisionsSection: View {
   let items: [DailyBriefDecisionItem]
 
   @ObservedObject private var store = DailyBriefStore.shared
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
   @Environment(\.dailyBriefIsCompact) private var isCompact
 
   var body: some View {
@@ -656,7 +656,7 @@ private struct DailyBriefReadingCard: View {
   let day: String
 
   @ObservedObject private var store = DailyBriefStore.shared
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
   @State private var isHovering = false
 
   /// The bold line under a picture. Under a poster, which already shows the hook,
@@ -761,7 +761,7 @@ private struct DailyBriefNewsList: View {
   let items: [DailyBriefNewsItem]
 
   @ObservedObject private var store = DailyBriefStore.shared
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
 
   var body: some View {
     let visible = items.filter { !store.isDismissed(.industryNews, $0.headline) }
@@ -859,7 +859,7 @@ private struct DailyBriefSiteSeeingTile: View {
   let item: DailyBriefSiteSeeingItem
 
   @ObservedObject private var store = DailyBriefStore.shared
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
   @State private var isHovering = false
 
   private var image: DailyBriefImage {

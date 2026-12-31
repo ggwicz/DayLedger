@@ -1,11 +1,11 @@
 //
 //  AccessibilityLogStore.swift
-//  Dayflow
+//  DayLedger
 //
 //  Writes accessibility events (clicks, typing, screen-text snapshots) to
 //  plain JSONL files next to the recordings:
 //
-//    Application Support/Dayflow/accessibility/2026-10-28/1430.jsonl
+//    Application Support/DayLedger/accessibility/2026-10-28/1430.jsonl
 //
 //  One folder per local day, one file per 10-minute window, one event per
 //  line. Files are only ever appended to, so a crash loses at most the line
@@ -72,7 +72,7 @@ final class AccessibilityLogStore: @unchecked Sendable {
   private static let windowSeconds = 10 * 60
 
   /// Everything below is only touched on `queue`.
-  private let queue = DispatchQueue(label: "com.dayflow.accessibility.store", qos: .utility)
+  private let queue = DispatchQueue(label: "com.ggwicz.dayledger.accessibility.store", qos: .utility)
   private let encoder: JSONEncoder
   private var handle: FileHandle?
   private var handlePath: String?
@@ -80,7 +80,7 @@ final class AccessibilityLogStore: @unchecked Sendable {
   private init() {
     let appSupport = FileManager.default.urls(
       for: .applicationSupportDirectory, in: .userDomainMask)[0]
-    rootURL = appSupport.appendingPathComponent("Dayflow/accessibility", isDirectory: true)
+    rootURL = appSupport.appendingPathComponent("DayLedger/accessibility", isDirectory: true)
 
     let timeFormatter = ISO8601DateFormatter()
     timeFormatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]

@@ -1,6 +1,6 @@
 //
 //  DayGoalHeader.swift
-//  Dayflow
+//  DayLedger
 //
 //  Top-of-right-rail target progress header for the timeline summary.
 //
@@ -30,7 +30,7 @@ struct DayGoalHeader: View {
   let onSetGoals: () -> Void
 
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
 
   @State private var hasInitializedDisplayedProgress = false
   @State private var isAppActive = NSApplication.shared.isActive
@@ -114,9 +114,9 @@ struct DayGoalHeader: View {
     case .active:
       return String(localized: "Tracking progress from your focus and distraction categories.")
     case .pausedTimed, .pausedIndefinite:
-      return String(localized: "Dayflow is paused. Resume to continue tracking your progress.")
+      return String(localized: "DayLedger is paused. Resume to continue tracking your progress.")
     case .stopped:
-      return String(localized: "Start Dayflow to continue tracking your progress.")
+      return String(localized: "Start DayLedger to continue tracking your progress.")
     }
   }
 
@@ -354,7 +354,7 @@ struct DayGoalHeader: View {
             .strokeBorder(theme.primaryButtonBorder, lineWidth: 1)
         )
     }
-    .buttonStyle(DayflowPressScaleButtonStyle(pressedScale: 0.97))
+    .buttonStyle(DayLedgerPressScaleButtonStyle(pressedScale: 0.97))
     .hoverScaleEffect(scale: 1.02)
     .pointingHandCursorOnHover(reassertOnPressEnd: true)
     .accessibilityLabel("Set goals")
@@ -597,7 +597,7 @@ struct DayGoalHeader: View {
 }
 
 private struct GoalMetricSummaryText: View {
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
   @Environment(\.stylePreviewAfter) private var stylePreviewAfter
 
   let value: String
@@ -637,7 +637,7 @@ private struct GoalMetricSummaryText: View {
 }
 
 private struct FocusTargetProgressBar: View {
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
 
   let categories: [TargetCategoryProgress]
   let targetDuration: TimeInterval
@@ -751,7 +751,7 @@ private struct DistractionLossSnapshot: Equatable {
 }
 
 private struct DistractionLimitBar: View {
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
 
   let usedRatio: Double
   let color: Color
@@ -851,7 +851,7 @@ private struct GoalTrackerImpactShake: GeometryEffect {
 }
 
 private struct InactiveGoalTrack: View {
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
 
   let width: CGFloat
   let height: CGFloat
@@ -875,7 +875,7 @@ private struct InactiveGoalTrack: View {
 }
 
 private struct TargetLegendItem: View {
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
 
   let category: TargetCategoryProgress
 
@@ -900,7 +900,7 @@ private struct TargetIconBubble: View {
     case distraction
   }
 
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
   @Environment(\.stylePreviewAfter) private var stylePreviewAfter
 
   let kind: Kind

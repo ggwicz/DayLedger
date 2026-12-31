@@ -1,6 +1,6 @@
 //
 //  DocketMenus.swift
-//  Dayflow
+//  DayLedger
 //
 //  The gear menu (which agent, and whether to paste or run the prompt) and the folder
 //  menu (where the agent works). The page draws them above everything, at the position
@@ -84,7 +84,7 @@ private struct DocketGearMenu: View {
           Text("Paste the prompt")
         } note: {
           note(
-            "Dayflow will open the app to your selected provider and paste the prompt to the corresponding project."
+            "DayLedger will open the app to your selected provider and paste the prompt to the corresponding project."
           )
         }
         option(isOn: store.docketHandoffMethod == .run) {
@@ -93,7 +93,7 @@ private struct DocketGearMenu: View {
           Text("Run the prompt")
         } note: {
           note(
-            "Dayflow will automatically run the prompt in the app of your selected provider.")
+            "DayLedger will automatically run the prompt in the app of your selected provider.")
         }
       }
       // For trying the paste transitions side by side.

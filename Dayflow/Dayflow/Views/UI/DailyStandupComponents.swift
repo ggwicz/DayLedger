@@ -6,7 +6,7 @@ import UserNotifications
 struct DailyCopyPressButtonStyle: ButtonStyle {
   func makeBody(configuration: Configuration) -> some View {
     configuration.label
-      .dayflowPressScale(
+      .dayLedgerPressScale(
         configuration.isPressed,
         pressedScale: 0.97,
         animation: .easeOut(duration: 0.14)
@@ -15,7 +15,7 @@ struct DailyCopyPressButtonStyle: ButtonStyle {
 }
 
 struct DailyBulletCard: View {
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
   @Environment(\.stylePreviewAfter) private var stylePreviewAfter
 
   enum SeamMode {
@@ -310,7 +310,7 @@ struct DailyBulletCard: View {
 }
 
 struct DailyDragHandleIcon: View {
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
 
   let scale: CGFloat
 
@@ -332,7 +332,7 @@ struct DailyDragHandleIcon: View {
 }
 
 struct DailyBlockersSection: View {
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
   @Environment(\.stylePreviewAfter) private var stylePreviewAfter
 
   let scale: CGFloat

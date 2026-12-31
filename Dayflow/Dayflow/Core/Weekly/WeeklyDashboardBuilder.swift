@@ -231,7 +231,7 @@ enum WeeklyDashboardBuilder {
       ("codex", "Codex"),
       ("cursor", "Cursor"),
       ("xcode", "Xcode"),
-      ("dayflow", "Dayflow"),
+      ("dayledger", "DayLedger"),
       ("figma", "Figma"),
       ("slack", "Slack"),
       ("zoom", "Zoom"),
@@ -286,7 +286,7 @@ enum WeeklyDashboardBuilder {
   private static func fallbackAppName(from text: String) -> String {
     let lowercased = text.lowercased()
     let candidates = [
-      "ChatGPT", "Claude", "Codex", "Cursor", "Xcode", "Dayflow", "Figma", "Slack", "Zoom",
+      "ChatGPT", "Claude", "Codex", "Cursor", "Xcode", "DayLedger", "Figma", "Slack", "Zoom",
       "YouTube", "Reddit", "Substack", "Notion", "Linear", "GitHub", "Safari", "Chrome",
       "Calendar", "Mail", "Messages",
     ]
@@ -301,7 +301,7 @@ enum WeeklyDashboardBuilder {
       ("codex", "111111"),
       ("cursor", "111111"),
       ("xcode", "4085FD"),
-      ("dayflow", "FF7A2F"),
+      ("dayledger", "FF7A2F"),
       ("figma", "FF7262"),
       ("slack", "36C5F0"),
       ("zoom", "4085FD"),

@@ -67,7 +67,7 @@ enum ScreenshotConfig {
 /// CPU use and file size; on in debug builds.
 enum AccessibilityCaptureConfig {
   /// Overrides the default when set:
-  /// `defaults write teleportlabs.com.Dayflow accessibilityCaptureEnabled -bool YES`
+  /// `defaults write com.ggwicz.DayLedger accessibilityCaptureEnabled -bool YES`
   static let enabledKey = "accessibilityCaptureEnabled"
 
   /// Logs are deleted once the screenshots from the same time are gone, and

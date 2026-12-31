@@ -1,6 +1,6 @@
 //
 //  StylePreview.swift
-//  Dayflow
+//  DayLedger
 //
 //  The refreshed styling shipped as the only mode; `showAfter` is now a
 //  constant so the many views branching on `\.stylePreviewAfter` (or

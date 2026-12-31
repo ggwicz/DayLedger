@@ -62,7 +62,7 @@ extension DailyView {
       dailyProviderPicker(scale: scale)
         .padding(16)
         .frame(width: 312)
-        .resolveDayflowTheme()
+        .resolveDayLedgerTheme()
     }
   }
   func dailyProviderPicker(scale: CGFloat) -> some View {

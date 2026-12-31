@@ -1,6 +1,6 @@
 //
 //  SetupContinueButton.swift
-//  Dayflow
+//  DayLedger
 //
 //  Continue button for setup flow with exact Figma styling
 //
@@ -12,7 +12,7 @@ struct SetupContinueButton: View {
   let isEnabled: Bool
   let action: () -> Void
 
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
   @State private var isPressed = false
   @State private var isHovered = false
 

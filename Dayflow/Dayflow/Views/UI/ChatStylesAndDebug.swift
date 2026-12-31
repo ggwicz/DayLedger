@@ -7,7 +7,7 @@ struct PressScaleButtonStyle: ButtonStyle {
 
   func makeBody(configuration: Configuration) -> some View {
     configuration.label
-      .dayflowPressScale(
+      .dayLedgerPressScale(
         configuration.isPressed,
         enabled: isEnabled,
         pressedScale: 0.97,
@@ -18,7 +18,7 @@ struct PressScaleButtonStyle: ButtonStyle {
 }
 
 struct ProviderTogglePill: View {
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
 
   let title: String
   let isSelected: Bool
@@ -65,7 +65,7 @@ struct ProviderTogglePill: View {
 // MARK: - Debug Log Entry
 
 struct DebugLogEntry: View {
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
 
   let entry: ChatDebugEntry
 
@@ -159,7 +159,7 @@ struct ChatFlowLayout: Layout {
 // MARK: - Thinking Indicator
 
 struct ThinkingIndicator: View {
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
 
   @State var dotScale: [CGFloat] = [1, 1, 1]
 

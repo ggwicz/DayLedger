@@ -1,6 +1,6 @@
 //
 //  ClaudeInstaller.swift
-//  Dayflow
+//  DayLedger
 //
 //  Installs Claude Code for the user during onboarding, so they don't have to leave for
 //  Terminal. It runs Anthropic's own installer script, the same one their docs tell people to
@@ -60,7 +60,7 @@ final class ClaudeInstaller: ObservableObject {
     }
 
     let scriptFile = FileManager.default.temporaryDirectory
-      .appendingPathComponent("dayflow-claude-install-\(UUID().uuidString).sh")
+      .appendingPathComponent("dayledger-claude-install-\(UUID().uuidString).sh")
     do {
       try script.write(to: scriptFile)
     } catch {

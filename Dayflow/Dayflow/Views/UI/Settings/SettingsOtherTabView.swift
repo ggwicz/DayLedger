@@ -4,7 +4,7 @@ struct SettingsOtherTabView: View {
   @ObservedObject var viewModel: OtherSettingsViewModel
   @ObservedObject var launchAtLoginManager: LaunchAtLoginManager
   @ObservedObject private var dailyBrief = DailyBriefStore.shared
-  @AppStorage(DayflowAppearance.storageKey) private var appearance: DayflowAppearance = .system
+  @AppStorage(DayLedgerAppearance.storageKey) private var appearance: DayLedgerAppearance = .system
   @FocusState private var isOutputLanguageFocused: Bool
   @State private var appLanguage = AppLanguagePreferences.selection()
 
@@ -26,7 +26,7 @@ struct SettingsOtherTabView: View {
           label: String(localized: "App language"),
           subtitle: String(
             localized:
-              "Choose a language for Dayflow only. Quit and reopen the app to apply a change.")
+              "Choose a language for DayLedger only. Quit and reopen the app to apply a change.")
         ) {
           Picker("App language", selection: $appLanguage) {
             ForEach(AppLanguage.allCases) { language in
@@ -46,7 +46,7 @@ struct SettingsOtherTabView: View {
           subtitle: String(localized: "Follow the system setting or pick light or dark.")
         ) {
           Picker("", selection: $appearance) {
-            ForEach(DayflowAppearance.allCases) { option in
+            ForEach(DayLedgerAppearance.allCases) { option in
               Text(option.title).tag(option)
             }
           }
@@ -56,7 +56,7 @@ struct SettingsOtherTabView: View {
         }
 
         SettingsRow(
-          label: String(localized: "Launch Dayflow at login"),
+          label: String(localized: "Launch DayLedger at login"),
           subtitle:
             String(
               localized:
@@ -73,7 +73,7 @@ struct SettingsOtherTabView: View {
 
         SettingsRow(
           label: String(localized: "Pause lengths"),
-          subtitle: String(localized: "The three timed options shown when you pause Dayflow.")
+          subtitle: String(localized: "The three timed options shown when you pause DayLedger.")
         ) {
           HStack(spacing: 6) {
             ForEach(viewModel.pausePresetMinutes.indices, id: \.self) { index in
@@ -91,7 +91,7 @@ struct SettingsOtherTabView: View {
 
         SettingsRow(
           label: String(localized: "Show Dock icon"),
-          subtitle: String(localized: "When off, Dayflow runs as a menu bar-only app.")
+          subtitle: String(localized: "When off, DayLedger runs as a menu bar-only app.")
         ) {
           SettingsToggle(isOn: $viewModel.showDockIcon)
         }
@@ -108,7 +108,7 @@ struct SettingsOtherTabView: View {
           subtitle:
             String(
               localized:
-                "When off, Dayflow won't automatically open goal setup or yesterday's review after 4am."
+                "When off, DayLedger won't automatically open goal setup or yesterday's review after 4am."
             )
         ) {
           SettingsToggle(isOn: $viewModel.showDailyGoalPopups)

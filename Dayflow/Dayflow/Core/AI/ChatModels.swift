@@ -1,6 +1,6 @@
 //
 //  ChatModels.swift
-//  Dayflow
+//  DayLedger
 //
 //  Value types shared between ChatService and the chat UI.
 //

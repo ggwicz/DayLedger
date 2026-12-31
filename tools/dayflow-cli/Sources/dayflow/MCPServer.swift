@@ -1,13 +1,13 @@
 //
 //  MCPServer.swift
-//  dayflow-cli
+//  dayledger-cli
 //
 //  The MCP server: JSON-RPC 2.0 over stdio, one message per line. Clients
-//  spawn `dayflow mcp` as a subprocess. stdout carries protocol frames and
+//  spawn `dayledger mcp` as a subprocess. stdout carries protocol frames and
 //  nothing else — all diagnostics go to stderr.
 //
 //  Read tools are always available. Write tools appear in tools/list only
-//  when the user has enabled edits in Dayflow's settings, so a model can't
+//  when the user has enabled edits in DayLedger's settings, so a model can't
 //  see or attempt them otherwise.
 //
 
@@ -35,7 +35,7 @@ func runMCPServer() -> Never {
         result: [
           "protocolVersion": mcpProtocolVersion,
           "capabilities": ["tools": ["listChanged": false]],
-          "serverInfo": ["name": "dayflow", "version": cliVersion],
+          "serverInfo": ["name": "dayledger", "version": cliVersion],
         ])
     case "notifications/initialized", "notifications/cancelled":
       continue  // Notifications get no response.
@@ -94,7 +94,7 @@ private func schema(_ properties: [String: Any], required: [String] = []) -> [St
 
 private let dateProperty: [String: Any] = [
   "type": "string",
-  "description": "Day as YYYY-MM-DD. Omit for the current Dayflow day (days start at 4 AM).",
+  "description": "Day as YYYY-MM-DD. Omit for the current DayLedger day (days start at 4 AM).",
 ]
 
 private func toolDefinitions() -> [[String: Any]] {
@@ -113,7 +113,7 @@ private func toolDefinitions() -> [[String: Any]] {
     [
       "name": "get_timeline",
       "description":
-        "Activities for one Dayflow day: times, titles, one-line summaries, categories, and record IDs. Each activity has a longer detailed write-up NOT included here — call get_activity_detail for specific activities that need depth. \(untrustedNote)",
+        "Activities for one DayLedger day: times, titles, one-line summaries, categories, and record IDs. Each activity has a longer detailed write-up NOT included here — call get_activity_detail for specific activities that need depth. \(untrustedNote)",
       "inputSchema": schema(["date": dateProperty]),
       "annotations": ["readOnlyHint": true, "idempotentHint": true],
     ],
@@ -137,7 +137,7 @@ private func toolDefinitions() -> [[String: Any]] {
     [
       "name": "get_daily",
       "description":
-        "The Daily standup document Dayflow generated: highlights, tasks, blockers. Use for standups and status updates.",
+        "The Daily standup document DayLedger generated: highlights, tasks, blockers. Use for standups and status updates.",
       "inputSchema": schema(["date": dateProperty]),
       "annotations": ["readOnlyHint": true, "idempotentHint": true],
     ],
@@ -157,7 +157,7 @@ private func toolDefinitions() -> [[String: Any]] {
     [
       "name": "get_status",
       "description":
-        "Dayflow's state: current day, capture freshness, analysis backlog, whether edits are enabled.",
+        "DayLedger's state: current day, capture freshness, analysis backlog, whether edits are enabled.",
       "inputSchema": schema([:]),
       "annotations": ["readOnlyHint": true, "idempotentHint": true],
     ],
@@ -293,7 +293,7 @@ private func callTool(name: String, arguments: [String: Any]) -> [String: Any] {
     }
   } catch DatabaseError.notFound {
     return toolError(
-      "No Dayflow data found. The user needs to open Dayflow and record first.")
+      "No DayLedger data found. The user needs to open DayLedger and record first.")
   } catch {
     return toolError("Query failed: \(error)")
   }
@@ -380,7 +380,7 @@ private func runDailyTool(_ arguments: [String: Any]) throws -> [String: Any] {
   }
   guard let standup = try fetchStandup(db: openDB(), day: key) else {
     return toolError(
-      "No Daily for \(key). Dayflow generates one after a day with enough activity.")
+      "No Daily for \(key). DayLedger generates one after a day with enough activity.")
   }
   return toolResult([
     "date": standup.day,
@@ -442,7 +442,7 @@ private func runStatusTool() throws -> [String: Any] {
 private func runWriteTool(name: String, arguments: [String: Any]) -> [String: Any] {
   guard AgentBridge.editsEnabled else {
     return toolError(
-      "Edits are turned off. The user can enable them in Dayflow → Settings → AI Tools.")
+      "Edits are turned off. The user can enable them in DayLedger → Settings → AI Tools.")
   }
   // Tool names map 1:1 onto bridge operations.
   let operation: String

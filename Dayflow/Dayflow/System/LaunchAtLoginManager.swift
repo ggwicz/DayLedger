@@ -12,7 +12,7 @@ final class LaunchAtLoginManager: ObservableObject {
   /// turn it back on after someone switches it off.
   private static let defaultAppliedKey = "launchAtLoginDefaultApplied"
 
-  private let logger = Logger(subsystem: "com.dayflow.app", category: "launch_at_login")
+  private let logger = Logger(subsystem: "com.ggwicz.dayledger.app", category: "launch_at_login")
 
   private init() {
     // Don't block init - refresh asynchronously
@@ -34,7 +34,7 @@ final class LaunchAtLoginManager: ObservableObject {
     }
   }
 
-  /// Re-sync with System Settings, e.g. if the user adds/removes Dayflow manually.
+  /// Re-sync with System Settings, e.g. if the user adds/removes DayLedger manually.
   /// This is the synchronous version for use in setEnabled() after user action.
   func refreshStatus() {
     apply(status: SMAppService.mainApp.status)
@@ -80,7 +80,7 @@ final class LaunchAtLoginManager: ObservableObject {
   }
 
   /// Turns launch at login on once per install, without asking. If someone already switched
-  /// Dayflow off in System Settings (requires_approval), we leave it off.
+  /// DayLedger off in System Settings (requires_approval), we leave it off.
   func enableByDefaultIfNeeded() {
     let defaults = UserDefaults.standard
     guard !defaults.bool(forKey: Self.defaultAppliedKey) else { return }

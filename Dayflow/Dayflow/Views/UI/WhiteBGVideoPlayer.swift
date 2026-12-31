@@ -1,6 +1,6 @@
 //
 //  WhiteBGVideoPlayer.swift
-//  Dayflow
+//  DayLedger
 //
 //  SwiftUI wrapper for AVPlayerView with a white background to avoid
 //  default black letterboxing.

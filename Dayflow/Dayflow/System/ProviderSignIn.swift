@@ -1,8 +1,8 @@
 //
 //  ProviderSignIn.swift
-//  Dayflow
+//  DayLedger
 //
-//  Signs the user back in to Claude or ChatGPT from inside Dayflow. It runs the tool's own
+//  Signs the user back in to Claude or ChatGPT from inside DayLedger. It runs the tool's own
 //  login command in the background, which opens the browser, then checks that the sign-in
 //  worked and retries the batches that were waiting.
 //
@@ -21,7 +21,7 @@ final class ProviderSignIn: ObservableObject {
 
   @Published private(set) var state: State = .idle
 
-  /// True when the last attempt failed because Dayflow couldn't find the provider's
+  /// True when the last attempt failed because DayLedger couldn't find the provider's
   /// command-line tool on this Mac, so trying again or using Terminal won't help.
   @Published private(set) var toolIsMissing = false
 
@@ -97,7 +97,7 @@ final class ProviderSignIn: ObservableObject {
         return
       }
       if processEnded, process.terminationStatus == 127 {
-        // The shell's "command not found": the tool isn't installed where Dayflow can run it.
+        // The shell's "command not found": the tool isn't installed where DayLedger can run it.
         toolIsMissing = true
         finish(provider, succeeded: false)
         return

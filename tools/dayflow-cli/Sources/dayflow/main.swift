@@ -1,12 +1,12 @@
 //
 //  main.swift
-//  dayflow-cli
+//  dayledger-cli
 //
-//  Command dispatch. Reads work with Dayflow closed; they go straight to the
+//  Command dispatch. Reads work with DayLedger closed; they go straight to the
 //  database. Write commands arrive in a later phase and will require the app.
 //
 //  Exit codes: 0 success · 1 unexpected · 2 bad arguments · 3 not found ·
-//  5 no Dayflow data. (4 and 6 are reserved for the write phase.)
+//  5 no DayLedger data. (4 and 6 are reserved for the write phase.)
 //
 
 import Foundation
@@ -48,15 +48,15 @@ func openDatabase() -> (Database, String) {
   do {
     return (try Database(path: path), path)
   } catch DatabaseError.notFound {
-    let message = "No Dayflow data found. Open Dayflow and let it record for a bit."
+    let message = "No DayLedger data found. Open DayLedger and let it record for a bit."
     wantsJSON ? failJSON("no_data", message, exitCode: 5) : fail(message, code: 5)
   } catch {
-    let message = "Could not open Dayflow's database: \(error)"
+    let message = "Could not open DayLedger's database: \(error)"
     wantsJSON ? failJSON("database_error", message, exitCode: 1) : fail(message, code: 1)
   }
 }
 
-/// Resolve an optional YYYY-MM-DD argument to a Dayflow day, defaulting to now.
+/// Resolve an optional YYYY-MM-DD argument to a DayLedger day, defaulting to now.
 func resolveDay(_ key: String?) -> DayWindow {
   guard let key else { return dayWindow(containing: Date()) }
   guard let window = dayWindow(forKey: key) else {
@@ -200,7 +200,7 @@ func renderRangeAggregate(
 
 func runCard(idText: String?) {
   guard let idText, let recordId = Int(idText) else {
-    fail("Usage: dayflow card <record-id>   (IDs come from `dayflow timeline`)", code: 2)
+    fail("Usage: dayledger card <record-id>   (IDs come from `dayledger timeline`)", code: 2)
   }
   let (db, _) = openDatabase()
   do {
@@ -231,7 +231,7 @@ func runDaily(dayKey: String?) {
   let (db, _) = openDatabase()
   do {
     guard let standup = try fetchStandup(db: db, day: key) else {
-      let message = "No Daily for \(key). Dayflow generates one after a day with enough activity."
+      let message = "No Daily for \(key). DayLedger generates one after a day with enough activity."
       wantsJSON ? failJSON("not_found", message, exitCode: 3) : fail(message, code: 3)
     }
     if wantsJSON {
@@ -324,7 +324,7 @@ func runCategories() {
 
 func runSearch(text: String?) {
   guard let text, !text.isEmpty else {
-    fail("Usage: dayflow search <text>", code: 2)
+    fail("Usage: dayledger search <text>", code: 2)
   }
   let (db, _) = openDatabase()
   do {
@@ -381,7 +381,7 @@ func runStatus() {
           minutes < 2
           ? "last capture just now" : "last capture \(formatDuration(minutes: minutes)) ago"
       }
-      print("  Dayflow · \(captureLine)")
+      print("  DayLedger · \(captureLine)")
       print("  Today: \(status.today) (day starts 4:00 AM, \(TimeZone.current.identifier))")
       if status.pendingBatches > 0 {
         print(
@@ -397,12 +397,12 @@ func runStatus() {
 
 func runLink(remove: Bool) {
   let binaryPath = URL(fileURLWithPath: CommandLine.arguments[0]).resolvingSymlinksInPath().path
-  let linkPath = "/usr/local/bin/dayflow"
+  let linkPath = "/usr/local/bin/dayledger"
   let fileManager = FileManager.default
 
   if remove {
     guard (try? fileManager.destinationOfSymbolicLink(atPath: linkPath)) != nil else {
-      fail("Nothing to remove — \(linkPath) is not a dayflow link.", code: 3)
+      fail("Nothing to remove — \(linkPath) is not a dayledger link.", code: 3)
     }
     do {
       try fileManager.removeItem(atPath: linkPath)
@@ -413,7 +413,7 @@ func runLink(remove: Bool) {
     return
   }
 
-  print("This links `dayflow` into /usr/local/bin so you can run it from anywhere:")
+  print("This links `dayledger` into /usr/local/bin so you can run it from anywhere:")
   print("")
   print("  \(linkPath) → \(binaryPath)")
   print("")
@@ -424,7 +424,7 @@ func runLink(remove: Bool) {
       try fileManager.removeItem(atPath: linkPath)
     }
     try fileManager.createSymbolicLink(atPath: linkPath, withDestinationPath: binaryPath)
-    print("✓ Linked. Try: dayflow timeline")
+    print("✓ Linked. Try: dayledger timeline")
   } catch {
     fail(
       "Could not write to /usr/local/bin (\(error.localizedDescription)). "
@@ -435,12 +435,12 @@ func runLink(remove: Bool) {
 }
 
 let helpText = """
-  dayflow — your Dayflow timeline, in the terminal
+  dayledger — your DayLedger timeline, in the terminal
 
   Usage
-    dayflow <command> [arguments] [--json]
+    dayledger <command> [arguments] [--json]
 
-  Reading (works even when Dayflow is closed)
+  Reading (works even when DayLedger is closed)
     status                     Recording state and today's date
     timeline [YYYY-MM-DD]      A day's activities (aliases: today, yesterday)
       --summary                Include one-line descriptions
@@ -453,7 +453,7 @@ let helpText = """
     categories                 Category names and colors
     search <text>              Find activities by title or summary
 
-  Editing (needs Dayflow running, with edits enabled in Settings → AI Tools)
+  Editing (needs DayLedger running, with edits enabled in Settings → AI Tools)
     timeline update <id> --title <text> | --category <name>
     timeline delete <id>       Asks first; also removes its observations
     categories add <name> [--color <hex>]
@@ -465,7 +465,7 @@ let helpText = """
              [--focus-category <name>]... [--distraction-category <name>]...
 
   Setup
-    link                       Add `dayflow` to /usr/local/bin
+    link                       Add `dayledger` to /usr/local/bin
     unlink                     Remove it
     mcp                        Run the MCP server (stdio)
 
@@ -505,7 +505,7 @@ case "categories":
   }
 case "goal":
   guard positional.count > 1, positional[1] == "set" else {
-    fail("Usage: dayflow goal set [YYYY-MM-DD] --focus-minutes <n> ...", code: 2)
+    fail("Usage: dayledger goal set [YYYY-MM-DD] --focus-minutes <n> ...", code: 2)
   }
   runGoalSet(dayKey: positional.count > 2 ? positional[2] : nil)
 case "search":
@@ -517,5 +517,5 @@ case "unlink":
 case "mcp":
   runMCPServer()
 case let command?:
-  fail("Unknown command \"\(command)\". Run `dayflow help`.", code: 2)
+  fail("Unknown command \"\(command)\". Run `dayledger help`.", code: 2)
 }

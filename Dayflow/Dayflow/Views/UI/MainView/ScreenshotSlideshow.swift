@@ -367,13 +367,13 @@ private final class ScreenshotFilmstripGenerator {
 
   private let queue: OperationQueue = {
     let q = OperationQueue()
-    q.name = "com.dayflow.screenshotfilmstrip"
+    q.name = "com.ggwicz.dayledger.screenshotfilmstrip"
     q.maxConcurrentOperationCount = 1
     q.qualityOfService = .userInitiated
     return q
   }()
 
-  private let syncQueue = DispatchQueue(label: "com.dayflow.screenshotfilmstrip.sync")
+  private let syncQueue = DispatchQueue(label: "com.ggwicz.dayledger.screenshotfilmstrip.sync")
   private var cache: [String: [NSImage]] = [:]
   private var inflight: [String: [([NSImage]) -> Void]] = [:]
 

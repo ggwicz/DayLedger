@@ -1,6 +1,6 @@
 //
 //  DocketStyle.swift
-//  Dayflow
+//  DayLedger
 //
 //  Shared pieces for the "Take these off your plate" docket: the page-wide UI state
 //  (prompt open, which menu or pop-up is showing), the prototype's easing curves,

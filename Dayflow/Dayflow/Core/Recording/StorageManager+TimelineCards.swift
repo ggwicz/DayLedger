@@ -234,7 +234,7 @@ extension StorageManager {
 
   // MARK: - Onboarding Card
 
-  /// Creates a dummy "Installed Dayflow!" card when onboarding completes.
+  /// Creates a dummy "Installed DayLedger!" card when onboarding completes.
   /// This gives users an immediate example of what cards look like.
   func createOnboardingCard() {
     let now = Date()
@@ -289,7 +289,7 @@ extension StorageManager {
           startTs,
           endTs,
           dayString,
-          "Installed Dayflow!",
+          "Installed DayLedger!",
           summary,
           category,
           "Setup",
@@ -306,34 +306,34 @@ extension StorageManager {
     switch selectedProvider {
     case .gemini:
       return
-        "You successfully installed Dayflow and configured it with Gemini AI. Come back in 30 minutes to see your first real activity card! ✨ (This is a sample card, so you can see what your timeline will look like.)"
+        "You successfully installed DayLedger and configured it with Gemini AI. Come back in 30 minutes to see your first real activity card! ✨ (This is a sample card, so you can see what your timeline will look like.)"
 
     case .chatGPT:
       return
-        "You successfully installed Dayflow with ChatGPT. Come back in 30 minutes to see your first real activity card! ✨ (This is a sample card, so you can see what your timeline will look like.)"
+        "You successfully installed DayLedger with ChatGPT. Come back in 30 minutes to see your first real activity card! ✨ (This is a sample card, so you can see what your timeline will look like.)"
 
     case .claude:
       return
-        "You successfully installed Dayflow with Claude. Come back in 30 minutes to see your first real activity card! ✨ (This is a sample card, so you can see what your timeline will look like.)"
+        "You successfully installed DayLedger with Claude. Come back in 30 minutes to see your first real activity card! ✨ (This is a sample card, so you can see what your timeline will look like.)"
 
     case .local:
       // Check which local engine they picked
       let localEngine = UserDefaults.standard.string(forKey: "llmLocalEngine") ?? "ollama"
       if localEngine == "lmstudio" {
         return
-          "You successfully installed Dayflow with LM Studio, and your data stays 100% on your device. Come back in 30 minutes to see your first real activity card! ✨ (This is a sample card, so you can see what your timeline will look like.)"
+          "You successfully installed DayLedger with LM Studio, and your data stays 100% on your device. Come back in 30 minutes to see your first real activity card! ✨ (This is a sample card, so you can see what your timeline will look like.)"
       } else {
         return
-          "You successfully installed Dayflow with Ollama, and your data stays 100% on your device. Come back in 30 minutes to see your first real activity card! ✨ (This is a sample card, so you can see what your timeline will look like.)"
+          "You successfully installed DayLedger with Ollama, and your data stays 100% on your device. Come back in 30 minutes to see your first real activity card! ✨ (This is a sample card, so you can see what your timeline will look like.)"
       }
 
     case .openAICompatible:
       return
-        "You successfully installed Dayflow with your OpenAI-compatible provider. Come back in 30 minutes to see your first real activity card! ✨ (This is a sample card, so you can see what your timeline will look like.)"
+        "You successfully installed DayLedger with your OpenAI-compatible provider. Come back in 30 minutes to see your first real activity card! ✨ (This is a sample card, so you can see what your timeline will look like.)"
 
     case nil:
       return
-        "You successfully installed Dayflow. Come back in 30 minutes to see your first real activity card! ✨ (This is a sample card, so you can see what your timeline will look like.)"
+        "You successfully installed DayLedger. Come back in 30 minutes to see your first real activity card! ✨ (This is a sample card, so you can see what your timeline will look like.)"
     }
   }
 

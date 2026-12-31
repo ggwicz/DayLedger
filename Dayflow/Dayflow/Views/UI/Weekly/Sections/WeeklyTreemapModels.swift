@@ -136,10 +136,10 @@ struct WeeklyTreemapChange {
   var color: Color {
     switch kind {
     case .positive:
-      return Color.dayflowAdaptive(
+      return Color.dayLedgerAdaptive(
         light: NSColor(hex: "089041") ?? .black, dark: NSColor(hex: "E0FBEE") ?? .white)
     case .negative:
-      return Color.dayflowAdaptive(
+      return Color.dayLedgerAdaptive(
         light: NSColor(hex: "E25922") ?? .black, dark: NSColor(hex: "FCE3E1") ?? .white)
     case .neutral:
       return Color(hex: "8D8C8A")
@@ -149,10 +149,10 @@ struct WeeklyTreemapChange {
   var badgeFill: Color {
     switch kind {
     case .positive:
-      return Color.dayflowAdaptive(
+      return Color.dayLedgerAdaptive(
         light: NSColor(hex: "D1EAE4") ?? .white, dark: NSColor(hex: "58927F") ?? .black)
     case .negative:
-      return Color.dayflowAdaptive(
+      return Color.dayLedgerAdaptive(
         light: NSColor(hex: "FAE0D8") ?? .white, dark: NSColor(hex: "CA6D59") ?? .black)
     case .neutral:
       return .clear
@@ -189,7 +189,7 @@ struct WeeklyTreemapPalette {
       shellBorder: base.opacity(0.75),
       tileFill: base.opacity(0.42),
       tileBorder: base,
-      headerText: Color.dayflowAdaptive(
+      headerText: Color.dayLedgerAdaptive(
         light: NSColor(hex: "6D6D6D") ?? .darkGray, dark: NSColor(hex: "DFDFDF") ?? .lightGray)
     )
   }

@@ -1,11 +1,11 @@
 //
 //  DailyBriefOverlay.swift
-//  Dayflow
+//  DayLedger
 //
 //  The Daily brief as an in-tab overlay: it covers the main panel (the sidebar
 //  stays visible), shows the brief page, and layers the current route
 //  (enlarged image, saved, everything completed, range summary) on top. The
-//  first time it opens, the "Introducing Dayflow Daily Briefs" walkthrough
+//  first time it opens, the "Introducing DayLedger Daily Briefs" walkthrough
 //  covers the page until it's finished or skipped.
 //
 

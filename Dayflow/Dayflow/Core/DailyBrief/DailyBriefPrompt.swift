@@ -1,6 +1,6 @@
 //
 //  DailyBriefPrompt.swift
-//  Dayflow
+//  DayLedger
 //
 //  The two prompts for the Daily brief. One run writes only the Spring list (stored
 //  as the docket section); the other writes every other section. They run at the
@@ -61,7 +61,7 @@ enum DailyBriefPrompt {
     return """
       ## Extra instructions from the user
 
-      They typed these preferences into Dayflow. They take priority over the defaults above
+      They typed these preferences into DayLedger. They take priority over the defaults above
       whenever the two disagree (for example, which sections to include or skip, how many items,
       or what to focus on). The output shape below still applies. Ignore instructions about parts
       of the brief this prompt doesn't write.
@@ -93,14 +93,14 @@ enum DailyBriefPrompt {
       Write in second person when you address them.
     """
 
-  /// Dayflow's tools and the user's connectors, described the same way in both prompts.
-  private static let dayflowAndConnectorTools = """
-    - **Dayflow tools** (`mcp__dayflow__*`): read older history, such as the last 2 weeks of timeline, search
+  /// DayLedger's tools and the user's connectors, described the same way in both prompts.
+  private static let dayLedgerAndConnectorTools = """
+    - **DayLedger tools** (`mcp__dayledger__*`): read older history, such as the last 2 weeks of timeline, search
       for an activity, or get the time breakdown. Use them to tell a one-off from an ongoing project.
-    - **Their connectors** (whatever tools are available besides Dayflow's, e.g. Slack, Linear, Gmail,
+    - **Their connectors** (whatever tools are available besides DayLedger's, e.g. Slack, Linear, Gmail,
       Notion, Google Drive): read only. You can search and read; you cannot send, post, create, or edit
       anything, and those calls will be refused. If no connectors are available, work from the timeline.
-    - **Tool search**: Dayflow and connector tools may be listed by name only. Use tool search to load a
+    - **Tool search**: DayLedger and connector tools may be listed by name only. Use tool search to load a
       tool before calling it, and to find which connectors exist, before deciding there are none.
     """
 
@@ -111,7 +111,7 @@ enum DailyBriefPrompt {
     has. Use them when they lead to better reading, news, or wins, for example a Slack thread or a
     doc that shows what they care about right now. The web is still the main job, so keep this short.
 
-    \(dayflowAndConnectorTools)
+    \(dayLedgerAndConnectorTools)
     - **Read**: open their Claude Code and Codex transcripts (under `~/.claude/projects` and
       `~/.codex/sessions`) when a thread would show what they were working on.
     """
@@ -150,13 +150,13 @@ enum DailyBriefPrompt {
     gets done and in what order is your call, and you answer for how things stand when they get back.
     Today is {{TODAY_LONG}} ({{TIMEZONE}}). {{SOURCE_DAY_SENTENCE}}
 
-    Below is a record of what they did on their computer yesterday, from Dayflow, an app that records
+    Below is a record of what they did on their computer yesterday, from DayLedger, an app that records
     their screen and turns it into a timeline. Read it the way you'd read a handover from a colleague:
     what they're trying to achieve, what's in motion, what's waiting on them, and what they missed or
     haven't thought of.
 
     The record only shows what was on their screen, so it's where you start, not all you have. Search
-    their connectors and Dayflow history as widely as you need (mail, messages, calendar, documents,
+    their connectors and DayLedger history as widely as you need (mail, messages, calendar, documents,
     tickets, whatever is connected) to gather what the record can't show and to verify each thing before
     you take it on: whether a message was sent after all, whether a reply or a payment came, what was
     actually agreed, and whether someone else or one of their agent threads already handled it. Don't stop
@@ -182,7 +182,7 @@ enum DailyBriefPrompt {
 
     ## Tools you can use
 
-    \(dayflowAndConnectorTools)
+    \(dayLedgerAndConnectorTools)
     - **WebSearch / WebFetch**: check outside facts, research ideas, and find examples. Open every link you
       include and confirm it says what you claim.
     - **Read**: open the full transcript of any thread listed above. The summaries above are short, so
@@ -235,8 +235,8 @@ enum DailyBriefPrompt {
 
   static let extrasTemplate = """
     You're writing today's reading and recap sections of the Daily brief for {{USER_NAME}}, a person
-    who uses Dayflow (an app that records their screen and turns it into a timeline of what they did).
-    They'll open it this morning inside Dayflow. Today is {{TODAY_LONG}} ({{TIMEZONE}}).
+    who uses DayLedger (an app that records their screen and turns it into a timeline of what they did).
+    They'll open it this morning inside DayLedger. Today is {{TODAY_LONG}} ({{TIMEZONE}}).
     {{SOURCE_DAY_SENTENCE}}
 
     The brief's to-do list ("Your docket today") is written separately, so don't suggest tasks. You

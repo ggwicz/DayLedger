@@ -8,7 +8,7 @@ import SwiftUI
 ///   Menu → Paused:  chips exit, pill 250→84 (bounce 0.2), content morph, status text in
 ///   Paused → Idle:  status out, pill 84→73 (bounce 0.35), content morph back
 struct PausePillView: View {
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
   @Environment(\.stylePreviewAfter) private var stylePreviewAfter
   @ObservedObject private var appState = AppState.shared
   @ObservedObject private var pauseManager = PauseManager.shared
@@ -57,10 +57,10 @@ struct PausePillView: View {
 
   private var statusText: String {
     if pauseManager.isPausedIndefinitely {
-      return String(localized: "Dayflow paused indefinitely")
+      return String(localized: "DayLedger paused indefinitely")
     }
 
-    return String(localized: "Dayflow paused for \(formattedRemaining)")
+    return String(localized: "DayLedger paused for \(formattedRemaining)")
   }
 
   private var pillLabelFont: Font {
@@ -648,7 +648,7 @@ private struct PillPlayIcon: View {
 private struct PillChipButtonStyle: ButtonStyle {
   func makeBody(configuration: Configuration) -> some View {
     configuration.label
-      .dayflowPressScale(
+      .dayLedgerPressScale(
         configuration.isPressed,
         pressedScale: 0.95,
         animation: .spring(duration: 0.15, bounce: 0)

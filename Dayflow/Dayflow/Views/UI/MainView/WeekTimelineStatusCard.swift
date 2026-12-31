@@ -4,7 +4,7 @@ import SwiftUI
 // Week view. The parent grid positions it; this view only renders the pill.
 // Colors mirror the Day view's status cards so both views flip together.
 struct WeekRecordingStatusCard: View {
-  @Environment(\.dayflowTheme) private var theme
+  @Environment(\.dayLedgerTheme) private var theme
 
   let mode: RecordingControlMode
   let width: CGFloat

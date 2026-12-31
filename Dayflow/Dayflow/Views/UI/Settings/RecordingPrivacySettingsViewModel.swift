@@ -10,7 +10,7 @@ final class RecordingPrivacySettingsViewModel: ObservableObject {
   // MARK: Browser privacy
   //
   // Every value here is a boolean, a category name or a domain the user typed
-  // in themselves. No URL Dayflow reads off a browser is ever stored.
+  // in themselves. No URL DayLedger reads off a browser is ever stored.
 
   @Published var hidePrivateWindows: Bool {
     didSet {

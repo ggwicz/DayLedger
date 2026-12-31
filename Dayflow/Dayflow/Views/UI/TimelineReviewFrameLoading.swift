@@ -36,12 +36,12 @@ final class TimelineReviewFrameLoader: @unchecked Sendable {
   private let maxPixelSize: Int
   private let decodeQueue: OperationQueue = {
     let queue = OperationQueue()
-    queue.name = "com.dayflow.timelineReview.decode"
+    queue.name = "com.ggwicz.dayledger.timelineReview.decode"
     queue.qualityOfService = .utility
     queue.maxConcurrentOperationCount = 2  // Throttled maximum concurrency to save Cores
     return queue
   }()
-  private let syncQueue = DispatchQueue(label: "com.dayflow.timelineReview.decode.sync")
+  private let syncQueue = DispatchQueue(label: "com.ggwicz.dayledger.timelineReview.decode.sync")
   private var cache: [Int: CGImage] = [:]
   private var cacheOrder: [Int] = []
   private var inflight: [Int: [(CGImage?) -> Void]] = [:]

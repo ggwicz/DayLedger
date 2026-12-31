@@ -34,7 +34,7 @@ extension CodexProvider {
 
     // The CLI needs files on disk, so decode each sampled frame to a temp JPEG.
     let imageDirectory = FileManager.default.temporaryDirectory
-      .appendingPathComponent("DayflowCodexFrames-\(UUID().uuidString)", isDirectory: true)
+      .appendingPathComponent("DayLedgerCodexFrames-\(UUID().uuidString)", isDirectory: true)
     try FileManager.default.createDirectory(at: imageDirectory, withIntermediateDirectories: true)
     defer { try? FileManager.default.removeItem(at: imageDirectory) }
 

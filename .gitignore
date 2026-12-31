@@ -1,35 +1,35 @@
 *.dmg
 *.DS_Store
 .DS_Store
-Dayflow/build*
+DayLedger/build*
 *.xcuserstate
 xcuserdata/
 LLMEvalScript.swift
-Dayflow/eval/
+DayLedger/eval/
 evals/
 build/
 build_tmp/
 build_universal/
 .agents/*.local.*
 scripts/release.env
-Dayflow/Config/LocalSecrets.xcconfig
+DayLedger/Config/LocalSecrets.xcconfig
 signed/
 
 
 # Tauri migration (WIP)
-dayflow-tauri/
+dayledger-tauri/
 
 # Internal tools
 tools/*
-!tools/dayflow-cli/
-!tools/dayflow-cli/**
+!tools/dayledger-cli/
+!tools/dayledger-cli/**
 
 # Eval frameworks
 claudeeval/
 codexeval/
 
-# Dayflow CLI SwiftPM artifacts
-tools/dayflow-cli/.build/
+# DayLedger CLI SwiftPM artifacts
+tools/dayledger-cli/.build/
 
 # Research and analysis notes (local only)
 reports/

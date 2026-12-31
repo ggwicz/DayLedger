@@ -1,6 +1,6 @@
 //
 //  LLMProviderSetupView.swift
-//  Dayflow
+//  DayLedger
 //
 //  LLM provider setup flow with step-by-step configuration
 //

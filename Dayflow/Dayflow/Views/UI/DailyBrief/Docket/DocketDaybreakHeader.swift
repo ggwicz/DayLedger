@@ -1,6 +1,6 @@
 //
 //  DocketDaybreakHeader.swift
-//  Dayflow
+//  DayLedger
 //
 //  The top of the brief page ("Daybreak · Sun"): a warm glow coming down from the top
 //  centre, a pink bloom near each top corner, the date, and "Take these off your plate".

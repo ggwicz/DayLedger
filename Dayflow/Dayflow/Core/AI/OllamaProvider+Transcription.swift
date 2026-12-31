@@ -1,6 +1,6 @@
 //
 //  OllamaProvider+Transcription.swift
-//  Dayflow
+//  DayLedger
 //
 
 import AppKit

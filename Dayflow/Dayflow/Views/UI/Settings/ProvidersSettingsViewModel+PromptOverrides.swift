@@ -1,6 +1,6 @@
 //
 //  ProvidersSettingsViewModel+PromptOverrides.swift
-//  Dayflow
+//  DayLedger
 //
 //  Load/persist/reset for the custom prompt overrides (Gemini, Ollama,
 //  ChatGPT/Claude CLI). Touches only the view model's published state.

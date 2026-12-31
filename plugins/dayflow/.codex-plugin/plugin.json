@@ -1,9 +1,9 @@
 {
-  "name": "dayflow",
+  "name": "dayledger",
   "version": "0.1.0",
-  "description": "Ask about your day. Dayflow's timeline of what you worked on, read locally from your Mac.",
+  "description": "Ask about your day. DayLedger's timeline of what you worked on, read locally from your Mac.",
   "author": {
-    "name": "Dayflow",
+    "name": "DayLedger",
     "url": "https://github.com/ggwicz/DayLedger"
   },
   "homepage": "https://github.com/ggwicz/DayLedger",
@@ -23,10 +23,10 @@
   },
   "mcpServers": "./.mcp.json",
   "interface": {
-    "displayName": "Dayflow",
-    "shortDescription": "Your day's timeline, from the Dayflow Mac app.",
-    "longDescription": "Dayflow records what you work on and turns it into a timeline. This plugin lets you ask where your time went and draft standups and weekly reviews from it. Everything is read from the Dayflow app on this Mac; nothing is uploaded by the plugin.",
-    "developerName": "Dayflow",
+    "displayName": "DayLedger",
+    "shortDescription": "Your day's timeline, from the DayLedger Mac app.",
+    "longDescription": "DayLedger records what you work on and turns it into a timeline. This plugin lets you ask where your time went and draft standups and weekly reviews from it. Everything is read from the DayLedger app on this Mac; nothing is uploaded by the plugin.",
+    "developerName": "DayLedger",
     "category": "Productivity",
     "capabilities": [
       "Read",
@@ -38,9 +38,9 @@
     "logoDark": "./assets/icon-dark.svg",
     "brandColor": "#F96E00",
     "defaultPrompt": [
-      "@Dayflow what did I work on today?",
-      "@Dayflow where did my time go this week?",
-      "@Dayflow write my standup from yesterday."
+      "@DayLedger what did I work on today?",
+      "@DayLedger where did my time go this week?",
+      "@DayLedger write my standup from yesterday."
     ]
   }
 }

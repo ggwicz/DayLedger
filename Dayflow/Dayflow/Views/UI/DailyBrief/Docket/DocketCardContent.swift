@@ -1,6 +1,6 @@
 //
 //  DocketCardContent.swift
-//  Dayflow
+//  DayLedger
 //
 //  What's inside the front card: the title and its counts (Details, Feedback, Links),
 //  the panel a count opens, and the prompt for the agent, tucked to two lines or open

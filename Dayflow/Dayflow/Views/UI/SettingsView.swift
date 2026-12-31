@@ -1,6 +1,6 @@
 //
 //  SettingsView.swift
-//  Dayflow
+//  DayLedger
 //
 //  Settings screen with onboarding-inspired styling and split layout
 //
@@ -194,7 +194,7 @@ struct SettingsView: View {
   private var sidebarFooter: some View {
     let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? ""
     return VStack(alignment: .leading, spacing: 8) {
-      Text("Dayflow v\(version)")
+      Text("DayLedger v\(version)")
         .font(.custom("Figtree", size: 11))
         .foregroundColor(SettingsStyle.meta)
     }
@@ -271,7 +271,7 @@ private struct SettingsSidebarButtonStyle: ButtonStyle {
   func makeBody(configuration: Configuration) -> some View {
     configuration.label
       .contentShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
-      .dayflowPressScale(
+      .dayLedgerPressScale(
         configuration.isPressed,
         pressedScale: 0.98,
         animation: .spring(response: 0.25, dampingFraction: 0.7)

@@ -1,6 +1,6 @@
 //
 //  OnboardingFlow.swift
-//  Dayflow
+//  DayLedger
 //
 
 import Foundation
@@ -152,7 +152,7 @@ struct OnboardingFlow: View {
     } catch {
       if presentsError {
         routingSaveErrorMessage = String(
-          localized: "Dayflow couldn't save this provider. Please try again.")
+          localized: "DayLedger couldn't save this provider. Please try again.")
       }
       return false
     }
@@ -373,7 +373,7 @@ struct CompletionView: View {
 
   var body: some View {
     VStack(spacing: 16) {
-      Image("DayflowLogoMainApp")
+      Image("DayLedgerLogoMainApp")
         .resizable()
         .renderingMode(.original)
         .scaledToFit()
@@ -386,7 +386,7 @@ struct CompletionView: View {
           .foregroundColor(.black.opacity(0.9))
 
         Text(
-          "To get useful insights, let Dayflow run in the background for an hour or two to gather enough context, then check back in."
+          "To get useful insights, let DayLedger run in the background for an hour or two to gather enough context, then check back in."
         )
         .font(.custom("Figtree", size: 15))
         .foregroundColor(.black.opacity(0.6))
@@ -394,12 +394,12 @@ struct CompletionView: View {
         .fixedSize(horizontal: false, vertical: true)
       }
 
-      DayflowSurfaceButton(
+      DayLedgerSurfaceButton(
         action: {
           onFinish()
         },
         content: {
-          Text("Launch Dayflow")
+          Text("Launch DayLedger")
             .font(.custom("Figtree", size: 16))
             .fontWeight(.semibold)
         },

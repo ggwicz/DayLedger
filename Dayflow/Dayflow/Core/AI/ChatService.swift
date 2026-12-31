@@ -1,6 +1,6 @@
 //
 //  ChatService.swift
-//  Dayflow
+//  DayLedger
 //
 //  Orchestrates chat conversations with the LLM, handling tool calls
 //  and maintaining conversation state.

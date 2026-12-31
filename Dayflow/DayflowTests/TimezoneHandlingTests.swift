@@ -1,6 +1,6 @@
 import XCTest
 
-@testable import Dayflow
+@testable import DayLedger
 
 /// Timezone and daylight saving behaviour of the timeline. Cards are shown in the zone they were
 /// recorded in, and nothing may drift when the Mac's timezone changes or clocks change.

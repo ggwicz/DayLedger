@@ -1,6 +1,6 @@
 //
 //  ChatMessage.swift
-//  Dayflow
+//  DayLedger
 //
 //  Chat message model for the Dashboard chat feature.
 //

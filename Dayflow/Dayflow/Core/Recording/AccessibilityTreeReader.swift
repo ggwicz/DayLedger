@@ -1,6 +1,6 @@
 //
 //  AccessibilityTreeReader.swift
-//  Dayflow
+//  DayLedger
 //
 //  Reads what's on screen through the macOS accessibility API and turns it
 //  into short indented text, one element per line:
@@ -98,7 +98,7 @@ final class AccessibilityTreeReader {
   private var enabledWebPIDs = Set<pid_t>()
 
   init() {
-    // Applies to every accessibility call Dayflow makes, so one hung app
+    // Applies to every accessibility call DayLedger makes, so one hung app
     // can't stall the recorder for the default 6 seconds per call.
     AXUIElementSetMessagingTimeout(systemWide, 0.5)
   }

@@ -1,6 +1,6 @@
 //
 //  FrameStore.swift
-//  Dayflow
+//  DayLedger
 //
 //  Stores captured frames as hardware-encoded HEVC segment files instead of
 //  one JPEG per capture. Each `screenshots` row points at a segment file plus
@@ -26,7 +26,7 @@ final class FrameStore: @unchecked Sendable {
   /// faster random access for thumbnails at a modest file-size cost.
   static let keyframeInterval = 30
 
-  private let writeQueue = DispatchQueue(label: "com.dayflow.framestore.write", qos: .userInitiated)
+  private let writeQueue = DispatchQueue(label: "com.ggwicz.dayledger.framestore.write", qos: .userInitiated)
   private var writer: SegmentWriter?
 
   private let readLock = NSLock()

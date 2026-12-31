@@ -1,6 +1,6 @@
 //
 //  SystemPermissionRow.swift
-//  Dayflow
+//  DayLedger
 //
 //  The permission card used by onboarding and by Settings. Onboarding owns the
 //  visual design; Settings reuses it verbatim so the two can't drift apart.
@@ -45,16 +45,16 @@ struct SystemPermissionRow: View {
   // Light values are the onboarding design, pixel for pixel. Dark variants
   // exist only so the same card stays legible on the Settings surface, which
   // follows the system appearance.
-  private let surface = Color.dayflowAdaptive(
+  private let surface = Color.dayLedgerAdaptive(
     light: NSColor.white.withAlphaComponent(0.5),
     dark: NSColor.white.withAlphaComponent(0.06))
-  private let border = Color.dayflowAdaptive(
+  private let border = Color.dayLedgerAdaptive(
     light: NSColor(red: 0.91, green: 0.867, blue: 0.835, alpha: 1),
     dark: NSColor.white.withAlphaComponent(0.12))
-  private let titleColor = Color.dayflowAdaptive(
+  private let titleColor = Color.dayLedgerAdaptive(
     light: .black,
     dark: NSColor.white.withAlphaComponent(0.92))
-  private let detailColor = Color.dayflowAdaptive(
+  private let detailColor = Color.dayLedgerAdaptive(
     light: NSColor(white: 0.357, alpha: 1),
     dark: NSColor.white.withAlphaComponent(0.6))
 
@@ -120,7 +120,7 @@ struct SystemPermissionRow: View {
   }
 }
 
-/// Watches the two permissions Dayflow needs and re-checks them twice a second
+/// Watches the two permissions DayLedger needs and re-checks them twice a second
 /// while the user is over in System Settings, so a row flips to "Granted" on
 /// its own. Also owns the Grant actions, which open the helper panel.
 @MainActor
@@ -174,7 +174,7 @@ final class SystemPermissionsMonitor: ObservableObject {
 
   func grantScreenRecording() {
     screenRecordingRequested = true
-    // Adds Dayflow to the Screen Recording list (switched off) so the user
+    // Adds DayLedger to the Screen Recording list (switched off) so the user
     // only has to flip the switch, even if they never drag the icon across.
     _ = CGRequestScreenCaptureAccess()
     if SystemPermission.screenRecording.isGranted {

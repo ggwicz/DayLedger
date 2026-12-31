@@ -23,7 +23,7 @@ struct ChatCLITestView: View {
         .fixedSize(horizontal: false, vertical: true)
 
       if usesOnboardingStyle {
-        DayflowSurfaceButton(
+        DayLedgerSurfaceButton(
           action: runTest,
           content: {
             HStack(spacing: 4) {

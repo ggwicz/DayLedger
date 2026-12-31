@@ -1,6 +1,6 @@
 //
 //  APIKeyInputView.swift
-//  Dayflow
+//  DayLedger
 //
 //  API key input component for Gemini setup
 //

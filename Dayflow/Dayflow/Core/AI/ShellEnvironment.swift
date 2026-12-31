@@ -112,7 +112,7 @@ final class ShellEnvironment: @unchecked Sendable {
   ///
   /// With a good snapshot this is `/bin/sh -c`, which only splits the command into arguments
   /// and reads no startup files, so the CLI sees `launchEnvironment` plus `overrides`.
-  /// Otherwise it is the login shell with `-l -i -c`, as Dayflow always ran commands.
+  /// Otherwise it is the login shell with `-l -i -c`, as DayLedger always ran commands.
   func makeProcess(command: String, environment overrides: [String: String] = [:]) -> Process {
     let snapshot = current()
     let process = Process()
@@ -248,8 +248,8 @@ final class ShellEnvironment: @unchecked Sendable {
     return candidates
   }
 
-  private static let startMarker = "__DAYFLOW_ENV_START__"
-  private static let endMarker = "__DAYFLOW_ENV_END__"
+  private static let startMarker = "__DAYLEDGER_ENV_START__"
+  private static let endMarker = "__DAYLEDGER_ENV_END__"
 
   /// Prints every variable as NAME=value, each ending in a NUL byte, so values that
   /// contain newlines survive.
@@ -387,7 +387,7 @@ final class ShellEnvironment: @unchecked Sendable {
     let claudeLocalEntry =
       FileManager.default.isExecutableFile(atPath: claudeLocal + "/claude") ? claudeLocal : nil
     // Claude's current installer puts `claude` in ~/.local/bin but doesn't add that folder to
-    // the shell's PATH, so a fresh install (including Dayflow's own) would look missing.
+    // the shell's PATH, so a fresh install (including DayLedger's own) would look missing.
     let userBin = FileManager.default.homeDirectoryForCurrentUser
       .appendingPathComponent(".local/bin").path
     let userBinEntry =

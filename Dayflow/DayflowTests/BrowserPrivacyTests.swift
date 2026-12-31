@@ -1,6 +1,6 @@
 import XCTest
 
-@testable import Dayflow
+@testable import DayLedger
 
 /// Marker matching and domain-to-category matching are pure string logic, so
 /// they are tested without a live browser. The marker strings come from an
