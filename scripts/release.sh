@@ -52,6 +52,8 @@ if [[ ! -f "$PLIST" ]]; then err "Info.plist not found at $PLIST"; fi
 
 PBP="$REPO_ROOT/DayLedger/DayLedger.xcodeproj/project.pbxproj"
 
+github_repository() { sed -nE 's#^.*github\.com[:/]([^/]+/[^/]+)$#\1#p' <<<"$1" | sed -E 's#\.git$##'; }
+
 get_plist() { /usr/libexec/PlistBuddy -c "Print :$1" "$PLIST" 2>/dev/null || true; }
 set_plist() {
   local key="$1"; shift
@@ -96,6 +98,14 @@ if [[ $DRY_RUN -eq 1 ]]; then
   echo "Dry run. No changes made."; exit 0
 fi
 
+ORIGIN_URL=$(git -C "$REPO_ROOT" remote get-url origin)
+OWNER_REPO=$(github_repository "$ORIGIN_URL")
+[[ -n "$OWNER_REPO" ]] || err "Unable to detect owner/repo from git remote"
+PUSH_URLS=$(git -C "$REPO_ROOT" remote get-url --push --all origin)
+while IFS= read -r PUSH_URL; do
+  [[ "$(github_repository "$PUSH_URL")" == "$OWNER_REPO" ]] || err "origin has a push address other than $OWNER_REPO; run git remote -v"
+done <<<"$PUSH_URLS"
+
 echo "[1/5] Bumping versions in project and Info.plist…"
 # First, update the Xcode project so UI reflects the correct version.
 if [[ -f "$PBP" ]]; then
@@ -126,11 +136,6 @@ else
 fi
 
 [[ -f "$REPO_ROOT/$DMG_NAME" ]] || err "DMG not found: $REPO_ROOT/$DMG_NAME"
-
-OWNER_REPO=$(git -C "$REPO_ROOT" remote get-url origin | sed -E 's#.*github.com[:/]([^/]+/[^.]+)(\.git)?#\1#')
-[[ -n "$OWNER_REPO" ]] || err "Unable to detect owner/repo from git remote"
-PUSH_REPO=$(git -C "$REPO_ROOT" remote get-url --push origin | sed -E 's#.*github.com[:/]([^/]+/[^.]+)(\.git)?#\1#')
-[[ "$PUSH_REPO" == "$OWNER_REPO" ]] || err "origin pushes to $PUSH_REPO, not $OWNER_REPO"
 
 TITLE="$APP_NAME $NEW_SHORT"
 REL_ARGS=("$TAG" "$REPO_ROOT/$DMG_NAME" --title "$TITLE" --draft)
