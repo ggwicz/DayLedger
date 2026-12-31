@@ -20,7 +20,6 @@ final class AppState: ObservableObject, AppStateManaging {  // <-- Add AppStateM
     didSet {
       defer { skipNextPersistence = false }
 
-      // Only persist after onboarding is complete
       if shouldPersist && !skipNextPersistence {
         UserDefaults.standard.set(isRecording, forKey: recordingKey)
       }
@@ -33,7 +32,6 @@ final class AppState: ObservableObject, AppStateManaging {  // <-- Add AppStateM
     self.isRecording = false
   }
 
-  /// Enable persistence after onboarding is complete
   func enablePersistence() {
     shouldPersist = true
   }

@@ -683,7 +683,6 @@ extension View {
   }
 
   /// Forces a subtree to a specific theme regardless of the system appearance.
-  /// Used by onboarding, which is designed light-only.
   func dayLedgerTheme(_ theme: DayLedgerTheme) -> some View {
     environment(\.dayLedgerTheme, theme)
       .environment(\.colorScheme, theme.isDark ? .dark : .light)

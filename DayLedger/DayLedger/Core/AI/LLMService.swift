@@ -1096,11 +1096,6 @@ final class LLMService: LLMServicing {
           TimelineFailureToastCenter.hide()
         }
 
-        let analyzedCardCount = cards.count
-        Task { @MainActor in
-          GettingStarted.handleBatchAnalyzed(cardCount: analyzedCardCount)
-        }
-
         completion(.success(ProcessedBatchResult(cards: cards, cardIds: insertedCardIds)))
 
       } catch {

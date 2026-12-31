@@ -2,8 +2,7 @@
 //  SystemPermissionRow.swift
 //  DayLedger
 //
-//  The permission card used by onboarding and by Settings. Onboarding owns the
-//  visual design; Settings reuses it verbatim so the two can't drift apart.
+//  The permission card used by the Settings tabs.
 //
 
 import AppKit
@@ -42,9 +41,6 @@ struct SystemPermissionRow: View {
 
   private let brownAccent = Color(hex: "492304")
 
-  // Light values are the onboarding design, pixel for pixel. Dark variants
-  // exist only so the same card stays legible on the Settings surface, which
-  // follows the system appearance.
   private let surface = Color.dayLedgerAdaptive(
     light: NSColor.white.withAlphaComponent(0.5),
     dark: NSColor.white.withAlphaComponent(0.06))

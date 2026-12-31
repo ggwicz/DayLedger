@@ -27,6 +27,18 @@ enum ScreenRecordingPermissionNotice {
     }
   }
 
+  static func shouldShow(
+    isGranted: Bool, isCaptureFailing: Bool, savedPreference: Bool?, isRecording: Bool
+  ) -> Bool {
+    guard !isGranted || isCaptureFailing else { return false }
+    return savedPreference != false || isRecording
+  }
+
+  /// Adds DayLedger to the Screen Recording list, which is empty on a new install.
+  static func requestAccess() {
+    _ = CGRequestScreenCaptureAccess()
+  }
+
   static func openSystemSettings() {
     guard
       let url = URL(

@@ -149,28 +149,6 @@ final class NotificationService: NSObject, ObservableObject {
     center.removeDeliveredNotifications(withIdentifiers: [Self.providerProblemIdentifier])
   }
 
-  /// One-time nudge after onboarding: the first real timeline cards are ready.
-  /// Never prompts for permission here; the welcome tour asks up front.
-  func notifyFirstCardsReady() {
-    Task {
-      let status = await authorizationStatus()
-      guard Self.canScheduleNotifications(for: status) else { return }
-
-      let content = UNMutableNotificationContent()
-      content.title = String(localized: "Your first DayLedger cards are ready")
-      content.body = String(
-        localized: "Take a look at what DayLedger picked up from your last few minutes of work.")
-      content.sound = .default
-      do {
-        try await center.add(
-          UNNotificationRequest(
-            identifier: "gettingStarted.firstCards", content: content, trigger: nil))
-      } catch {
-        print("[NotificationService] First cards notification failed: \(error)")
-      }
-    }
-  }
-
   /// Request notification permission from the user
   @discardableResult
   func requestPermission() async -> Bool {
@@ -366,15 +344,12 @@ extension NotificationService: UNUserNotificationCenterDelegate {
 
     let isDailyRecapNotification = identifier.hasPrefix("daily.")
 
-    let isGettingStartedNotification = identifier.hasPrefix("gettingStarted.")
     let isProviderProblemNotification = identifier.hasPrefix("provider.")
     let actionIdentifier = response.actionIdentifier
     let signInProvider =
       (response.notification.request.content.userInfo["sign_in_provider"]
       as? String).flatMap(LLMProviderID.init(rawValue:))
-    guard
-      isDailyRecapNotification || isGettingStartedNotification || isProviderProblemNotification
-    else {
+    guard isDailyRecapNotification || isProviderProblemNotification else {
       completionHandler()
       return
     }
@@ -395,9 +370,6 @@ extension NotificationService: UNUserNotificationCenterDelegate {
         }
         // If the main window is still opening, it picks the request up when it appears.
         ProviderProblemCenter.shared.showCardAgain()
-      } else if isGettingStartedNotification {
-        AppDelegate.pendingNotificationNavigationDestination = .timeline
-        activateAppForNotificationTap()
       } else if isDailyRecapNotification {
         AppDelegate.pendingNotificationNavigationDestination = .daily(day: day)
 
@@ -432,12 +404,6 @@ extension NotificationService: UNUserNotificationCenterDelegate {
 
     if identifier.hasPrefix("provider.") {
       completionHandler([.banner, .sound])
-      return
-    }
-
-    // Someone already looking at DayLedger sees the cards arrive; no banner needed.
-    if identifier.hasPrefix("gettingStarted.") {
-      completionHandler([])
       return
     }
 

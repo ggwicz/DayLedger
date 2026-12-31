@@ -9,8 +9,9 @@ Call `get_status` with `{}`.
 
 - If the DayLedger tools are missing or the call fails because no data was
   found, the DayLedger Mac app is not installed or has not recorded yet. Tell
-  the user to install it from https://github.com/ggwicz/DayLedger, finish its onboarding, and
-  let it record for about fifteen minutes. Stop there.
+  the user to install it from https://github.com/ggwicz/DayLedger, allow screen
+  recording, choose an AI provider in Settings, and let it record for about
+  fifteen minutes. Stop there.
 - If `last_capture_at` is more than an hour old, mention that recording looks
   paused and that they can resume it from DayLedger's menu bar icon.
 - If `pending_batches` is above zero, mention that recent time is still being

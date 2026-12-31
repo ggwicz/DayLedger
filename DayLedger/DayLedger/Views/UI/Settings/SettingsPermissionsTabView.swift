@@ -2,9 +2,7 @@
 //  SettingsPermissionsTabView.swift
 //  DayLedger
 //
-//  The macOS permissions DayLedger needs, with live state and the same
-//  grant flow onboarding uses. Most existing users finished onboarding before
-//  Accessibility was asked for, so this is where they can turn it on.
+//  The macOS permissions DayLedger needs, with live state and a grant flow.
 //
 
 import SwiftUI

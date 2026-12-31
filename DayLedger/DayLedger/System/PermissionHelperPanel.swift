@@ -12,7 +12,7 @@ import ApplicationServices
 import CoreGraphics
 import SwiftUI
 
-/// The macOS permissions onboarding walks the user through.
+/// The macOS permissions DayLedger asks for.
 enum SystemPermission: String {
   case screenRecording = "screen_recording"
   case accessibility

@@ -224,17 +224,4 @@ extension StorageManager {
       }) ?? []
   }
 
-  func countCompletedAnalysisBatches() -> Int {
-    (try? timedRead("countCompletedAnalysisBatches") { db in
-      try Int.fetchOne(
-        db,
-        sql: """
-              SELECT COUNT(*)
-              FROM analysis_batches
-              WHERE status IN ('completed', 'analyzed')
-          """
-      ) ?? 0
-    }) ?? 0
-  }
-
 }

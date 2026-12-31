@@ -306,12 +306,8 @@ extension MainView {
       timelineActivityInspector(activity: activity, geo: geo)
         .transition(.opacity.combined(with: .scale(scale: 0.98)))
     } else {
-      VStack(spacing: 0) {
-        GettingStartedChecklistCard()
-
-        daySummary(reviewPromptCount: reviewPromptCount)
-      }
-      .transition(.opacity.combined(with: .scale(scale: 0.98)))
+      daySummary(reviewPromptCount: reviewPromptCount)
+        .transition(.opacity.combined(with: .scale(scale: 0.98)))
     }
   }
 

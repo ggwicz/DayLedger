@@ -672,7 +672,6 @@ struct ColorOrganizerRoot: View {
         suffix += 1
       }
 
-      categoryStore.markOnboardingCategoriesCustomized()
       categoryStore.addCategory(name: candidate)
       let editable = categoryStore.editableCategories
       if let newlyCreated = editable.last {
@@ -701,11 +700,6 @@ struct ColorOrganizerRoot: View {
   private func saveEdits(for category: TimelineCategory) {
     let trimmedName = draftName.trimmingCharacters(in: .whitespacesAndNewlines)
     let didRename = !trimmedName.isEmpty && trimmedName != category.name
-    let didUpdateDetails = draftDetails != category.details
-
-    if didRename || didUpdateDetails {
-      categoryStore.markOnboardingCategoriesCustomized()
-    }
 
     if didRename {
       categoryStore.renameCategory(id: category.id, to: trimmedName)
@@ -719,13 +713,11 @@ struct ColorOrganizerRoot: View {
       if editingCategoryID == category.id {
         endEditing()
       }
-      categoryStore.markOnboardingCategoriesCustomized()
       categoryStore.removeCategory(id: category.id)
     }
   }
 
   private func assignColor(_ hex: String, to category: TimelineCategory) {
-    categoryStore.markOnboardingCategoriesCustomized()
     categoryStore.assignColor(hex, to: category.id)
   }
 

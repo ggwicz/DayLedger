@@ -8,7 +8,6 @@ import SwiftUI
 struct AppRootView: View {
   @EnvironmentObject private var categoryStore: CategoryStore
   @State private var goalFlowPresentation: DayGoalFlowPresentation? = nil
-  @State private var isShowingGettingStartedTour = false
 
   var body: some View {
     ZStack {
@@ -17,18 +16,8 @@ struct AppRootView: View {
         .environmentObject(categoryStore)
 
       goalFlowOverlay
-
-      gettingStartedTourOverlay
     }
     .frame(maxWidth: .infinity, maxHeight: .infinity)
-    .onAppear {
-      showGettingStartedTourIfPending()
-    }
-    .onReceive(NotificationCenter.default.publisher(for: .showGettingStartedTour)) { _ in
-      withAnimation(.easeOut(duration: 0.25)) {
-        isShowingGettingStartedTour = true
-      }
-    }
   }
 
   @ViewBuilder
@@ -48,37 +37,10 @@ struct AppRootView: View {
       .zIndex(3)
     }
   }
-
-  @ViewBuilder
-  private var gettingStartedTourOverlay: some View {
-    if isShowingGettingStartedTour {
-      GettingStartedTourOverlay(onFinish: finishGettingStartedTour)
-        .transition(.opacity)
-        .zIndex(4)
-    }
-  }
-
-  private func showGettingStartedTourIfPending() {
-    guard UserDefaults.standard.bool(forKey: GettingStarted.Keys.tourPending) else { return }
-    // Let the timeline's entrance animation land first.
-    DispatchQueue.main.asyncAfter(deadline: .now() + 0.7) {
-      withAnimation(.easeOut(duration: 0.25)) {
-        isShowingGettingStartedTour = true
-      }
-    }
-  }
-
-  private func finishGettingStartedTour() {
-    UserDefaults.standard.set(false, forKey: GettingStarted.Keys.tourPending)
-    withAnimation(.easeOut(duration: 0.2)) {
-      isShowingGettingStartedTour = false
-    }
-  }
 }
 
 struct DayLedgerApp: App {
   @NSApplicationDelegateAdaptor(AppDelegate.self) var delegate
-  @AppStorage("didOnboard") private var didOnboard = false
   @StateObject private var systemAppearance = SystemAppearanceObserver()
   @AppStorage(DayLedgerAppearance.storageKey) private var appearance: DayLedgerAppearance = .system
   @AppStorage("useBlankUI") private var useBlankUI = false
@@ -92,44 +54,24 @@ struct DayLedgerApp: App {
     // terminal or wrapper that exited) raises SIGPIPE and kills the process.
     // Ignore it so the write simply fails with EPIPE instead.
     signal(SIGPIPE, SIG_IGN)
-
-    // Comment out for production - only use for testing onboarding
-    // UserDefaults.standard.set(false, forKey: "didOnboard")
   }
 
   var body: some Scene {
     Window("DayLedger", id: "main") {
       ZStack {
-        // Main app UI or onboarding
-        Group {
-          if didOnboard {
-            // Show UI after onboarding
-            AppRootView()
-              .environmentObject(categoryStore)
-          } else {
-            // Onboarding is designed light-only.
-            OnboardingFlow()
-              .environmentObject(AppState.shared)
-              .environmentObject(categoryStore)
-              .dayLedgerTheme(.light)
-          }
-        }
+        AppRootView()
+          .environmentObject(categoryStore)
       }
-      // Inline background behind the main app UI only
       .background {
         MainWindowRegistrationView()
 
-        if didOnboard {
-          DayLedgerWindowBackground()
-            .ignoresSafeArea()
-            .allowsHitTesting(false)
-            .accessibilityHidden(true)
-        }
+        DayLedgerWindowBackground()
+          .ignoresSafeArea()
+          .allowsHitTesting(false)
+          .accessibilityHidden(true)
       }
       // Use an explicit scheme even for System; clearing an override can lag until focus changes.
-      .preferredColorScheme(
-        didOnboard ? appearance.colorScheme(system: systemAppearance.colorScheme) : .light
-      )
+      .preferredColorScheme(appearance.colorScheme(system: systemAppearance.colorScheme))
       .resolveDayLedgerTheme()
       .resolveStylePreview()
       .onAppear {
@@ -155,30 +97,6 @@ struct DayLedgerApp: App {
     .commands {
       // Remove the "New Window" command if you want a single window app
       CommandGroup(replacing: .newItem) {}
-
-      // Add custom menu items after the app info section
-      CommandGroup(after: .appInfo) {
-        Divider()
-        Button("Reset Onboarding") {
-          // Reset the onboarding flag
-          UserDefaults.standard.set(false, forKey: "didOnboard")
-          // Reset the saved onboarding step to start from beginning
-          UserDefaults.standard.set(0, forKey: "onboardingStep")
-          UserDefaults.standard.removeObject(forKey: "onboardingHasPaidAI")
-          UserDefaults.standard.removeObject(forKey: CategoryStore.StoreKeys.onboardingSelectedRole)
-          UserDefaults.standard.removeObject(
-            forKey: CategoryStore.StoreKeys.onboardingAppliedCategoryPreset)
-          UserDefaults.standard.removeObject(
-            forKey: CategoryStore.StoreKeys.onboardingCategoriesCustomized)
-          UserDefaults.standard.removeObject(forKey: "onboardingSelectedProviderID")
-          // Force quit and restart the app to show onboarding
-          Task { @MainActor in
-            AppDelegate.permitTermination()
-            NSApp.terminate(nil)
-          }
-        }
-        .keyboardShortcut("R", modifiers: [.command, .shift])
-      }
     }
     .defaultSize(width: 1200, height: 800)
 
@@ -214,7 +132,6 @@ struct DayLedgerApp: App {
 // MARK: - Notification Names
 
 extension Notification.Name {
-  static let showGettingStartedTour = Notification.Name("showGettingStartedTour")
   static let navigateToDaily = Notification.Name("navigateToDaily")
   static let timelineDataUpdated = Notification.Name("timelineDataUpdated")
   static let showTimelineFailureToast = Notification.Name("showTimelineFailureToast")

@@ -64,13 +64,10 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     LaunchAtLoginManager.shared.bootstrapDefaultPreference()
     deepLinkRouter = AppDeepLinkRouter()
 
-    // Check if we've passed the screen recording permission step
-    let onboardingStep = OnboardingStepMigration.migrateIfNeeded()
-    let didOnboard = UserDefaults.standard.bool(forKey: "didOnboard")
-
-    // People who onboarded before launch at login became the default get it turned on once.
-    // New users get it when they finish onboarding instead.
-    if didOnboard {
+    // Unit tests are hosted in the app; they must not record or add a login item.
+    let isHostingTests =
+      ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
+    if !isHostingTests {
       LaunchAtLoginManager.shared.enableByDefaultIfNeeded()
     }
 
@@ -79,9 +76,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     AppState.shared.isRecording = false
     recorder = ScreenRecorder(autoStart: true)
 
-    // Only attempt to start recording if we're past the screen step or fully onboarded.
-    if didOnboard || OnboardingStep.hasPassedScreenRecordingStep(rawValue: onboardingStep) {
-      // Onboarding complete - enable persistence and restore user preference
+    if !isHostingTests {
       AppState.shared.enablePersistence()
 
       // Try to start recording, but handle permission failures gracefully
@@ -94,9 +89,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
               persistPreference: false
             )
           }
-          if didOnboard {
-            ScreenRecordingPermissionNotice.post(reason: "launch_preflight_missing")
-          }
+          ScreenRecordingPermissionNotice.post(reason: "launch_preflight_missing")
           self.flushPendingDeepLinks()
           return
         }
@@ -112,8 +105,6 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         self.flushPendingDeepLinks()
       }
     } else {
-      // Still in early onboarding, don't enable persistence yet
-      // Keep recording off and don't persist this state
       AppState.shared.isRecording = false
       flushPendingDeepLinks()
     }

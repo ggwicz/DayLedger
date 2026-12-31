@@ -77,9 +77,9 @@ final class LocalizationTests: XCTestCase {
     XCTAssertEqual(parseTimeHMMA(timeString: "11:59 PM"), 1439)
   }
 
-  /// The onboarding sentence takes the CLI tool first and the subscription brand second.
+  /// The provider setup sentence takes the CLI tool first and the subscription brand second.
   /// Languages that name the brand first must address the arguments by index.
-  func testOnboardingProviderSentenceKeepsToolAndSubscriptionApart() throws {
+  func testProviderSetupSentenceKeepsToolAndSubscriptionApart() throws {
     let key =
       "DayLedger uses %@ through your existing %@ subscription. Install it and sign in on this Mac, then we'll verify the connection."
     let subscriptionPhrase = [

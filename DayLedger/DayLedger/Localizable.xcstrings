@@ -2979,58 +2979,6 @@
         }
       }
     },
-    "%lld of %lld" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld von %lld"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$lld of %2$lld"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld sur %lld"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld / %lld"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld / %lld"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld из %lld"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld / %lld"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld / %lld"
-          }
-        }
-      }
-    },
     "%lld shown" : {
       "localizations" : {
         "de" : {
@@ -6028,9 +5976,6 @@
         }
       }
     },
-    "9:41" : {
-      "shouldTranslate" : false
-    },
     "9am" : {
       "localizations" : {
         "de" : {
@@ -7512,52 +7457,6 @@
         }
       }
     },
-    "Additional notes" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Zusätzliche Hinweise"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Notes supplémentaires"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "追加メモ"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "추가 메모"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Дополнительные заметки"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "附加说明"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "附加說明"
-          }
-        }
-      }
-    },
     "Adds a `dayledger` command so you can see your timeline from any terminal. " : {
       "extractionState" : "stale",
       "localizations" : {
@@ -7877,52 +7776,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "成人網站。"
-          }
-        }
-      }
-    },
-    "Advance" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Weiter"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Avancer"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "進む"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "앞으로"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Вперёд"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "前进"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "前進"
           }
         }
       }
@@ -8806,52 +8659,6 @@
         }
       }
     },
-    "API credits" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "API-Guthaben"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Crédits API"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "APIクレジット"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "API 크레딧"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Кредиты API"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "API 点数"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "API 點數"
-          }
-        }
-      }
-    },
     "API key" : {
       "localizations" : {
         "de" : {
@@ -8940,52 +8747,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "API 金鑰（選填）"
-          }
-        }
-      }
-    },
-    "API key and model" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "API-Schlüssel und Modell"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Clé API et modèle"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "APIキーとモデル"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "API 키 및 모델"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "API-ключ и модель"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "API 密钥和模型"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "API 金鑰與模型"
           }
         }
       }
@@ -10002,52 +9763,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "開始之前"
-          }
-        }
-      }
-    },
-    "Best" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Optimal"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Optimal"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "最高"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "최고"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Лучшее"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "最佳"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "最佳"
           }
         }
       }
@@ -11682,52 +11397,6 @@
         }
       }
     },
-    "ChatGPT paid subscription" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Kostenpflichtiges ChatGPT-Abo"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Abonnement ChatGPT payant"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "ChatGPTの有料サブスクリプション"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "ChatGPT 유료 구독"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Платная подписка ChatGPT"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "ChatGPT 付费订阅"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "ChatGPT 付費訂閱"
-          }
-        }
-      }
-    },
     "Check" : {
       "localizations" : {
         "de" : {
@@ -12138,52 +11807,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "僅變更 DayLedger 的語言。結束並重新開啟 App 後生效。"
-          }
-        }
-      }
-    },
-    "Choose a way to run DayLedger" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Wähle, wie DayLedger ausgeführt werden soll"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Choisissez comment exécuter DayLedger"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "DayLedgerの実行方法を選択"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "DayLedger 실행 방식 선택"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Выберите способ запуска DayLedger"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "选择 DayLedger 的运行方式"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "選擇 DayLedger 的執行方式"
           }
         }
       }
@@ -13584,52 +13207,6 @@
         }
       }
     },
-    "Claude paid subscription" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Kostenpflichtiges Claude-Abonnement"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Abonnement Claude payant"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Claudeの有料サブスクリプション"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Claude 유료 구독"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Платная подписка Claude"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Claude 付费订阅"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Claude 付費訂閱"
-          }
-        }
-      }
-    },
     "Claude returned a JSON object with the duplicate key '%@'." : {
       "localizations" : {
         "de" : {
@@ -14090,52 +13667,6 @@
         }
       }
     },
-    "CLI installed" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "CLI installiert"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "CLI installée"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "CLIインストール済み"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "CLI 설치됨"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "CLI установлена"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "CLI 已安装"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "CLI 已安裝"
-          }
-        }
-      }
-    },
     "CLI is working!" : {
       "localizations" : {
         "de" : {
@@ -14317,52 +13848,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "在上方畫布中按一下並拖移以變更調色盤，然後將顏色拖到類別上。"
-          }
-        }
-      }
-    },
-    "Click any card to see its summary and timelapse" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Klicke auf eine Karte, um Zusammenfassung und Zeitraffer zu sehen"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Cliquez sur une carte pour voir son résumé et sa vidéo accélérée"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "カードをクリックすると要約とタイムラプスを表示できます"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "카드를 클릭하면 요약과 타임랩스를 볼 수 있습니다"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Нажмите на любую карточку, чтобы увидеть сводку и таймлапс"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "点按任意卡片即可查看摘要和延时视频"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "點按任一卡片即可查看摘要和縮時影片"
           }
         }
       }
@@ -18169,52 +17654,6 @@
         }
       }
     },
-    "Couldn't save your provider" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Dein Anbieter konnte nicht gesichert werden"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Impossible d’enregistrer votre fournisseur"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "プロバイダーを保存できませんでした"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "제공업체를 저장할 수 없습니다"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Не удалось сохранить провайдера"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "无法保存你的提供商"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "無法儲存你的供應商"
-          }
-        }
-      }
-    },
     "Count" : {
       "localizations" : {
         "de" : {
@@ -19093,52 +18532,6 @@
         }
       }
     },
-    "Data Scientist" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Data Scientist"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Data scientist"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "データサイエンティスト"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "데이터 과학자"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Специалист по данным"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "数据科学家"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "資料科學家"
-          }
-        }
-      }
-    },
     "Dating" : {
       "localizations" : {
         "de" : {
@@ -19514,52 +18907,6 @@
         }
       }
     },
-    "DayLedger can help understand your day." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "DayLedger hilft dir, deinen Tag zu verstehen."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "DayLedger peut vous aider à mieux comprendre votre journée."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "DayLedgerは一日を振り返るのに役立ちます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "DayLedger는 하루를 이해하는 데 도움을 줍니다."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "DayLedger поможет понять, как прошёл ваш день."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "DayLedger 可以帮助你了解自己的一天。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "DayLedger 可以幫助你瞭解自己的一天。"
-          }
-        }
-      }
-    },
     "DayLedger can install Claude Code for you. It takes about a minute and doesn't need your Mac password. You'll need a paid Claude plan, like Pro or Max, to use it." : {
       "localizations" : {
         "de" : {
@@ -19740,52 +19087,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "DayLedger 無法開啟資料庫"
-          }
-        }
-      }
-    },
-    "DayLedger cannot update your timeline until access is restored." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "DayLedger kann deine Zeitleiste erst wieder aktualisieren, wenn der Zugriff wiederhergestellt ist."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "DayLedger ne peut pas mettre à jour votre chronologie tant que l’accès n’est pas rétabli."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "アクセスが復元されるまで、DayLedgerはタイムラインを更新できません。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "접근 권한이 복원될 때까지 DayLedger에서 타임라인을 업데이트할 수 없습니다."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "DayLedger не сможет обновлять хронологию, пока доступ не будет восстановлен."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "在恢复访问权限之前，DayLedger 无法更新时间线。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "在恢復存取權限之前，DayLedger 無法更新時間軸。"
           }
         }
       }
@@ -20112,52 +19413,6 @@
         }
       }
     },
-    "DayLedger couldn't save this provider. Please try again." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "DayLedger konnte diesen Anbieter nicht sichern. Bitte versuche es erneut."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "DayLedger n’a pas pu enregistrer ce fournisseur. Réessayez."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "DayLedgerはこのプロバイダーを保存できませんでした。もう一度お試しください。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "DayLedger에서 이 제공업체를 저장하지 못했습니다. 다시 시도해 주세요."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "DayLedger не удалось сохранить этого провайдера. Повторите попытку."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "DayLedger 无法保存此提供商。请重试。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "DayLedger 無法儲存此供應商。請再試一次。"
-          }
-        }
-      }
-    },
     "DayLedger couldn't save your provider routing. Your previous selection is still active." : {
       "localizations" : {
         "de" : {
@@ -20246,52 +19501,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "DayLedger 每日回顧"
-          }
-        }
-      }
-    },
-    "DayLedger is built to be private and secure." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "DayLedger wurde mit Blick auf Datenschutz und Sicherheit entwickelt."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "DayLedger est conçu pour protéger votre confidentialité et votre sécurité."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "DayLedgerはプライバシーとセキュリティを重視して設計されています。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "DayLedger는 개인정보 보호와 보안을 중심으로 설계되었습니다."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "DayLedger создан с упором на конфиденциальность и безопасность."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "DayLedger 从设计之初就注重隐私与安全。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "DayLedger 從設計之初就重視隱私與安全。"
           }
         }
       }
@@ -20434,98 +19643,6 @@
         }
       }
     },
-    "DayLedger is running in the background" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "DayLedger läuft im Hintergrund"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "DayLedger fonctionne en arrière-plan"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "DayLedger はバックグラウンドで動作しています"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "DayLedger가 백그라운드에서 실행 중입니다"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "DayLedger работает в фоновом режиме"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "DayLedger 正在后台运行"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "DayLedger 正在背景執行"
-          }
-        }
-      }
-    },
-    "DayLedger is turning your screen time into cards" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "DayLedger macht aus deiner Bildschirmzeit Karten"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "DayLedger transforme votre temps d’écran en cartes"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "DayLedger が画面の利用時間をカードに変換しています"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "DayLedger가 화면 사용 시간을 카드로 바꾸고 있습니다"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "DayLedger превращает ваше экранное время в карточки"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "DayLedger 正在将你的屏幕使用时间整理成卡片"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "DayLedger 正在將你的螢幕使用時間整理成卡片"
-          }
-        }
-      }
-    },
     "DayLedger isn't recording. Click 'Resume' to generate new activity cards." : {
       "localizations" : {
         "de" : {
@@ -20568,52 +19685,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "DayLedger 目前未在錄製。按一下「繼續」以產生新的活動卡片。"
-          }
-        }
-      }
-    },
-    "DayLedger keeps working from your menu bar. Your first cards usually show up about 15 minutes after recording starts, and we can send you a notification when they're ready." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "DayLedger arbeitet in deiner Menüleiste weiter. Deine ersten Karten erscheinen meist etwa 15 Minuten nach Beginn der Aufzeichnung, und wir können dich benachrichtigen, sobald sie bereit sind."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "DayLedger continue de fonctionner depuis votre barre des menus. Vos premières cartes apparaissent généralement environ 15 minutes après le début de l’enregistrement, et nous pouvons vous envoyer une notification lorsqu’elles sont prêtes."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "DayLedger はメニューバーで動作し続けます。最初のカードは通常、記録開始から約15分後に表示されます。準備ができたら通知でお知らせすることもできます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "DayLedger는 메뉴 막대에서 계속 작동합니다. 첫 카드는 보통 기록을 시작한 지 약 15분 후에 나타나며, 준비되면 알림을 보내 드릴 수 있습니다."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "DayLedger продолжает работать из строки меню. Первые карточки обычно появляются примерно через 15 минут после начала записи, и мы можем прислать уведомление, когда они будут готовы."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "DayLedger 会在菜单栏中继续工作。首批卡片通常会在开始录制约 15 分钟后出现，准备好后我们可以通知你。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "DayLedger 會在選單列中繼續運作。第一批卡片通常會在開始錄製約 15 分鐘後出現，準備好後我們可以通知你。"
           }
         }
       }
@@ -20892,52 +19963,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "DayLedger 錄製目前已關閉，因此不會產生卡片。"
-          }
-        }
-      }
-    },
-    "DayLedger stores all recordings locally on your Mac, and can process everything privately on your device using local AI models." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "DayLedger speichert alle Aufzeichnungen lokal auf deinem Mac und kann mithilfe lokaler KI-Modelle alles vertraulich auf deinem Gerät verarbeiten."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "DayLedger stocke tous les enregistrements localement sur votre Mac et peut tout traiter de manière confidentielle sur votre appareil à l’aide de modèles d’IA locaux."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "DayLedgerはすべての録画をMac内に保存し、ローカルAIモデルを使ってすべてをデバイス上で非公開に処理できます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "DayLedger는 모든 녹화물을 Mac에 로컬로 저장하며, 로컬 AI 모델을 사용해 기기에서 모든 내용을 비공개로 처리할 수 있습니다."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "DayLedger хранит все записи локально на вашем Mac и может конфиденциально обрабатывать их на устройстве с помощью локальных моделей ИИ."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "DayLedger 将所有录制内容存储在你的 Mac 本地，并可使用本地 AI 模型在设备上私密处理所有内容。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "DayLedger 會將所有錄製內容儲存在你的 Mac 本機，並可使用本機 AI 模型，在裝置上私密處理所有內容。"
           }
         }
       }
@@ -21551,52 +20576,6 @@
         }
       }
     },
-    "Designer" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Designer"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Designer"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "デザイナー"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "디자이너"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Дизайнер"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "设计师"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "設計師"
-          }
-        }
-      }
-    },
     "Detailed summaries" : {
       "localizations" : {
         "de" : {
@@ -22192,52 +21171,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "分心"
-          }
-        }
-      }
-    },
-    "Distraction · 6 min" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ablenkung · 6 Min."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Distraction · 6 min"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "注意散漫 · 6分"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "주의 분산 · 6분"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Отвлечение · 6 мин"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "分心 · 6 分钟"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "分心 · 6 分鐘"
           }
         }
       }
@@ -23579,52 +22512,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "更早"
-          }
-        }
-      }
-    },
-    "Ease of set up" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Einrichtungsaufwand"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Facilité de configuration"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "設定のしやすさ"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "설정 편의성"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Удобство настройки"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "设置便捷性"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "設定便利性"
           }
         }
       }
@@ -25060,52 +23947,6 @@
         }
       }
     },
-    "Every 15 minutes, your day writes itself" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Alle 15 Minuten schreibt sich dein Tag von selbst"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Toutes les 15 minutes, votre journée s’écrit toute seule"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "15分ごとに、あなたの1日が自動で記録されます"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "15분마다 하루가 저절로 기록됩니다"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Каждые 15 минут ваш день записывается сам"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "每 15 分钟，你的一天自动成文"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "每 15 分鐘，你的一天自動成文"
-          }
-        }
-      }
-    },
     "Everything you completed" : {
       "localizations" : {
         "de" : {
@@ -25240,52 +24081,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "交易所和錢包介面。"
-          }
-        }
-      }
-    },
-    "Executive" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Führungskraft"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Cadre dirigeant"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "経営幹部"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "경영진"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Руководитель"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "高管"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "高階主管"
           }
         }
       }
@@ -25746,52 +24541,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "正在匯出…"
-          }
-        }
-      }
-    },
-    "Extensive setup" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aufwendige Einrichtung"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Configuration complexe"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "多くの設定が必要"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "복잡한 설정"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Трудоёмкая настройка"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "复杂设置"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "需要大量設定"
           }
         }
       }
@@ -26674,52 +25423,6 @@
         }
       }
     },
-    "First cards on your timeline" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Erste Karten auf deiner Zeitleiste"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Premières cartes sur votre chronologie"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "タイムラインに最初のカード"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "타임라인의 첫 카드"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Первые карточки в хронологии"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "时间线上的首批卡片"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "時間軸上的第一批卡片"
-          }
-        }
-      }
-    },
     "Focus" : {
       "localizations" : {
         "de" : {
@@ -27411,99 +26114,6 @@
         }
       }
     },
-    "Founder" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Gründer"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Fondateur"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "創業者"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "창업자"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Основатель"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "创始人"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "創辦人"
-          }
-        }
-      }
-    },
-    "Founder / Executive" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Gründer / Führungskraft"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Fondateur / Cadre dirigeant"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "創業者 / 経営幹部"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "창업자 / 경영진"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Основатель / Руководитель"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "创始人 / 高管"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "創辦人 / 高階主管"
-          }
-        }
-      }
-    },
     "Framer" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -27547,52 +26157,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Framer"
-          }
-        }
-      }
-    },
-    "Free" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Kostenlos"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Gratuit"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "無料"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "무료"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Бесплатно"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "免费"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "免費"
           }
         }
       }
@@ -28891,52 +27455,6 @@
         }
       }
     },
-    "Getting started guide" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Einstiegsanleitung"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Guide de démarrage"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "はじめにガイド"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "시작 가이드"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Руководство по началу работы"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "入门指南"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "入門指南"
-          }
-        }
-      }
-    },
     "GitHub" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -28980,52 +27498,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "GitHub"
-          }
-        }
-      }
-    },
-    "Got it" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Verstanden"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Compris"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "了解"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "확인"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Понятно"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "知道了"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "知道了"
           }
         }
       }
@@ -29632,52 +28104,6 @@
         }
       }
     },
-    "Hear when your first cards and daily recap are ready" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Erfahre, wenn deine ersten Karten und dein Tagesrückblick bereit sind"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Soyez averti quand vos premières cartes et votre Récap quotidien sont prêts"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "最初のカードとデイリー振り返りの準備ができたらお知らせします"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "첫 카드와 일일 요약이 준비되면 알려 드립니다"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Узнайте, когда будут готовы первые карточки и «Итоги дня»"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "首批卡片和每日回顾准备好时通知你"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "第一批卡片和每日回顧準備好時通知你"
-          }
-        }
-      }
-    },
     "Height each frame is scaled to" : {
       "localizations" : {
         "de" : {
@@ -29720,52 +28146,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "每個影格縮放後的高度"
-          }
-        }
-      }
-    },
-    "Help DayLedger understand your work patterns better." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Hilf DayLedger, deine Arbeitsmuster besser zu verstehen."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aidez DayLedger à mieux comprendre vos habitudes de travail."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "DayLedger があなたの作業パターンをより深く理解できるようにします。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "DayLedger가 작업 패턴을 더 잘 이해하도록 도와주세요."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Помогите DayLedger лучше понять ваш стиль работы."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "帮助 DayLedger 更好地了解你的工作模式。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "協助 DayLedger 更瞭解你的工作模式。"
           }
         }
       }
@@ -30972,52 +29352,6 @@
         }
       }
     },
-    "Install Claude CLI" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Claude CLI installieren"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Installer Claude CLI"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Claude CLI をインストール"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Claude CLI 설치"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Установить Claude CLI"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "安装 Claude CLI"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "安裝 Claude CLI"
-          }
-        }
-      }
-    },
     "Install Claude Code" : {
       "localizations" : {
         "de" : {
@@ -31106,52 +29440,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "為我安裝 Claude Code"
-          }
-        }
-      }
-    },
-    "Install Codex CLI" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Codex CLI installieren"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Installer Codex CLI"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Codex CLI をインストール"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Codex CLI 설치"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Установить Codex CLI"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "安装 Codex CLI"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "安裝 Codex CLI"
           }
         }
       }
@@ -31847,52 +30135,6 @@
         }
       }
     },
-    "It quietly records your screen while you work and keeps the recordings on this Mac. Pause or resume anytime from the DayLedger icon in your menu bar." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Es zeichnet während der Arbeit unauffällig deinen Bildschirm auf und speichert die Aufnahmen auf diesem Mac. Über das DayLedger-Symbol in der Menüleiste kannst du jederzeit pausieren oder fortsetzen."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Il enregistre discrètement votre écran pendant que vous travaillez et conserve les enregistrements sur ce Mac. Mettez en pause ou reprenez à tout moment depuis l’icône DayLedger dans la barre des menus."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "作業中の画面を静かに記録し、記録はこの Mac に保存されます。メニューバーの DayLedger アイコンからいつでも一時停止・再開できます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "작업하는 동안 화면을 조용히 기록하고, 기록은 이 Mac에 보관합니다. 메뉴 막대의 DayLedger 아이콘에서 언제든 일시 정지하거나 재개할 수 있습니다."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Приложение незаметно записывает экран во время работы и хранит записи на этом Mac. Приостановить или возобновить запись можно в любой момент через значок DayLedger в строке меню."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "它会在你工作时安静地录制屏幕，并将录制内容保存在这台 Mac 上。可随时通过菜单栏中的 DayLedger 图标暂停或继续。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "它會在你工作時安靜地錄製螢幕，並將錄製內容保存在這台 Mac 上。可隨時透過選單列中的 DayLedger 圖像暫停或繼續。"
-          }
-        }
-      }
-    },
     "It runs on the Claude or ChatGPT account you already use." : {
 
     },
@@ -32366,52 +30608,6 @@
         }
       }
     },
-    "Know which app you're in, so cards are labeled right." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Erkenne, in welcher App du dich befindest, damit Karten richtig beschriftet werden."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Identifiez l’app que vous utilisez, pour que les cartes soient bien étiquetées."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "どのアプリを使っているかを把握し、カードに正しいラベルを付けます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "사용 중인 앱을 파악해 카드에 올바른 라벨을 붙입니다."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Определяет, в каком приложении вы работаете, чтобы карточки получали верные метки."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "识别你正在使用的应用，让卡片标注准确。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "辨識你正在使用的 App，讓卡片標示正確。"
-          }
-        }
-      }
-    },
     "L" : {
       "localizations" : {
         "de" : {
@@ -32643,52 +30839,6 @@
         }
       }
     },
-    "Last step!" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Letzter Schritt!"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Dernière étape !"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "最後のステップ！"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "마지막 단계!"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Последний шаг!"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "最后一步！"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "最後一步！"
-          }
-        }
-      }
-    },
     "Last updated: %@" : {
       "localizations" : {
         "de" : {
@@ -32869,52 +31019,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "稍後"
-          }
-        }
-      }
-    },
-    "Launch DayLedger" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "DayLedger starten"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Lancer DayLedger"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "DayLedger を起動"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "DayLedger 실행"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Запустить DayLedger"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "启动 DayLedger"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "啟動 DayLedger"
           }
         }
       }
@@ -33516,52 +31620,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "本機"
-          }
-        }
-      }
-    },
-    "Local AI" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Lokale KI"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "IA locale"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "ローカル AI"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "로컬 AI"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Локальный ИИ"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "本地 AI"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "本機 AI"
           }
         }
       }
@@ -34948,52 +33006,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "模型"
-          }
-        }
-      }
-    },
-    "Model accuracy" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Modellgenauigkeit"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Précision du modèle"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "モデルの精度"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "모델 정확도"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Точность модели"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "模型准确度"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "模型準確度"
           }
         }
       }
@@ -38040,52 +36052,6 @@
         }
       }
     },
-    "Notify me when they're ready" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Benachrichtige mich, wenn sie bereit sind"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Me prévenir quand elles sont prêtes"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "準備ができたら通知する"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "준비되면 알려 주세요"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Уведомить меня, когда они будут готовы"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "准备好后通知我"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "準備好後通知我"
-          }
-        }
-      }
-    },
     "Notion" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -38729,52 +36695,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "開啟"
-          }
-        }
-      }
-    },
-    "Open a card" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Eine Karte öffnen"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ouvrir une carte"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "カードを開く"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "카드 열기"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Открыть карточку"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "打开一张卡片"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "打開一張卡片"
           }
         }
       }
@@ -39427,52 +37347,6 @@
         }
       }
     },
-    "OpenRouter / Custom" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "OpenRouter / Benutzerdefiniert"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "OpenRouter / Personnalisé"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "OpenRouter / カスタム"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "OpenRouter / 사용자 지정"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "OpenRouter / Пользовательский"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "OpenRouter / 自定义"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "OpenRouter / 自訂"
-          }
-        }
-      }
-    },
     "OpenRouter or another OpenAI Chat Completions endpoint" : {
       "localizations" : {
         "de" : {
@@ -39975,52 +37849,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "第 2 部分，共 2 部分"
-          }
-        }
-      }
-    },
-    "Passable" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Brauchbar"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Passable"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "まあまあ"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "그럭저럭"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Сносно"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "尚可"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "尚可"
           }
         }
       }
@@ -41041,52 +38869,6 @@
         }
       }
     },
-    "Planning the week" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Woche planen"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Planification de la semaine"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "週の計画"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "주간 계획 세우기"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Планирование недели"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "规划本周"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "規劃本週"
-          }
-        }
-      }
-    },
     "Play video summary" : {
       "localizations" : {
         "de" : {
@@ -41175,52 +38957,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "播放速度"
-          }
-        }
-      }
-    },
-    "Please specify" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Bitte angeben"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Veuillez préciser"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "指定してください"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "구체적으로 입력해 주세요"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Укажите"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "请注明"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "請註明"
           }
         }
       }
@@ -41825,52 +39561,6 @@
         }
       }
     },
-    "Product Manager" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Produktmanager"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Chef de produit"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "プロダクトマネージャー"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "프로덕트 매니저"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Менеджер продукта"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "产品经理"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "產品經理"
-          }
-        }
-      }
-    },
     "Professional, school, or career-focused tasks (coding, design, meetings)." : {
       "localizations" : {
         "de" : {
@@ -42144,52 +39834,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "供應商"
-          }
-        }
-      }
-    },
-    "Pulled into YouTube" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Von YouTube abgelenkt"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Happé par YouTube"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "YouTube に気を取られた"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "YouTube에 빠짐"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Затянуло в YouTube"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "被 YouTube 吸引走"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "被 YouTube 吸引走"
           }
         }
       }
@@ -42935,52 +40579,6 @@
         }
       }
     },
-    "Recommended" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Empfohlen"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Recommandé"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "おすすめ"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "추천"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Рекомендуется"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "推荐"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "建議"
-          }
-        }
-      }
-    },
     "Recorder" : {
       "localizations" : {
         "de" : {
@@ -43023,52 +40621,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "錄製器"
-          }
-        }
-      }
-    },
-    "Recording" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aufzeichnung"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Enregistrement"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "記録"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "기록"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Запись"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "录制"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "錄製"
           }
         }
       }
@@ -43167,52 +40719,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "錄製已關閉"
-          }
-        }
-      }
-    },
-    "Recording is paused. Turn it on to get your first cards." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Die Aufzeichnung ist pausiert. Schalte sie ein, um deine ersten Karten zu erhalten."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "L’enregistrement est en pause. Activez-le pour obtenir vos premières cartes."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "記録は一時停止中です。オンにすると最初のカードが作成されます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "기록이 일시 정지되었습니다. 켜면 첫 카드를 받을 수 있습니다."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Запись приостановлена. Включите её, чтобы получить первые карточки."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "录制已暂停。开启后即可获得首批卡片。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "錄製已暫停。開啟後即可取得第一批卡片。"
           }
         }
       }
@@ -44242,52 +41748,6 @@
         }
       }
     },
-    "Replay the welcome tour and bring back the first-day checklist on your timeline." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Spiele die Willkommenstour erneut ab und zeige die Checkliste für den ersten Tag wieder in deiner Zeitleiste an."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Relancez la visite de bienvenue et réaffichez la liste de premiers pas sur votre chronologie."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ウェルカムツアーをもう一度表示し、初日のチェックリストをタイムラインに戻します。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "시작 투어를 다시 보고 첫날 체크리스트를 타임라인에 다시 표시합니다."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Повторите вводный тур и верните на хронологию чек-лист первого дня."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "重新播放欢迎导览，并在时间线上恢复首日清单。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "重新播放歡迎導覽，並在時間軸上恢復首日清單。"
-          }
-        }
-      }
-    },
     "Reprocess" : {
       "localizations" : {
         "de" : {
@@ -44514,52 +41974,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "正在重新處理…"
-          }
-        }
-      }
-    },
-    "Requires 16GB+ RAM, 4GB free disk space, M1 or later chip preferred" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Erfordert 16 GB+ RAM und 4 GB freien Speicherplatz, M1-Chip oder neuer empfohlen"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Nécessite 16GB+ de RAM et 4GB d’espace disque libre, puce M1 ou ultérieure recommandée"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "16GB+のRAMと4GBの空きディスク容量が必要です。M1以降のチップを推奨"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "16GB+ RAM 및 4GB의 여유 디스크 공간 필요, M1 이후 칩 권장"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Требуется 16 ГБ+ ОЗУ и 4 ГБ свободного места, рекомендуется чип M1 или новее"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "需要 16GB+ 内存和 4GB 可用磁盘空间，建议使用 M1 或更新款芯片"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "需要 16GB+ 記憶體和 4GB 可用磁碟空間，建議使用 M1 或更新款晶片"
           }
         }
       }
@@ -44791,52 +42205,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "將%@重置為預設值"
-          }
-        }
-      }
-    },
-    "Reset Onboarding" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Einführung zurücksetzen"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Réinitialiser l’intégration"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "オンボーディングをリセット"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "온보딩 재설정"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Сбросить первоначальную настройку"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "重置新手引导"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "重設新手引導"
           }
         }
       }
@@ -45345,52 +42713,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "檢視了範圍切換與 SBI 處理流程；草擬了包含 ClickUp 連結的「需要更多 PD 意見的領域」規格；與 Ada Lovelace 同步 SBI UX 細節"
-          }
-        }
-      }
-    },
-    "Reviewing pull requests" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Pull-Requests prüfen"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Revue de pull requests"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "プルリクエストのレビュー"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "풀 리퀘스트 리뷰"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Проверка пул-реквестов"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "审查拉取请求"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "審查拉取請求"
           }
         }
       }
@@ -47245,52 +44567,6 @@
         }
       }
     },
-    "Show again" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Erneut anzeigen"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Afficher à nouveau"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "再表示"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "다시 표시"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Показать снова"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "再次显示"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "再次顯示"
-          }
-        }
-      }
-    },
     "Show app/website icons in timeline" : {
       "localizations" : {
         "de" : {
@@ -47471,98 +44747,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "顯示 Dock 圖示"
-          }
-        }
-      }
-    },
-    "Show fewer options" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Weniger Optionen anzeigen"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Afficher moins d’options"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "表示するオプションを減らす"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "옵션 줄여서 보기"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Показать меньше вариантов"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "显示较少选项"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "顯示較少選項"
-          }
-        }
-      }
-    },
-    "Show more options: Gemini, OpenRouter, Local AI" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Weitere Optionen anzeigen: Gemini, OpenRouter, lokale KI"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Afficher plus d’options : Gemini, OpenRouter, IA locale"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "その他のオプションを表示：Gemini、OpenRouter、ローカルAI"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "옵션 더 보기: Gemini, OpenRouter, 로컬 AI"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Показать больше вариантов: Gemini, OpenRouter, локальный ИИ"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "显示更多选项：Gemini、OpenRouter、本地 AI"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "顯示更多選項：Gemini、OpenRouter、本機 AI"
           }
         }
       }
@@ -48087,52 +45271,6 @@
         }
       }
     },
-    "Skip tour" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tour überspringen"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Passer la visite"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "ツアーをスキップ"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "둘러보기 건너뛰기"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Пропустить обзор"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "跳过导览"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "略過導覽"
-          }
-        }
-      }
-    },
     "Slack" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -48176,52 +45314,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Slack"
-          }
-        }
-      }
-    },
-    "Software Engineer" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Softwareentwickler"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ingénieur logiciel"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "ソフトウェアエンジニア"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "소프트웨어 엔지니어"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Инженер-программист"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "软件工程师"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "軟體工程師"
           }
         }
       }
@@ -49195,52 +46287,6 @@
         }
       }
     },
-    "Student" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Student"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Étudiant"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "学生"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "학생"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Студент"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "学生"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "學生"
-          }
-        }
-      }
-    },
     "Submit" : {
       "localizations" : {
         "de" : {
@@ -49329,52 +46375,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已提交"
-          }
-        }
-      }
-    },
-    "Subscription requirements" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Abonnementvoraussetzungen"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Conditions d’abonnement"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "サブスクリプション要件"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "구독 요건"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Требования к подписке"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "订阅要求"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "訂閱需求"
           }
         }
       }
@@ -49929,52 +46929,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "系統預設"
-          }
-        }
-      }
-    },
-    "Take a look at what DayLedger picked up from your last few minutes of work." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Sieh dir an, was DayLedger aus deinen letzten Arbeitsminuten erfasst hat."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Découvrez ce que DayLedger a retenu de vos dernières minutes de travail."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "直近数分間の作業から DayLedger が記録した内容を見てみましょう。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "지난 몇 분간의 작업에서 DayLedger가 포착한 내용을 확인해 보세요."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Посмотрите, что DayLedger зафиксировал за последние несколько минут вашей работы."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "看看 DayLedger 从你最近几分钟的工作中记录了什么。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "看看 DayLedger 從你最近幾分鐘的工作中記錄了什麼。"
           }
         }
       }
@@ -52421,52 +49375,6 @@
         }
       }
     },
-    "This will help DayLedger generate categories that are most helpful to you." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "So kann DayLedger die für dich hilfreichsten Kategorien erstellen."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Cela aidera DayLedger à générer les catégories les plus utiles pour vous."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "DayLedgerがあなたに最も役立つカテゴリーを生成するために使用されます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "DayLedger가 사용자에게 가장 유용한 카테고리를 생성하는 데 도움이 됩니다."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Это поможет DayLedger создать наиболее полезные для вас категории."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "这将帮助 DayLedger 生成对你最有用的类别。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "這將協助 DayLedger 產生對你最有幫助的類別。"
-          }
-        }
-      }
-    },
     "This will open LM Studio and prompt you to download the model (≈3GB)." : {
       "localizations" : {
         "de" : {
@@ -53208,52 +50116,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "找出並減少干擾"
-          }
-        }
-      }
-    },
-    "To get useful insights, let DayLedger run in the background for an hour or two to gather enough context, then check back in." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Für hilfreiche Einblicke lass DayLedger ein bis zwei Stunden im Hintergrund laufen, damit genügend Kontext gesammelt wird. Schau danach wieder vorbei."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Pour obtenir des analyses utiles, laissez DayLedger fonctionner en arrière-plan pendant une heure ou deux afin de recueillir suffisamment de contexte, puis revenez."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "役立つインサイトを得るには、DayLedgerをバックグラウンドで1〜2時間実行して十分なコンテキストを収集してから、もう一度確認してください。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "유용한 인사이트를 얻으려면 DayLedger를 백그라운드에서 한두 시간 실행해 충분한 맥락을 수집한 후 다시 확인하세요."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Чтобы получить полезные выводы, оставьте DayLedger работать в фоновом режиме на час-два для сбора достаточного контекста, а затем вернитесь."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "要获得有用的分析，请让 DayLedger 在后台运行一两个小时，以收集足够的上下文，然后再回来查看。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "若要獲得實用的分析，請讓 DayLedger 在背景執行一兩個小時，以收集足夠的脈絡，然後再回來查看。"
           }
         }
       }
@@ -54590,98 +51452,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "週二受到的打斷最多，共有 22 次情境切換和 53 次分心。"
-          }
-        }
-      }
-    },
-    "Turn on" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Einschalten"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Activer"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "オンにする"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "켜기"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Включить"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "开启"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "開啟"
-          }
-        }
-      }
-    },
-    "Turn on notifications" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Mitteilungen aktivieren"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Activer les notifications"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "通知をオンにする"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "알림 켜기"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Включить уведомления"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "开启通知"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "開啟通知"
           }
         }
       }
@@ -56165,52 +52935,6 @@
         }
       }
     },
-    "Uses Gemini free tier." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Verwendet die kostenlose Stufe von Gemini."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Utilise l’offre gratuite de Gemini."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Gemini の無料枠を使用します。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Gemini 무료 등급을 사용합니다."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Использует бесплатный уровень Gemini."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "使用 Gemini 免费层级。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "使用 Gemini 免費方案。"
-          }
-        }
-      }
-    },
     "Uses Ollama, LM Studio, or another local-compatible server on this Mac." : {
       "localizations" : {
         "de" : {
@@ -56253,190 +52977,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "使用這台 Mac 上的 Ollama、LM Studio 或其他本機相容伺服器。"
-          }
-        }
-      }
-    },
-    "Uses OpenRouter or any OpenAI-compatible endpoint." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Verwendet OpenRouter oder einen beliebigen OpenAI-kompatiblen Endpunkt."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Utilise OpenRouter ou tout point de terminaison compatible avec OpenAI."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "OpenRouter または OpenAI 互換のエンドポイントを使用します。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "OpenRouter 또는 OpenAI 호환 엔드포인트를 사용합니다."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Использует OpenRouter или любую конечную точку, совместимую с OpenAI."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "使用 OpenRouter 或任意兼容 OpenAI 的端点。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "使用 OpenRouter 或任何與 OpenAI 相容的端點。"
-          }
-        }
-      }
-    },
-    "Uses your ChatGPT subscription and less than 1% of your daily limit." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Verwendet dein ChatGPT-Abo und weniger als 1 % deines täglichen Limits."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Utilise votre abonnement ChatGPT et moins de 1 % de votre limite quotidienne."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "ChatGPTサブスクリプションを使用し、1日の上限の1%未満を消費します。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "ChatGPT 구독을 사용하며 일일 한도의 1% 미만을 소진합니다."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Использует вашу подписку ChatGPT и менее 1% дневного лимита."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "使用你的 ChatGPT 订阅，每日限额用量不到 1%。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "使用你的 ChatGPT 訂閱，每日限額用量不到 1%。"
-          }
-        }
-      }
-    },
-    "Uses your Claude subscription and less than 1% of your daily limit." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Verwendet dein Claude-Abo und weniger als 1 % deines täglichen Limits."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Utilise votre abonnement Claude et moins de 1 % de votre limite quotidienne."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Claudeサブスクリプションを使用し、1日の上限の1%未満を消費します。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Claude 구독을 사용하며 일일 한도의 1% 미만을 소진합니다."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Использует вашу подписку Claude и менее 1% дневного лимита."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "使用你的 Claude 订阅，每日限额用量不到 1%。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "使用你的 Claude 訂閱，每日限額用量不到 1%。"
-          }
-        }
-      }
-    },
-    "Usually ready about 15 minutes after recording starts" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Meist etwa 15 Minuten nach Beginn der Aufzeichnung bereit"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Généralement prêt environ 15 minutes après le début de l’enregistrement"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "通常、記録開始から約15分後に準備完了"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "보통 기록 시작 약 15분 후에 준비됩니다"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Обычно готово примерно через 15 минут после начала записи"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "通常在开始录制约 15 分钟后准备就绪"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "通常在開始錄製約 15 分鐘後準備就緒"
           }
         }
       }
@@ -56530,52 +53070,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "值"
-          }
-        }
-      }
-    },
-    "Varies" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Variiert"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Variable"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "状況により異なる"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "상황에 따라 다름"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Зависит от ситуации"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "视情况而定"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "視情況而定"
           }
         }
       }
@@ -57414,52 +53908,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "我上週完成了哪些事？"
-          }
-        }
-      }
-    },
-    "What do you do for work?" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Was machst du beruflich?"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Quel est votre métier ?"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "どのようなお仕事をしていますか？"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "어떤 일을 하시나요?"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Кем вы работаете?"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "你的工作是什么？"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "你的工作是什麼？"
           }
         }
       }
@@ -58431,144 +54879,6 @@
         }
       }
     },
-    "You are always in control. You can pause or turn off DayLedger whenever you like." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Du behältst jederzeit die Kontrolle. Du kannst DayLedger jederzeit pausieren oder ausschalten."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vous gardez toujours le contrôle. Vous pouvez mettre DayLedger en pause ou l’arrêter quand vous le souhaitez."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "常にあなたがコントロールできます。DayLedgerはいつでも一時停止したりオフにしたりできます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "항상 사용자가 제어합니다. 언제든지 DayLedger를 일시 정지하거나 끌 수 있습니다."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Вы всегда всё контролируете. Вы можете приостановить или выключить DayLedger в любой момент."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "一切由你掌控。你可以随时暂停或关闭 DayLedger。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "一切由你掌控。你可以隨時暫停或關閉 DayLedger。"
-          }
-        }
-      }
-    },
-    "You are ready to go!" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Alles ist startklar!"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tout est prêt !"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "準備が整いました！"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "모든 준비가 완료되었습니다!"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Всё готово!"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "一切准备就绪！"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "一切準備就緒！"
-          }
-        }
-      }
-    },
-    "You can close this window now" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Du kannst dieses Fenster jetzt schließen"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Vous pouvez maintenant fermer cette fenêtre"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "このウインドウを閉じても大丈夫です"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "이제 이 윈도우를 닫아도 됩니다"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Теперь это окно можно закрыть"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "现在可以关闭此窗口了"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "現在可以關閉此視窗了"
-          }
-        }
-      }
-    },
     "You can customize or create new categories any time." : {
       "extractionState" : "stale",
       "localizations" : {
@@ -58708,52 +55018,6 @@
         }
       }
     },
-    "You're all set" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Alles bereit"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tout est prêt"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "準備完了です"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "모든 준비가 끝났습니다"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Всё готово"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "一切就绪"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "一切就緒"
-          }
-        }
-      }
-    },
     "You've reviewed all your activities so far.\nThe Timeline right panel will be updated with your rating." : {
       "localizations" : {
         "de" : {
@@ -58842,52 +55106,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "你已滑過今天的所有任務"
-          }
-        }
-      }
-    },
-    "Your AI turns each stretch of screen time into timeline cards: what you worked on, the apps you used, and when you got pulled away. Click any card to see the full summary and a timelapse, or to fix its category." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Deine KI macht aus jedem Abschnitt Bildschirmzeit Zeitleistenkarten: woran du gearbeitet hast, welche Apps du genutzt hast und wann du abgelenkt wurdest. Klicke auf eine Karte, um die vollständige Zusammenfassung und einen Zeitraffer zu sehen oder ihre Kategorie zu korrigieren."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Votre IA transforme chaque période de temps d’écran en cartes de chronologie : ce sur quoi vous avez travaillé, les apps utilisées et les moments où vous avez été distrait. Cliquez sur une carte pour voir le résumé complet et une vidéo accélérée, ou pour corriger sa catégorie."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "AI が画面の利用時間を区切りごとにタイムラインカードに変換します。取り組んだ内容、使ったアプリ、気が散ったタイミングがわかります。カードをクリックすると、詳しい要約とタイムラプスの表示やカテゴリーの修正ができます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "AI가 화면 사용 시간의 각 구간을 타임라인 카드로 바꿉니다. 무엇을 작업했는지, 어떤 앱을 썼는지, 언제 주의가 흐트러졌는지 보여 줍니다. 카드를 클릭하면 전체 요약과 타임랩스를 보거나 카테고리를 수정할 수 있습니다."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ваш ИИ превращает каждый отрезок экранного времени в карточки хронологии: над чем вы работали, какими приложениями пользовались и когда отвлекались. Нажмите на любую карточку, чтобы увидеть полную сводку и таймлапс или исправить категорию."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "你的 AI 会把每一段屏幕使用时间整理成时间线卡片：你做了什么、用了哪些 App、何时被打断。点按任意卡片即可查看完整摘要和延时视频，或修正其类别。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "你的 AI 會把每一段螢幕使用時間整理成時間軸卡片：你做了什麼、用了哪些 App、何時被打斷。點按任一卡片即可查看完整摘要和縮時影片，或修正其類別。"
           }
         }
       }
@@ -59165,98 +55383,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "你的第一張卡片已準備就緒！"
-          }
-        }
-      }
-    },
-    "Your first day with DayLedger" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Dein erster Tag mit DayLedger"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Votre première journée avec DayLedger"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "DayLedger との最初の1日"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "DayLedger와 함께하는 첫날"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ваш первый день с DayLedger"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "你使用 DayLedger 的第一天"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "你使用 DayLedger 的第一天"
-          }
-        }
-      }
-    },
-    "Your first DayLedger cards are ready" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Deine ersten DayLedger-Karten sind bereit"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Vos premières cartes DayLedger sont prêtes"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "最初の DayLedger カードの準備ができました"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "첫 DayLedger 카드가 준비되었습니다"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ваши первые карточки DayLedger готовы"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "你的首批 DayLedger 卡片已准备好"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "你的第一批 DayLedger 卡片已準備好"
           }
         }
       }

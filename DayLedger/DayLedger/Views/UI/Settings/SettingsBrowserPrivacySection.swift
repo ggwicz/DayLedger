@@ -46,7 +46,7 @@ struct SettingsBrowserPrivacySection: View {
     }
   }
 
-  /// The same card and the same helper-panel flow onboarding uses, placed
+  /// The same card and the same helper-panel flow as Settings › Permissions, placed
   /// inline so the grant happens where the user hit the wall.
   private var permissionGate: some View {
     VStack(alignment: .leading, spacing: 8) {

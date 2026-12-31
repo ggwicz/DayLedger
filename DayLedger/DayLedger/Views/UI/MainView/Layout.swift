@@ -74,9 +74,6 @@ extension MainView {
         updateCardsToReviewCount()
         loadWeeklyTrackedMinutes()
       }
-      .onChange(of: selectedActivity?.id) {
-        handleSelectedActivityIdChange()
-      }
       // Second observer on selectedIcon: if user returns from Settings and a
       // reset was pending, perform it once. SwiftUI allows multiple onChange
       // handlers for the same value — they fire in declaration order.
@@ -243,11 +240,6 @@ extension MainView {
     )
   }
 
-  private func handleSelectedActivityIdChange() {
-    guard selectedActivity != nil else { return }
-    GettingStarted.markCardOpened()
-  }
-
   private func handleTimelineDataUpdatedNotification(_ notification: Notification) {
     guard selectedIcon == .timeline else { return }
     if let refreshedDay = notification.userInfo?["dayString"] as? String {
@@ -335,7 +327,13 @@ extension MainView {
       showScreenRecordingPermissionNotice = false
       return
     }
-    guard AppState.shared.getSavedPreference() == true || appState.isRecording else { return }
+    guard
+      ScreenRecordingPermissionNotice.shouldShow(
+        isGranted: ScreenRecordingPermissionNotice.isGranted,
+        isCaptureFailing: screenCaptureIsFailing,
+        savedPreference: AppState.shared.getSavedPreference(),
+        isRecording: appState.isRecording)
+    else { return }
 
     withAnimation(.spring(response: 0.28, dampingFraction: 0.9)) {
       showScreenRecordingPermissionNotice = true
@@ -345,7 +343,15 @@ extension MainView {
   private func handleAppDidBecomeActive() {
     if ScreenRecordingPermissionNotice.isGranted && !screenCaptureIsFailing {
       showScreenRecordingPermissionNotice = false
-      didDismissScreenRecordingPermissionNoticeThisSession = false
+      if didDismissScreenRecordingPermissionNoticeThisSession {
+        didDismissScreenRecordingPermissionNoticeThisSession = false
+        AppDelegate.allowTermination = false
+        if AppState.shared.getSavedPreference() != false,
+          RecordingControl.currentMode() == .stopped
+        {
+          RecordingControl.start()
+        }
+      }
     }
 
     showWaitingProviderProblemIfNeeded()
@@ -427,6 +433,11 @@ extension MainView {
     screenCaptureIsFailing = false
     withAnimation(.spring(response: 0.25, dampingFraction: 0.92)) {
       showScreenRecordingPermissionNotice = false
+    }
+    if !ScreenRecordingPermissionNotice.isGranted {
+      // System Settings quits and reopens the app once access is on.
+      AppDelegate.permitTermination()
+      ScreenRecordingPermissionNotice.requestAccess()
     }
     ScreenRecordingPermissionNotice.openSystemSettings()
   }
@@ -900,7 +911,7 @@ private struct ScreenRecordingPermissionNoticeView: View {
             .fontWeight(.semibold)
             .foregroundColor(theme.textPrimary)
 
-          Text("DayLedger cannot update your timeline until access is restored.")
+          Text("Periodic screenshots let DayLedger write your timeline for you.")
             .font(.custom("Figtree", size: 12))
             .foregroundColor(theme.textSecondary)
             .fixedSize(horizontal: false, vertical: true)

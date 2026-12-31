@@ -2,7 +2,7 @@
 //  SettingsView.swift
 //  DayLedger
 //
-//  Settings screen with onboarding-inspired styling and split layout
+//  Settings screen with split layout
 //
 
 import Foundation
