@@ -27,7 +27,7 @@ final class BrowserWindowClassifierTests: XCTestCase {
     // Measured: the incognito button's AXTitle and AXDescription are both
     // exactly "Incognito", in the slot a normal window gives the profile name.
     let signals = BrowserWindowSignals(
-      windowTitle: "New Tab - Google Chrome - Jerry",
+      windowTitle: "New Tab - Google Chrome - Example",
       controlLabels: ["Incognito", "Incognito"],
       url: "chrome://newtab/"
     )
@@ -46,8 +46,8 @@ final class BrowserWindowClassifierTests: XCTestCase {
 
   func testChromeNormalWindowIsNotPrivate() {
     let signals = BrowserWindowSignals(
-      windowTitle: "Inbox (12) - mail.google.com - Google Chrome - Jerry",
-      controlLabels: ["Jerry", "Reload"],
+      windowTitle: "Inbox (12) - mail.google.com - Google Chrome - Example",
+      controlLabels: ["Example", "Reload"],
       locationFieldDescriptions: ["Address and search bar"],
       url: "https://mail.google.com/mail/u/6/#inbox"
     )
@@ -68,7 +68,7 @@ final class BrowserWindowClassifierTests: XCTestCase {
     // A page element saying the word is not the toolbar badge: the badge's
     // whole label is the token, a sentence isn't.
     let signals = BrowserWindowSignals(
-      windowTitle: "How to use Chrome - Google Chrome - Jerry",
+      windowTitle: "How to use Chrome - Google Chrome - Example",
       controlLabels: ["Open an Incognito window"]
     )
     XCTAssertEqual(BrowserWindowClassifier.classify(family: .chromium, signals: signals), .normal)

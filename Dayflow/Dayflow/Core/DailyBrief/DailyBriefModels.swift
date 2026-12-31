@@ -49,7 +49,7 @@ struct DailyBriefLink: Codable, Hashable, Sendable {
 
 /// One note someone left about a docket task, quoted or summarized from where they said it.
 struct DailyBriefFeedbackNote: Codable, Hashable, Sendable {
-  /// Full name, e.g. "Jerry Liu".
+  /// Full name, e.g. "Ada Lovelace".
   var name: String
   /// Where it was said, e.g. "#maggie, Oct 21" or "Huddle notes, Oct 22".
   var source: String?

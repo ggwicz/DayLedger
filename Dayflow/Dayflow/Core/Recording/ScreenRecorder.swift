@@ -166,7 +166,7 @@ final class ScreenRecorder: NSObject, @unchecked Sendable {
     set { displayLock.withLock { _cachedDisplay = newValue } }
   }
 
-  // Throttling (issue #381): every ScreenCaptureKit request makes macOS re-check
+  // Throttling: every ScreenCaptureKit request makes macOS re-check
   // the Screen Recording grant, and a burst of them can make it show the
   // permission prompt even though access is on. All of these live on `q`.
   private let monitor = ScreenCaptureMonitor.shared
@@ -922,7 +922,7 @@ final class ScreenRecorder: NSObject, @unchecked Sendable {
 
   /// Waits a few seconds before resuming: right after wake/unlock macOS is busy,
   /// and ScreenCaptureKit requests then are the ones that trigger the spurious
-  /// permission prompt (issue #381).
+  /// permission prompt.
   private func resumeRecording(after delay: TimeInterval, context: String) {
     q.asyncAfter(deadline: .now() + delay) { [weak self] in
       guard let self else { return }

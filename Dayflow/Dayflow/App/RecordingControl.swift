@@ -37,7 +37,7 @@ enum RecordingControl {
   static func start() {
     Task { @MainActor in
       // Preflight only: an SCShareableContent probe here would be one more
-      // ScreenCaptureKit request for macOS to re-check (issue #381), and the
+      // ScreenCaptureKit request for macOS to re-check, and the
       // recorder handles a start that fails anyway.
       guard ScreenRecordingPermissionNotice.isGranted else {
         print("[RecordingControl] Screen recording permission not granted; start ignored")

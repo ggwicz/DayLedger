@@ -103,7 +103,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
         // Permission granted - restore saved preference or default to ON.
         // No extra SCShareableContent probe here: every ScreenCaptureKit call makes
-        // macOS re-check the grant (issue #381), and the recorder's own start
+        // macOS re-check the grant, and the recorder's own start
         // retries with backoff if capture really can't begin.
         await MainActor.run {
           let savedPref = AppState.shared.getSavedPreference()

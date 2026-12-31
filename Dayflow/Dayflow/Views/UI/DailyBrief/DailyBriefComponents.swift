@@ -361,15 +361,15 @@ enum DailyBriefLinks {
     return true
   }
 
-  /// https://teleport-labs.slack.com/archives/C0B1BC1TJNN/p1794427192743539
-  /// → slack://channel?team=T077AB269M4&id=C0B1BC1TJNN&message=1794427192.743539
+  /// https://example.slack.com/archives/C00000000/p1700000000000000
+  /// → slack://channel?team=T00000000&id=C00000000&message=1700000000.000000
   ///
   /// slack:// links need the workspace ID, which isn't in the web link, so it's looked
   /// up in the Slack app's own list of signed-in workspaces. nil when the link isn't a
   /// Slack message link or the Slack app isn't signed in to that workspace.
   static func slackAppURL(for url: URL) -> URL? {
     guard let host = url.host, host.hasSuffix(".slack.com") else { return nil }
-    let parts = url.pathComponents  // ["/", "archives", "C0B1BC1TJNN", "p1794427192743539"]
+    let parts = url.pathComponents  // ["/", "archives", "C00000000", "p1700000000000000"]
     guard parts.count >= 3, parts[1] == "archives",
       let teamID = slackWorkspaceIDs()[host]
     else { return nil }
@@ -381,7 +381,7 @@ enum DailyBriefLinks {
       URLQueryItem(name: "team", value: teamID),
       URLQueryItem(name: "id", value: parts[2]),
     ]
-    // "p1794427192743539" is the message timestamp 1794427192.743539 without the dot.
+    // "p1700000000000000" is the message timestamp 1700000000.000000 without the dot.
     if parts.count >= 4, parts[3].hasPrefix("p"), parts[3].count > 7 {
       let digits = String(parts[3].dropFirst())
       let timestamp = "\(digits.dropLast(6)).\(digits.suffix(6))"
@@ -396,7 +396,7 @@ enum DailyBriefLinks {
     return components.url
   }
 
-  /// Workspace web host ("teleport-labs.slack.com") → workspace ID ("T077AB269M4"),
+  /// Workspace web host ("example.slack.com") → workspace ID ("T00000000"),
   /// read from the Slack desktop app's saved state.
   private static func slackWorkspaceIDs() -> [String: String] {
     let stateURL = URL(fileURLWithPath: NSHomeDirectory())

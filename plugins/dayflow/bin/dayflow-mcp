@@ -13,5 +13,5 @@ do
   fi
 done
 
-echo "Dayflow is not installed. Get it at https://dayflow.so, then restart this plugin." >&2
+echo "Dayflow is not installed. Get it at https://github.com/ggwicz/DayLedger, then restart this plugin." >&2
 exit 1

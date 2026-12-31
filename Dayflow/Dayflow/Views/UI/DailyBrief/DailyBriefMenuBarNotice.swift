@@ -4,7 +4,7 @@
 //
 //  The "your brief is ready" card that floats just under the Dayflow menu bar
 //  icon when today's brief finishes. Clicking it opens Dayflow on the Timeline
-//  with the brief on top. Design: Daily Figma file, node 177:5337.
+//  with the brief on top.
 //
 
 import AppKit

@@ -265,7 +265,7 @@ extension StorageManager {
     let encoder = JSONEncoder()
     let meta = TimelineMetadata(
       distractions: nil,
-      appSites: AppSites(primary: "dayflow.so", secondary: nil),
+      appSites: AppSites(primary: nil, secondary: nil),
       isBackupGenerated: nil,
       idle: nil
     )

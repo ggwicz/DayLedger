@@ -3,9 +3,8 @@
 //  Dayflow
 //
 //  The "Introducing Dayflow Daily Briefs" walkthrough: four steps, then an envelope whose
-//  seal opens the first brief (Figma › Daily: 563:10268, 563:28112, 563:28687 + 563:31262,
-//  563:32024). It's a bundled web page, DailyBriefIntro.html, because its animations were
-//  built in HTML; edit them in scripts/daily_brief_intro/src and run build.py.
+//  seal opens the first brief. It's a bundled web page, DailyBriefIntro.html, because its
+//  animations were built in HTML; edit them in scripts/daily_brief_intro/src and run build.py.
 //
 //  The page talks back through the "dailyBriefIntro" message handler:
 //    {command: "ready"}, {command: "step", index}, {command: "finish"}, {command: "skip", step}

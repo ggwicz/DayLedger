@@ -6,7 +6,7 @@
 import ObjectiveC
 import QuartzCore
 
-/// Works around a SwiftUI/AppKit race that renders `Text` upside down (#295).
+/// Works around a SwiftUI/AppKit race that renders `Text` upside down.
 ///
 /// AppKit derives each layer's `geometryFlipped` from the view's `isFlipped`
 /// relative to its ancestors. When a SwiftUI view is inserted mid-transaction

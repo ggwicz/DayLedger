@@ -4,10 +4,10 @@
   "description": "Ask about your day. Dayflow's timeline of what you worked on, read locally from your Mac.",
   "author": {
     "name": "Dayflow",
-    "url": "https://dayflow.so"
+    "url": "https://github.com/ggwicz/DayLedger"
   },
-  "homepage": "https://dayflow.so",
-  "repository": "https://github.com/JerryZLiu/Dayflow",
+  "homepage": "https://github.com/ggwicz/DayLedger",
+  "repository": "https://github.com/ggwicz/DayLedger",
   "license": "MIT",
   "keywords": [
     "time tracking",
@@ -32,7 +32,7 @@
       "Read",
       "Write"
     ],
-    "websiteURL": "https://dayflow.so",
+    "websiteURL": "https://github.com/ggwicz/DayLedger",
     "composerIcon": "./assets/icon.svg",
     "logo": "./assets/icon.svg",
     "logoDark": "./assets/icon-dark.svg",

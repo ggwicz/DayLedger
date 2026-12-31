@@ -84,7 +84,7 @@ struct DayflowApp: App {
   @AppStorage("useBlankUI") private var useBlankUI = false
   // Must be the shared instance: the agent bridge (AgentWriteHandlers) writes to
   // CategoryStore.shared, and a second in-memory copy here would overwrite those
-  // edits on the next UI-triggered save (GitHub issue #375).
+  // edits on the next UI-triggered save.
   @StateObject private var categoryStore = CategoryStore.shared
 
   init() {

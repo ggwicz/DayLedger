@@ -2,7 +2,7 @@
 //  ScreenCaptureMonitor.swift
 //  Dayflow
 //
-//  Screen availability for ScreenCaptureKit requests (issue #381).
+//  Screen availability for ScreenCaptureKit requests.
 //
 //  macOS's permission daemon (tccd) re-checks Dayflow's code signature on
 //  every ScreenCaptureKit request. Under a burst of requests it can fail to

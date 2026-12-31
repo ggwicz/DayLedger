@@ -5,7 +5,7 @@
 
 import SwiftUI
 
-// Compact month calendar popover (Figma 4291:4828).
+// Compact month calendar popover.
 // Single-variant rendering: every day is a cell in a flat grid, with the
 // selected date shown as an 18pt orange circle. No week-pill; week-mode
 // indication is conveyed elsewhere in the UI (the Day/Week toggle + the

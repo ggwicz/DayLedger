@@ -1,5 +1,4 @@
-/* Daily Briefs · intro modal. Figma: Daily › 563:10268 (step 1), 563:28112 (2), 563:28687 (3),
-   563:31262 (4), 563:32024 (5). The frame is laid out at Figma's 1192 × 680 and scaled to fit.
+/* Daily Briefs · intro modal. The frame is laid out at Figma's 1192 × 680 and scaled to fit.
    Every right-hand illustration is animated: an entrance when its step opens, then an idle loop.
    In-app copy: only the 730 × 422 modal, which fills the web view. */
 
@@ -55,7 +54,7 @@ body { -webkit-user-select: none; user-select: none; cursor: default; }
 .step.is-active .copy > *:nth-child(2) { animation-delay: 0.08s; }
 @keyframes copy-in { from { opacity: 0; transform: translateY(8px); } }
 
-/* ---------- Next button (Figma Button 49:3328, Primary · Medium 36) ---------- */
+/* ---------- Next button (Figma Button, Primary · Medium 36) ---------- */
 .next-btn {
   position: absolute; left: 32px; top: 353px; width: 282px; height: 44px; z-index: 2;
   display: flex; align-items: center; justify-content: center; gap: 4px; padding: 0 24px;

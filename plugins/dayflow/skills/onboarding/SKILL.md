@@ -9,7 +9,7 @@ Call `get_status` with `{}`.
 
 - If the Dayflow tools are missing or the call fails because no data was
   found, the Dayflow Mac app is not installed or has not recorded yet. Tell
-  the user to install it from https://dayflow.so, finish its onboarding, and
+  the user to install it from https://github.com/ggwicz/DayLedger, finish its onboarding, and
   let it record for about fifteen minutes. Stop there.
 - If `last_capture_at` is more than an hour old, mention that recording looks
   paused and that they can resume it from Dayflow's menu bar icon.

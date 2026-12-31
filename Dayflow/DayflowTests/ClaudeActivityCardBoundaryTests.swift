@@ -54,7 +54,7 @@ final class ClaudeActivityCardBoundaryTests: XCTestCase {
   }
 
   func testFreshSegmentAfterGapRewritesOnlyCurrentBatch() {
-    // Issue #399: cards before a capture gap must survive the next batch's rewrite.
+    // Cards before a capture gap must survive the next batch's rewrite.
     let currentObservation = observation(
       batchId: 82,
       start: localTimestamp(hour: 16, minute: 26) + 38,
@@ -188,7 +188,7 @@ final class ClaudeActivityCardBoundaryTests: XCTestCase {
   }
 
   func testLateBatchIsNotShownNewerBatchCard() {
-    // Issue #366: an earlier batch finishes after the next batch already wrote its card. The
+    // An earlier batch finishes after the next batch already wrote its card. The
     // newer card starts at a rounded-down minute inside this span, so storage keeps it by its
     // batch, not by this span.
     let currentObservation = observation(
