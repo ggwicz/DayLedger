@@ -21,8 +21,8 @@
 - **Test Command:** `xcodebuild test -project DayLedger/DayLedger.xcodeproj -scheme DayLedger -destination 'platform=macOS' -only-testing:DayLedgerTests`
 - **Single Test Command:** `xcodebuild test -project DayLedger/DayLedger.xcodeproj -scheme DayLedger -destination 'platform=macOS' -only-testing:DayLedgerTests/<TestClass>`
 - **Lint/Format:** none configured
-- **Build Command:** `xcodebuild build -project DayLedger/DayLedger.xcodeproj -scheme DayLedger -configuration Debug -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO`
-- **Required Env Vars:** none for a local build. Release scripts read `scripts/release.env`: `SIGN_ID`, `NOTARY_PROFILE`
+- **Build Command:** `xcodebuild build -project DayLedger/DayLedger.xcodeproj -scheme DayLedger -configuration Debug -destination 'platform=macOS'`
+- **Required Env Vars:** none for a local build. Optional build setting in `DayLedger/Config/LocalSecrets.xcconfig`: `DEVELOPMENT_TEAM`. Release scripts read `scripts/release.env`: `SIGN_ID`, `NOTARY_PROFILE`
 
 ## Commits
 
@@ -76,5 +76,3 @@ Rules for one directory live in `<directory>/AGENTS.md` with a sibling `CLAUDE.m
 - `DayLedger/DayLedger/` is a file-system-synchronized group that copies resources flat into the bundle; two resources with the same file name collide.
 - The two test files in the top-level `DayLedgerTests/` belong to no target and never run; add tests under `DayLedger/DayLedgerTests/`.
 - Unit tests are hosted in the app, so a test run launches it.
-- The project's development team is the original author's; a build without `CODE_SIGNING_ALLOWED=NO` fails signing on any other machine.
-- Git in this checkout refuses the original project's address; the manual steps are in the [upstream remote note](docs/upstream-remote.md).
