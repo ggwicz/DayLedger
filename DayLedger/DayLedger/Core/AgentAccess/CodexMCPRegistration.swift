@@ -278,6 +278,8 @@ private enum CodexMCPCommandRunner {
     process.standardOutput = stdoutPipe
     process.standardError = stderrPipe
 
+    let processFinished = DispatchSemaphore(value: 0)
+    process.terminationHandler = { _ in processFinished.signal() }
     do {
       try process.run()
     } catch {
@@ -294,12 +296,6 @@ private enum CodexMCPCommandRunner {
     )
     stdoutReader.start()
     stderrReader.start()
-
-    let processFinished = DispatchSemaphore(value: 0)
-    DispatchQueue.global(qos: .utility).async {
-      process.waitUntilExit()
-      processFinished.signal()
-    }
 
     if processFinished.wait(timeout: .now() + timeout) == .timedOut {
       process.terminate()

@@ -941,17 +941,14 @@ struct ChatCLIProcessRunner {
       }
     }
 
+    let semaphore = DispatchSemaphore(value: 0)
+    process.terminationHandler = { _ in semaphore.signal() }
     try process.run()
     defer {
       cleanupStreamingResources()
     }
 
     let timeoutSeconds = Constants.timeoutSeconds
-    let semaphore = DispatchSemaphore(value: 0)
-    DispatchQueue.global().async {
-      process.waitUntilExit()
-      semaphore.signal()
-    }
     let result = Self.waitForExit(semaphore, timeoutSeconds: timeoutSeconds)
     if result == .timedOut {
       process.terminate()
@@ -1739,6 +1736,8 @@ struct ChatCLIProcessRunner {
     let stderrHandle = stderrPipe.fileHandleForReading
     process.standardError = stderrPipe
 
+    let semaphore = DispatchSemaphore(value: 0)
+    process.terminationHandler = { _ in semaphore.signal() }
     try process.run()
     let stdoutReader = BufferedPipeReader(
       handle: stdoutHandle, label: "ChatCLI.StdoutCollector")
@@ -1759,11 +1758,6 @@ struct ChatCLIProcessRunner {
       }
     }
 
-    let semaphore = DispatchSemaphore(value: 0)
-    DispatchQueue.global().async {
-      process.waitUntilExit()
-      semaphore.signal()
-    }
     let result = Self.waitForExit(semaphore, timeoutSeconds: timeoutSeconds)
     if result == .timedOut {
       try? stdinPipe?.fileHandleForWriting.close()

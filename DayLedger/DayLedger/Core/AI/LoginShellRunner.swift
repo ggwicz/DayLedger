@@ -76,16 +76,12 @@ struct LoginShellRunner {
     process.standardError = stderrPipe
     process.standardInput = FileHandle.nullDevice
 
+    let semaphore = DispatchSemaphore(value: 0)
+    process.terminationHandler = { _ in semaphore.signal() }
     do {
       try process.run()
     } catch {
       return LoginShellResult(stdout: "", stderr: error.localizedDescription, exitCode: -1)
-    }
-
-    let semaphore = DispatchSemaphore(value: 0)
-    DispatchQueue.global().async {
-      process.waitUntilExit()
-      semaphore.signal()
     }
 
     let result = semaphore.wait(timeout: .now() + timeout)

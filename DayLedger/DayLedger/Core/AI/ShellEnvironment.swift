@@ -194,6 +194,8 @@ final class ShellEnvironment: @unchecked Sendable {
     let reader = ChatCLIProcessRunner.BufferedPipeReader(
       handle: stdoutPipe.fileHandleForReading, label: "ShellEnvironment.Stdout")
 
+    let exited = DispatchSemaphore(value: 0)
+    process.terminationHandler = { _ in exited.signal() }
     do {
       try process.run()
     } catch {
@@ -201,11 +203,6 @@ final class ShellEnvironment: @unchecked Sendable {
     }
     reader.start()
 
-    let exited = DispatchSemaphore(value: 0)
-    DispatchQueue.global().async {
-      process.waitUntilExit()
-      exited.signal()
-    }
     if exited.wait(timeout: .now() + readTimeout) == .timedOut {
       process.terminate()
       return ShellRead(shellPath: shell, outcome: .timedOut, values: [:])
@@ -256,17 +253,14 @@ final class ShellEnvironment: @unchecked Sendable {
     let stdoutPipe = Pipe()
     process.standardOutput = stdoutPipe
 
+    let exited = DispatchSemaphore(value: 0)
+    process.terminationHandler = { _ in exited.signal() }
     do {
       try process.run()
     } catch {
       return nil
     }
 
-    let exited = DispatchSemaphore(value: 0)
-    DispatchQueue.global().async {
-      process.waitUntilExit()
-      exited.signal()
-    }
     if exited.wait(timeout: .now() + launchctlTimeout) == .timedOut {
       process.terminate()
       return nil
