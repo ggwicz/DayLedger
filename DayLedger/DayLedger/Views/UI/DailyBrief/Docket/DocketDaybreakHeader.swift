@@ -14,8 +14,7 @@ struct DocketDaybreakHeader: View {
   let date: Date
   /// False when there's no docket, so the heading under the date is left out.
   var showsIntro = true
-  /// Only the date: the reading-first layout moves the heading down to the deck, and
-  /// the full height would leave an empty band under the date.
+  /// Only the date: without a docket the full height would leave an empty band under it.
   var isCompact = false
 
   @ObservedObject private var ui = DocketUIState.shared
@@ -194,34 +193,6 @@ struct DocketDaybreakHeader: View {
     }
     .frame(maxWidth: .infinity, alignment: .top)
     // Opening fades fast and slides with the card; closing waits a beat, like the prototype.
-    .animation(isOpen ? DocketMotion.ease(0.46) : DocketMotion.ease(0.5).delay(0.06), value: isOpen)
-    .allowsHitTesting(!isOpen)
-  }
-}
-
-/// "Take these off your plate", drawn right above the card stack instead of in the
-/// header, for the half of the layout test that puts the reading sections on top.
-/// It dims and slides up with the header's copy while a prompt is open.
-struct DocketDeckHeading: View {
-  @ObservedObject private var ui = DocketUIState.shared
-
-  var body: some View {
-    let isOpen = ui.isPromptOpen
-    return VStack(spacing: 4) {
-      Text("Take these off your plate")
-        .font(DailyBriefFonts.serif(24))
-        .foregroundStyle(Color(hex: "474747"))
-        .frame(height: 28.8)
-      Text("Let your agents complete these tasks for you.")
-        .font(DailyBriefFonts.sans(14))
-        .foregroundStyle(Color(hex: "8A8A8A"))
-        .frame(height: 16)
-    }
-    .frame(maxWidth: .infinity)
-    // The gap the header leaves between this copy and the deck.
-    .padding(.bottom, 43)
-    .opacity(isOpen ? 0 : 1)
-    .offset(y: isOpen ? -64 : 0)
     .animation(isOpen ? DocketMotion.ease(0.46) : DocketMotion.ease(0.5).delay(0.06), value: isOpen)
     .allowsHitTesting(!isOpen)
   }

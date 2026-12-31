@@ -23,35 +23,6 @@ final class DailyBriefStore: ObservableObject {
 
   // MARK: - Access
 
-  /// Whether the reading and news sections go first this launch. nil until the debug
-  /// toggle sets it, which leaves the usual order.
-  private var resolvedReadingFirst: Bool?
-
-  /// The two sections the other page order moves above the task stack.
-  static let readingFirstKinds: [DailyBriefSectionKind] = [.relatedReading, .industryNews]
-
-  /// The reading and news sections go above the task stack.
-  var showsReadingFirst: Bool { resolvedReadingFirst ?? false }
-
-  /// The name of the page order in use. "unassigned" means nothing has set it, so the
-  /// usual layout is shown.
-  var layoutVariant: String {
-    guard let resolvedReadingFirst else { return "unassigned" }
-    return resolvedReadingFirst ? "reading_first" : "docket_first"
-  }
-
-  /// The page's sections split around the task stack, in the order they're drawn.
-  func pageSections(_ brief: DailyBrief)
-    -> (aboveDocket: [DailyBriefSectionKind], belowDocket: [DailyBriefSectionKind])
-  {
-    let others = DailyBriefSectionItems.visibleKinds(brief, store: self).filter { $0 != .docket }
-    guard showsReadingFirst else { return ([], others) }
-    return (
-      others.filter { Self.readingFirstKinds.contains($0) },
-      others.filter { !Self.readingFirstKinds.contains($0) }
-    )
-  }
-
   private static let userEnabledKey = "dailyBriefEnabled"
 
   /// The brief prefers a day with at least this much recorded activity, and settles for any.
@@ -522,16 +493,10 @@ final class DailyBriefStore: ObservableObject {
       brief?.userState.hasBeenShown = true
       persistBrief()
     }
-    // The intro walkthrough covers the page, so sections seen start counting
-    // once it's out of the way.
-    if !showsIntro {
-      beginVisit()
-    }
   }
 
   func dismiss() {
     let wasPresented = isPresented
-    endVisit()
     route = nil
     isPresented = false
     showsIntro = false
@@ -588,13 +553,6 @@ final class DailyBriefStore: ObservableObject {
     guard showsIntro else { return }
     UserDefaults.standard.set(true, forKey: Self.introSeenKey)
     showsIntro = false
-    beginVisit()
-  }
-
-  /// Debug: flips this launch to the other page order, so both orders can be seen.
-  func debugToggleReadingFirst() {
-    objectWillChange.send()
-    resolvedReadingFirst = !showsReadingFirst
   }
 
   /// Debug: forgets that the intro was seen and opens the brief with it on top.
@@ -602,40 +560,6 @@ final class DailyBriefStore: ObservableObject {
     UserDefaults.standard.set(false, forKey: Self.introSeenKey)
     dismiss()
     present()
-  }
-
-  // MARK: - Visit tracking
-
-  /// One stretch of the brief being open, from present() to dismiss().
-  private struct Visit {
-    /// Sections that scrolled into view, in the order they did.
-    var seenSections: [String] = []
-  }
-
-  private var visit: Visit?
-  /// Goes up when a visit starts. The page's seen markers watch it, so parts already on
-  /// screen when the visit starts (under the intro, say) are reported then.
-  @Published private(set) var visitNumber = 0
-
-  /// Section names for the two parts of the page that aren't brief sections.
-  static let savedRowName = "saved"
-  static let pageBottomName = "bottom"
-
-  private func beginVisit() {
-    guard visit == nil else { return }
-    visit = Visit()
-    visitNumber += 1
-  }
-
-  /// A section scrolled into view. Counted once per visit.
-  func markSectionSeen(_ section: String) {
-    guard visit != nil, !visit!.seenSections.contains(section) else { return }
-    visit!.seenSections.append(section)
-  }
-
-  private func endVisit() {
-    guard visit != nil else { return }
-    self.visit = nil
   }
 
   func dismissReadyNotice() {
