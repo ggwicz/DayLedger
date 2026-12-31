@@ -7,7 +7,7 @@ assignees: ''
 
 ---
 
-This is for reporting bugs/issues and not feature requests (Feature requests should go in Discussions, this helps me track bugs more effectively)
+This template is for reporting bugs and unexpected behavior.
 
   **Describe the bug**
   A clear and concise description of what the bug is.
