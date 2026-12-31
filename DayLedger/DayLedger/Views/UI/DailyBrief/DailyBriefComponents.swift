@@ -199,7 +199,6 @@ enum DailyBriefApps {
     case "chrome": return "Chrome"
     case "zoom": return "Zoom"
     case "jira": return "Jira"
-    case "posthog": return "PostHog"
     case "x", "twitter": return "X"
     default:
       return app.replacingOccurrences(of: "_", with: " ").capitalized
@@ -221,7 +220,6 @@ enum DailyBriefApps {
     case "github": return "github.com"
     case "zoom": return "zoom.us"
     case "jira": return "atlassian.com"
-    case "posthog": return "posthog.com"
     case "x", "twitter": return "x.com"
     default: return nil
     }

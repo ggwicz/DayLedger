@@ -238,7 +238,7 @@ extension GemmaBackupProvider {
     REQUIRED DETAILS FOR EACH FRAME:
     1. EXACT APP/SITE: Name the specific application (e.g., "VS Code", "Xcode", "Safari on twitter.com", "Terminal running npm")
     2. SPECIFIC ACTION: What is the user actively doing? (e.g., "typing code", "reading article", "scrolling feed", "debugging error", "running command")
-    3. VISIBLE CONTENT: What specific content is shown? (e.g., "Swift function called fetchUserData", "PostHog dashboard showing DAU chart", "Google search for 'tokyo restaurants'")
+    3. VISIBLE CONTENT: What specific content is shown? (e.g., "Swift function called fetchUserData", "dashboard showing DAU chart", "Google search for 'tokyo restaurants'")
     4. UI STATE: Any relevant UI details (e.g., "error dialog visible", "loading spinner", "dropdown menu open", "cursor in search bar")
 
     BAD (too vague): "User is using a code editor"

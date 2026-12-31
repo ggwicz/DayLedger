@@ -163,8 +163,6 @@ struct WeeklyTreemapSnapshot {
             id: "dayledger", name: "DayLedger", duration: hours(2, 24), change: .positive(24)),
           WeeklyTreemapApp(
             id: "clickup", name: "ClickUp", duration: hours(0, 53), change: .negative(9)),
-          WeeklyTreemapApp(
-            id: "posthog", name: "PostHog", duration: hours(0, 21), change: .neutral(1)),
         ]
       ),
       WeeklyTreemapCategory(
@@ -278,8 +276,6 @@ struct WeeklyTreemapSnapshot {
           WeeklyTreemapApp(
             id: "clickup", name: "ClickUp", duration: hours(4, 24), change: .negative(12)),
           WeeklyTreemapApp(id: "slack", name: "Slack", duration: hours(3, 28), change: .neutral(2)),
-          WeeklyTreemapApp(
-            id: "posthog", name: "PostHog", duration: hours(1, 52), change: .positive(4)),
         ]
       ),
       WeeklyTreemapCategory(
