@@ -30,134 +30,116 @@ extension CodexProvider {
     var model = modelConfiguration.model
     let effort = modelConfiguration.reasoningEffort
     var lastRun: ChatCLIRunResult?
-    var attempt = 1
 
-    do {
-      let frames = try await OneStepTimelineFrames.write(
-        screenshots, maxHeight: Self.timelineFrameMaxHeight,
-        directoryPrefix: "DayLedger-codex-timeline")
-      defer { frames.cleanup() }
+    let frames = try await OneStepTimelineFrames.write(
+      screenshots, maxHeight: Self.timelineFrameMaxHeight,
+      directoryPrefix: "DayLedger-codex-timeline")
+    defer { frames.cleanup() }
 
-      // The window stands in for the observations the two-step path would have, so the same
-      // rules decide which previous cards connect to this batch and what the cards must cover.
-      let window = Observation(
-        id: nil,
-        batchId: batchId ?? -1,
-        startTs: frames.windowStart,
-        endTs: frames.windowEnd,
-        observation: "",
-        metadata: nil,
-        llmModel: model,
-        createdAt: Date()
+    // The window stands in for the observations the two-step path would have, so the same
+    // rules decide which previous cards connect to this batch and what the cards must cover.
+    let window = Observation(
+      id: nil,
+      batchId: batchId ?? -1,
+      startTs: frames.windowStart,
+      endTs: frames.windowEnd,
+      observation: "",
+      metadata: nil,
+      llmModel: model,
+      createdAt: Date()
+    )
+    let plan = makeClaudeCardGenerationPlan(
+      observations: [window],
+      context: ActivityGenerationContext(
+        batchObservations: [window],
+        existingCards: context.existingCards,
+        currentTime: context.currentTime,
+        categories: context.categories,
+        hasPreviousCardWithinFiveMinutes: context.hasPreviousCardWithinFiveMinutes
       )
-      let plan = makeClaudeCardGenerationPlan(
-        observations: [window],
-        context: ActivityGenerationContext(
-          batchObservations: [window],
-          existingCards: context.existingCards,
-          currentTime: context.currentTime,
-          categories: context.categories,
-          hasPreviousCardWithinFiveMinutes: context.hasPreviousCardWithinFiveMinutes
-        )
-      )
-      let previousCards = plan.context.existingCards
-      let accessibilityLog = await OneStepTimelineAccessibilityLog.load(
-        windowStart: frames.windowStart, windowEnd: frames.windowEnd, batchId: batchId)
-      let basePrompt = buildTimelinePrompt(
-        frames: frames, previousCards: previousCards, categories: context.categories,
-        accessibilityLog: accessibilityLog)
-      let imagePaths = frames.frames.map(\.url.path)
-      var currentPrompt = basePrompt
-      var lastError: Error?
+    )
+    let previousCards = plan.context.existingCards
+    let accessibilityLog = await OneStepTimelineAccessibilityLog.load(
+      windowStart: frames.windowStart, windowEnd: frames.windowEnd, batchId: batchId)
+    let basePrompt = buildTimelinePrompt(
+      frames: frames, previousCards: previousCards, categories: context.categories,
+      accessibilityLog: accessibilityLog)
+    let imagePaths = frames.frames.map(\.url.path)
+    var currentPrompt = basePrompt
+    var lastError: Error?
 
-      for currentAttempt in 1...Self.timelineMaxAttempts {
-        attempt = currentAttempt
-        do {
-          let run = try await runTimelineTurn(
-            prompt: currentPrompt, imagePaths: imagePaths, model: model, reasoningEffort: effort)
-          lastRun = run
-          guard run.exitCode == 0 else {
-            throw NSError(
-              domain: "ChatCLI", code: Int(run.exitCode),
-              userInfo: [
-                NSLocalizedDescriptionKey: run.failureMessage(toolName: "codex"),
-                "partialStderr": run.stderr,
-              ])
-          }
-
-          // An outer boundary a minute or two off the window is moved onto it, not sent back.
-          let cards = ClaudeOutputValidator.snappingOuterEdges(
-            normalizeCards(
-              try parseCards(from: run.stdout, stderr: run.stderr),
-              descriptors: context.categories),
-            existingCards: previousCards, observations: [window])
-          do {
-            try ClaudeOutputValidator.validateActivityCards(
-              cards, existingCards: previousCards, observations: [window])
-          } catch {
-            let detail = error.localizedDescription
-            lastError = NSError(
-              domain: "ChatCLI", code: -93, userInfo: [NSLocalizedDescriptionKey: detail])
-            // Each run is a fresh session with the images attached again, so the correction
-            // rides on the original prompt.
-            currentPrompt =
-              basePrompt + "\n\nPREVIOUS ATTEMPT FAILED - FIX THE FOLLOWING:\n" + detail
-              + "\n\nThe cards together must cover the previous cards' time and the new window, "
-              + formatTimestampForPrompt(frames.windowStart) + " to "
-              + formatTimestampForPrompt(frames.windowEnd)
-              + ", with no gaps and no overlaps. Every card except the last must be 10 to 60 "
-              + "minutes long. Return JSON only."
-            print("[ChatCLI] generate_timeline validation failed (attempt \(attempt)): \(detail)")
-            continue
-          }
-
-          let observations = OneStepTimelineObservations.make(
-            from: cards,
-            windowStart: frames.windowStart,
-            windowEnd: frames.windowEnd,
-            batchId: batchId,
-            model: model
-          )
-          logSuccess(
-            ctx: makeCtx(
-              batchId: batchId, operation: "generate_timeline", model: model,
-              startedAt: callStart, attempt: attempt),
-            finishedAt: run.finishedAt, stdout: run.stdout, stderr: run.stderr,
-            responseHeaders: tokenHeaders(from: run.usage))
-          let llmCall = makeLLMCall(
-            start: callStart, end: run.finishedAt, input: currentPrompt, output: run.stdout)
-          return (cards, observations, plan.rewriteSpan, llmCall)
-        } catch {
-          // A batch stopped for sleep sees the runner's timeout error, not CancellationError.
-          if error is CancellationError || Task.isCancelled { throw error }
-          if currentAttempt < Self.timelineMaxAttempts,
-            let fallback = Self.availabilityFallback(
-              for: model, error: error, stderr: lastRun?.stderr)
-          {
-            model = fallback
-          }
-          lastError = error
-          currentPrompt = basePrompt
-          print(
-            "[ChatCLI] generate_timeline attempt \(currentAttempt) failed: "
-              + error.localizedDescription)
+    for currentAttempt in 1...Self.timelineMaxAttempts {
+      do {
+        let run = try await runTimelineTurn(
+          prompt: currentPrompt, imagePaths: imagePaths, model: model, reasoningEffort: effort)
+        lastRun = run
+        guard run.exitCode == 0 else {
+          throw NSError(
+            domain: "ChatCLI", code: Int(run.exitCode),
+            userInfo: [
+              NSLocalizedDescriptionKey: run.failureMessage(toolName: "codex"),
+              "partialStderr": run.stderr,
+            ])
         }
-      }
 
-      throw lastError
-        ?? NSError(
-          domain: "ChatCLI", code: -95,
-          userInfo: [NSLocalizedDescriptionKey: "No timeline cards returned."])
-    } catch {
-      // Keep CLI output out of the failure log as defense in depth because it was generated
-      // from the user's screenshots.
-      logFailure(
-        ctx: makeCtx(
-          batchId: batchId, operation: "generate_timeline", model: model,
-          startedAt: callStart, attempt: attempt),
-        finishedAt: lastRun?.finishedAt ?? Date(), error: error)
-      throw error
+        // An outer boundary a minute or two off the window is moved onto it, not sent back.
+        let cards = ClaudeOutputValidator.snappingOuterEdges(
+          normalizeCards(
+            try parseCards(from: run.stdout, stderr: run.stderr),
+            descriptors: context.categories),
+          existingCards: previousCards, observations: [window])
+        do {
+          try ClaudeOutputValidator.validateActivityCards(
+            cards, existingCards: previousCards, observations: [window])
+        } catch {
+          let detail = error.localizedDescription
+          lastError = NSError(
+            domain: "ChatCLI", code: -93, userInfo: [NSLocalizedDescriptionKey: detail])
+          // Each run is a fresh session with the images attached again, so the correction
+          // rides on the original prompt.
+          currentPrompt =
+            basePrompt + "\n\nPREVIOUS ATTEMPT FAILED - FIX THE FOLLOWING:\n" + detail
+            + "\n\nThe cards together must cover the previous cards' time and the new window, "
+            + formatTimestampForPrompt(frames.windowStart) + " to "
+            + formatTimestampForPrompt(frames.windowEnd)
+            + ", with no gaps and no overlaps. Every card except the last must be 10 to 60 "
+            + "minutes long. Return JSON only."
+          print(
+            "[ChatCLI] generate_timeline validation failed (attempt \(currentAttempt)): \(detail)")
+          continue
+        }
+
+        let observations = OneStepTimelineObservations.make(
+          from: cards,
+          windowStart: frames.windowStart,
+          windowEnd: frames.windowEnd,
+          batchId: batchId,
+          model: model
+        )
+        let llmCall = makeLLMCall(
+          start: callStart, end: run.finishedAt, input: currentPrompt, output: run.stdout)
+        return (cards, observations, plan.rewriteSpan, llmCall)
+      } catch {
+        // A batch stopped for sleep sees the runner's timeout error, not CancellationError.
+        if error is CancellationError || Task.isCancelled { throw error }
+        if currentAttempt < Self.timelineMaxAttempts,
+          let fallback = Self.availabilityFallback(
+            for: model, error: error, stderr: lastRun?.stderr)
+        {
+          model = fallback
+        }
+        lastError = error
+        currentPrompt = basePrompt
+        print(
+          "[ChatCLI] generate_timeline attempt \(currentAttempt) failed: "
+            + error.localizedDescription)
+      }
     }
+
+    throw lastError
+      ?? NSError(
+        domain: "ChatCLI", code: -95,
+        userInfo: [NSLocalizedDescriptionKey: "No timeline cards returned."])
   }
 
   private func runTimelineTurn(

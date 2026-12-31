@@ -29,143 +29,104 @@ extension ClaudeProvider {
     let modelConfiguration = Self.timelineModelConfiguration()
     let model = modelConfiguration.model
     let effort = modelConfiguration.reasoningEffort
-    var run: ChatCLIRunResult?
-    var accumulatedUsage: TokenUsage?
-    var attempt = 1
 
-    do {
-      let frames = try await OneStepTimelineFrames.write(
-        screenshots, maxHeight: Self.timelineFrameMaxHeight,
-        directoryPrefix: "DayLedger-claude-timeline")
-      defer { frames.cleanup() }
+    let frames = try await OneStepTimelineFrames.write(
+      screenshots, maxHeight: Self.timelineFrameMaxHeight,
+      directoryPrefix: "DayLedger-claude-timeline")
+    defer { frames.cleanup() }
 
-      // The window stands in for the observations the two-step path would have, so the same
-      // rules decide which previous cards connect to this batch and what the cards must cover.
-      let window = Observation(
-        id: nil,
-        batchId: batchId ?? -1,
-        startTs: frames.windowStart,
-        endTs: frames.windowEnd,
-        observation: "",
-        metadata: nil,
-        llmModel: model,
-        createdAt: Date()
-      )
-      let plan = makeClaudeCardGenerationPlan(
-        observations: [window],
-        context: ActivityGenerationContext(
-          batchObservations: [window],
-          existingCards: context.existingCards,
-          currentTime: context.currentTime,
-          categories: context.categories,
-          hasPreviousCardWithinFiveMinutes: context.hasPreviousCardWithinFiveMinutes
-        )
-      )
-      let previousCards = plan.context.existingCards
-      let accessibilityLog = await OneStepTimelineAccessibilityLog.load(
-        windowStart: frames.windowStart, windowEnd: frames.windowEnd, batchId: batchId)
-      let prompt = buildTimelinePrompt(
-        frames: frames,
-        previousCards: previousCards,
+    // The window stands in for the observations the two-step path would have, so the same
+    // rules decide which previous cards connect to this batch and what the cards must cover.
+    let window = Observation(
+      id: nil,
+      batchId: batchId ?? -1,
+      startTs: frames.windowStart,
+      endTs: frames.windowEnd,
+      observation: "",
+      metadata: nil,
+      llmModel: model,
+      createdAt: Date()
+    )
+    let plan = makeClaudeCardGenerationPlan(
+      observations: [window],
+      context: ActivityGenerationContext(
+        batchObservations: [window],
+        existingCards: context.existingCards,
+        currentTime: context.currentTime,
         categories: context.categories,
-        accessibilityLog: accessibilityLog
+        hasPreviousCardWithinFiveMinutes: context.hasPreviousCardWithinFiveMinutes
       )
+    )
+    let previousCards = plan.context.existingCards
+    let accessibilityLog = await OneStepTimelineAccessibilityLog.load(
+      windowStart: frames.windowStart, windowEnd: frames.windowEnd, batchId: batchId)
+    let prompt = buildTimelinePrompt(
+      frames: frames,
+      previousCards: previousCards,
+      categories: context.categories,
+      accessibilityLog: accessibilityLog
+    )
 
-      let inlineImages = timelineInlineImages(frames: frames)
-      let profile = ClaudeCLIExecutionProfile.oneStepTimeline
-      let sessionID = UUID().uuidString
-      let sessionCleanup = ClaudeSessionCleanup(sessionID: sessionID)
-      defer { sessionCleanup.cleanup() }
-      var currentPrompt = prompt
+    let inlineImages = timelineInlineImages(frames: frames)
+    let profile = ClaudeCLIExecutionProfile.oneStepTimeline
+    let sessionID = UUID().uuidString
+    let sessionCleanup = ClaudeSessionCleanup(sessionID: sessionID)
+    defer { sessionCleanup.cleanup() }
+    var currentPrompt = prompt
 
-      for currentAttempt in 1...Self.timelineMaxAttempts {
-        attempt = currentAttempt
-        let sessionMode: ClaudeCLISessionMode =
-          currentAttempt == 1 ? .start(id: sessionID) : .resume(id: sessionID)
-        // The frames go in the first message only; a correction turn resumes the session,
-        // which already holds them.
-        let currentRun = try await runOptimizedClaudeTurn(
-          prompt: currentPrompt,
-          model: model,
-          reasoningEffort: effort,
-          profile: profile,
-          sessionMode: sessionMode,
-          inlineImages: currentAttempt == 1 ? inlineImages : []
-        )
-        run = currentRun
-        accumulatedUsage = Self.combinedTokenUsage(accumulatedUsage, currentRun.usage)
-        try validateSuccessfulClaudeProcess(currentRun)
+    for currentAttempt in 1...Self.timelineMaxAttempts {
+      let sessionMode: ClaudeCLISessionMode =
+        currentAttempt == 1 ? .start(id: sessionID) : .resume(id: sessionID)
+      // The frames go in the first message only; a correction turn resumes the session,
+      // which already holds them.
+      let currentRun = try await runOptimizedClaudeTurn(
+        prompt: currentPrompt,
+        model: model,
+        reasoningEffort: effort,
+        profile: profile,
+        sessionMode: sessionMode,
+        inlineImages: currentAttempt == 1 ? inlineImages : []
+      )
+      try validateSuccessfulClaudeProcess(currentRun)
 
-        let cards: [ActivityCardData]
-        do {
-          cards = try validatedTimelineCards(
-            from: currentRun,
-            previousCards: previousCards,
-            window: window,
-            categories: context.categories
-          )
-        } catch {
-          guard currentAttempt < Self.timelineMaxAttempts else { throw error }
-          currentPrompt = buildTimelineCorrectionPrompt(
-            validationError: error.localizedDescription,
-            windowStart: formatTimestampForPrompt(frames.windowStart),
-            windowEnd: formatTimestampForPrompt(frames.windowEnd)
-          )
-          print("[ClaudeProvider] Timeline output failed validation; continuing the same session")
-          continue
-        }
-
-        let observations = OneStepTimelineObservations.make(
-          from: cards,
-          windowStart: frames.windowStart,
-          windowEnd: frames.windowEnd,
-          batchId: batchId,
-          model: model
+      let cards: [ActivityCardData]
+      do {
+        cards = try validatedTimelineCards(
+          from: currentRun,
+          previousCards: previousCards,
+          window: window,
+          categories: context.categories
         )
-        logSuccess(
-          ctx: makeCtx(
-            batchId: batchId,
-            operation: "generate_timeline",
-            model: model,
-            startedAt: callStart,
-            attempt: attempt
-          ),
-          finishedAt: currentRun.finishedAt,
-          stdout: currentRun.stdout,
-          stderr: currentRun.stderr,
-          responseHeaders: tokenHeaders(from: accumulatedUsage)
+      } catch {
+        guard currentAttempt < Self.timelineMaxAttempts else { throw error }
+        currentPrompt = buildTimelineCorrectionPrompt(
+          validationError: error.localizedDescription,
+          windowStart: formatTimestampForPrompt(frames.windowStart),
+          windowEnd: formatTimestampForPrompt(frames.windowEnd)
         )
-        let llmCall = makeLLMCall(
-          start: callStart,
-          end: currentRun.finishedAt,
-          input: currentPrompt,
-          output: currentRun.stdout
-        )
-        return (cards, observations, plan.rewriteSpan, llmCall)
+        print("[ClaudeProvider] Timeline output failed validation; continuing the same session")
+        continue
       }
 
-      throw NSError(
-        domain: "ClaudeProvider", code: -95,
-        userInfo: [NSLocalizedDescriptionKey: "No timeline cards returned."])
-    } catch {
-      let nsError = error as NSError
-      logFailure(
-        ctx: makeCtx(
-          batchId: batchId,
-          operation: "generate_timeline",
-          model: model,
-          startedAt: callStart,
-          attempt: attempt
-        ),
-        finishedAt: run?.finishedAt ?? Date(),
-        error: error,
-        stdout: run?.stdout ?? nsError.userInfo["partialStdout"] as? String,
-        stderr: run?.stderr ?? nsError.userInfo["partialStderr"] as? String,
-        run: run,
-        usage: accumulatedUsage
+      let observations = OneStepTimelineObservations.make(
+        from: cards,
+        windowStart: frames.windowStart,
+        windowEnd: frames.windowEnd,
+        batchId: batchId,
+        model: model
       )
-      throw error
+      let llmCall = makeLLMCall(
+        start: callStart,
+        end: currentRun.finishedAt,
+        input: currentPrompt,
+        output: currentRun.stdout
+      )
+      return (cards, observations, plan.rewriteSpan, llmCall)
     }
+
+    throw NSError(
+      domain: "ClaudeProvider", code: -95,
+      userInfo: [NSLocalizedDescriptionKey: "No timeline cards returned."])
   }
 
   // MARK: Prompt

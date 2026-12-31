@@ -34,7 +34,6 @@ extension CodexProvider {
 
     var lastError: Error?
     var lastRun: ChatCLIRunResult?
-    var lastRawOutput: String = ""
     var parsedCards: [ActivityCardData] = []
     var sessionId: String? = nil
 
@@ -45,7 +44,6 @@ extension CodexProvider {
         let run = runResult.run
         sessionId = runResult.sessionId
         lastRun = run
-        lastRawOutput = run.stdout
         let cards = try parseCards(from: run.stdout, stderr: run.stderr)
         guard !cards.isEmpty else { throw CardParseError.empty }
 
@@ -56,15 +54,8 @@ extension CodexProvider {
 
         if coverageValid && durationValid {
           parsedCards = normalizedCards
-          let finishedAt = run.finishedAt
-          logSuccess(
-            ctx: makeCtx(
-              batchId: batchId, operation: "generate_cards", model: model,
-              startedAt: callStart, attempt: attempt),
-            finishedAt: finishedAt, stdout: run.stdout, stderr: run.stderr,
-            responseHeaders: tokenHeaders(from: run.usage))
           let llmCall = makeLLMCall(
-            start: callStart, end: finishedAt, input: actualPromptUsed, output: run.stdout)
+            start: callStart, end: run.finishedAt, input: actualPromptUsed, output: run.stdout)
           return (parsedCards, llmCall)
         }
 
@@ -99,12 +90,6 @@ extension CodexProvider {
           model = fallback
         }
         lastError = error
-        // Capture partial output from timeout errors for logging
-        if let partialOut = (error as NSError).userInfo["partialStdout"] as? String,
-          !partialOut.isEmpty
-        {
-          lastRawOutput = partialOut
-        }
         print(
           "[ChatCLI] generate_cards attempt " + String(attempt) + " failed: "
             + error.localizedDescription + " — retrying")
@@ -113,26 +98,7 @@ extension CodexProvider {
       }
     }
 
-    let finishedAt = lastRun?.finishedAt ?? Date()
-    let finalError = lastError ?? CardParseError.decodeFailure
-    let finalStderr =
-      lastRun?.stderr
-      ?? (lastError as NSError?)?.userInfo["partialStderr"] as? String
-    let finalRun =
-      lastRun
-      ?? codexRunResultFromStreamingError(
-        finalError,
-        stdout: lastRawOutput,
-        stderr: finalStderr ?? "",
-        startedAt: callStart,
-        finishedAt: finishedAt)
-    logFailure(
-      ctx: makeCtx(
-        batchId: batchId, operation: "generate_cards", model: model,
-        startedAt: callStart, attempt: 3),
-      finishedAt: finishedAt, error: finalError, stdout: lastRawOutput, stderr: finalStderr,
-      run: finalRun)
-    throw finalError
+    throw lastError ?? CardParseError.decodeFailure
   }
 
   static func activityCardModelConfiguration() -> (
@@ -140,35 +106,4 @@ extension CodexProvider {
   ) {
     return (model: "gpt-6.1-sol", reasoningEffort: "low")
   }
-
-  private func codexRunResultFromStreamingError(
-    _ error: Error,
-    stdout: String,
-    stderr: String,
-    startedAt: Date,
-    finishedAt: Date
-  ) -> ChatCLIRunResult? {
-    let userInfo = (error as NSError).userInfo
-    guard
-      let shellCommand = userInfo["shellCommand"] as? String
-    else {
-      return nil
-    }
-
-    let environmentOverrides =
-      userInfo["environmentOverrides"] as? [String: String]
-      ?? [:]
-    return ChatCLIRunResult(
-      exitCode: -1,
-      stdout: stdout,
-      rawStdout: stdout,
-      stderr: stderr,
-      shellCommand: shellCommand,
-      environmentOverrides: environmentOverrides,
-      startedAt: startedAt,
-      finishedAt: finishedAt,
-      usage: nil
-    )
-  }
-
 }

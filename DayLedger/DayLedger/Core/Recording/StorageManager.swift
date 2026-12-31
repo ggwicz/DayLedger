@@ -85,7 +85,6 @@ final class StorageManager: StorageManaging, @unchecked Sendable {
 
     migrate()
     migrateLegacyChunkPathsIfNeeded()
-    truncateOversizedLLMCallBodiesIfNeeded()
 
     // Run initial purge, then schedule hourly
     purgeIfNeeded()
@@ -304,36 +303,6 @@ final class StorageManager: StorageManaging, @unchecked Sendable {
               );
               CREATE INDEX IF NOT EXISTS idx_day_goal_categories_day_kind
               ON day_goal_categories(day, kind, sort_order);
-          """)
-
-      // LLM calls logging table
-      try db.execute(
-        sql: """
-              CREATE TABLE IF NOT EXISTS llm_calls (
-                  id INTEGER PRIMARY KEY AUTOINCREMENT,
-                  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-                  batch_id INTEGER NULL,
-                  call_group_id TEXT NULL,
-                  attempt INTEGER NOT NULL DEFAULT 1,
-                  provider TEXT NOT NULL,
-                  model TEXT NULL,
-                  operation TEXT NOT NULL,
-                  status TEXT NOT NULL CHECK(status IN ('success','failure')),
-                  latency_ms INTEGER NULL,
-                  http_status INTEGER NULL,
-                  request_method TEXT NULL,
-                  request_url TEXT NULL,
-                  request_headers TEXT NULL,
-                  request_body TEXT NULL,
-                  response_headers TEXT NULL,
-                  response_body TEXT NULL,
-                  error_domain TEXT NULL,
-                  error_code INTEGER NULL,
-                  error_message TEXT NULL
-              );
-              CREATE INDEX IF NOT EXISTS idx_llm_calls_created ON llm_calls(created_at DESC);
-              CREATE INDEX IF NOT EXISTS idx_llm_calls_group ON llm_calls(call_group_id, attempt);
-              CREATE INDEX IF NOT EXISTS idx_llm_calls_batch ON llm_calls(batch_id);
           """)
 
       // Dashboard chat history: conversations and their messages

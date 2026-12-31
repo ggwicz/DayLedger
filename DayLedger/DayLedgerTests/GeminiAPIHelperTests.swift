@@ -84,8 +84,7 @@ final class GeminiAPIHelperTests: XCTestCase {
           )
         )
         return (result.body, httpResponse)
-      },
-      logsRequests: false
+      }
     )
   }
 

@@ -78,7 +78,6 @@ extension GeminiDirectProvider {
     var finalObservations: [Observation] = []
 
     var modelState = ModelRunState(models: modelsToTry)
-    let callGroupId = UUID().uuidString
 
     while attempt < maxRetries {
       do {
@@ -89,7 +88,6 @@ extension GeminiDirectProvider {
           mimeType: mimeType,
           prompt: finalTranscriptionPrompt,
           batchId: batchId,
-          groupId: callGroupId,
           model: activeModel,
           attempt: attempt + 1
         )
@@ -223,7 +221,7 @@ extension GeminiDirectProvider {
   }
 
   func geminiTranscribeRequest(
-    fileURI: String, mimeType: String, prompt: String, batchId: Int64?, groupId: String,
+    fileURI: String, mimeType: String, prompt: String, batchId: Int64?,
     model: GeminiModel, attempt: Int
   ) async throws -> (String, String) {
     let transcriptionSchema: [String: Any] = [
@@ -285,30 +283,6 @@ extension GeminiDirectProvider {
         operation: "transcribe.generateContent", duration: requestDuration,
         status: httpResponse.statusCode)
 
-      // Prepare logging context
-      let responseHeaders: [String: String] = httpResponse.allHeaderFields.reduce(into: [:]) {
-        acc, kv in
-        if let k = kv.key as? String, let v = kv.value as? CustomStringConvertible {
-          acc[k] = v.description
-        }
-      }
-      let modelName = model.rawValue
-      let ctx = LLMCallContext(
-        batchId: batchId,
-        callGroupId: groupId,
-        attempt: attempt,
-        provider: "gemini",
-        model: modelName,
-        operation: "transcribe",
-        requestMethod: request.httpMethod,
-        requestURL: request.url,
-        requestHeaders: request.allHTTPHeaderFields,
-        requestBody: request.httpBody,
-        startedAt: requestStart
-      )
-      let httpInfo = LLMHTTPInfo(
-        httpStatus: httpResponse.statusCode, responseHeaders: responseHeaders, responseBody: data)
-
       // Check HTTP status first - any 400+ is a failure, except for a special 503 case where
       // Gemini sometimes streams a valid payload before closing with an error.
       if httpResponse.statusCode >= 400 {
@@ -318,11 +292,6 @@ extension GeminiDirectProvider {
           logGeminiFailure(
             context: "transcribe.http503.salvaged", attempt: attempt, response: response,
             data: data, error: nil)
-          LLMLogger.logSuccess(
-            ctx: ctx,
-            http: httpInfo,
-            finishedAt: Date()
-          )
           return (recovered, model.rawValue)
         } else if httpResponse.statusCode == 503 {
           let preview =
@@ -354,15 +323,6 @@ extension GeminiDirectProvider {
           if let details = error["details"] { print("   Error Details: \(details)") }
         }
 
-        // Log as failure and throw
-        LLMLogger.logFailure(
-          ctx: ctx,
-          http: httpInfo,
-          finishedAt: Date(),
-          errorDomain: "HTTPError",
-          errorCode: httpResponse.statusCode,
-          errorMessage: errorMessage
-        )
         logGeminiFailure(
           context: "transcribe.httpError", attempt: attempt, response: response, data: data,
           error: nil)
@@ -374,14 +334,6 @@ extension GeminiDirectProvider {
 
       // HTTP status is good (200-299), now validate content
       guard let json = try JSONSerialization.jsonObject(with: data) as? [String: Any] else {
-        LLMLogger.logFailure(
-          ctx: ctx,
-          http: httpInfo,
-          finishedAt: Date(),
-          errorDomain: "ParseError",
-          errorCode: 7,
-          errorMessage: "Invalid JSON response"
-        )
         logGeminiFailure(
           context: "transcribe.generateContent.invalidJSON", attempt: attempt, response: response,
           data: data, error: nil)
@@ -393,14 +345,6 @@ extension GeminiDirectProvider {
       guard let candidates = json["candidates"] as? [[String: Any]],
         let firstCandidate = candidates.first
       else {
-        LLMLogger.logFailure(
-          ctx: ctx,
-          http: httpInfo,
-          finishedAt: Date(),
-          errorDomain: "ParseError",
-          errorCode: 7,
-          errorMessage: "No candidates in response"
-        )
         logGeminiFailure(
           context: "transcribe.generateContent.noCandidates", attempt: attempt, response: response,
           data: data, error: nil)
@@ -410,14 +354,6 @@ extension GeminiDirectProvider {
       }
 
       guard let content = firstCandidate["content"] as? [String: Any] else {
-        LLMLogger.logFailure(
-          ctx: ctx,
-          http: httpInfo,
-          finishedAt: Date(),
-          errorDomain: "ParseError",
-          errorCode: 7,
-          errorMessage: "No content in candidate"
-        )
         logGeminiFailure(
           context: "transcribe.generateContent.noContent", attempt: attempt, response: response,
           data: data, error: nil)
@@ -430,14 +366,6 @@ extension GeminiDirectProvider {
         let firstPart = parts.first,
         let text = firstPart["text"] as? String
       else {
-        LLMLogger.logFailure(
-          ctx: ctx,
-          http: httpInfo,
-          finishedAt: Date(),
-          errorDomain: "ParseError",
-          errorCode: 7,
-          errorMessage: "Empty content - no parts array"
-        )
         logGeminiFailure(
           context: "transcribe.generateContent.emptyContent", attempt: attempt, response: response,
           data: data, error: nil)
@@ -446,42 +374,9 @@ extension GeminiDirectProvider {
           userInfo: [NSLocalizedDescriptionKey: "Empty content - no parts array"])
       }
 
-      // Everything succeeded - log success and return
-      LLMLogger.logSuccess(
-        ctx: ctx,
-        http: httpInfo,
-        finishedAt: Date()
-      )
-
       return (text, model.rawValue)
 
     } catch {
-      // Only log if this is a network/transport error (not our custom GeminiError which was already logged)
-      if (error as NSError).domain != "GeminiError" {
-        let modelName = model.rawValue
-        let ctx = LLMCallContext(
-          batchId: batchId,
-          callGroupId: groupId,
-          attempt: attempt,
-          provider: "gemini",
-          model: modelName,
-          operation: "transcribe",
-          requestMethod: request.httpMethod,
-          requestURL: request.url,
-          requestHeaders: request.allHTTPHeaderFields,
-          requestBody: request.httpBody,
-          startedAt: requestStart
-        )
-        LLMLogger.logFailure(
-          ctx: ctx,
-          http: nil,
-          finishedAt: Date(),
-          errorDomain: (error as NSError).domain,
-          errorCode: (error as NSError).code,
-          errorMessage: (error as NSError).localizedDescription
-        )
-      }
-
       // Log detailed error information
       print("🔴 GEMINI TRANSCRIBE FAILED:")
       print("   Error Type: \(type(of: error))")

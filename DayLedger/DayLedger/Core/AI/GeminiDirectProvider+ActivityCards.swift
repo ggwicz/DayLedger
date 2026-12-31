@@ -161,7 +161,6 @@ extension GeminiDirectProvider {
     var finalCards: [ActivityCardData] = []
 
     var modelState = ModelRunState(models: modelsToTry)
-    let callGroupId = UUID().uuidString
 
     while attempt < maxRetries {
       do {
@@ -171,7 +170,6 @@ extension GeminiDirectProvider {
         let response = try await geminiCardsRequest(
           prompt: actualPromptUsed,
           batchId: batchId,
-          groupId: callGroupId,
           model: activeModel,
           attempt: attempt + 1
         )
@@ -306,11 +304,10 @@ extension GeminiDirectProvider {
   /// Requests timeline cards. The two-step path sends only `prompt`; the one-step timeline also
   /// sends the batch video and puts its rules in `systemInstruction`.
   func geminiCardsRequest(
-    prompt: String, batchId: Int64?, groupId: String, model: GeminiModel, attempt: Int,
+    prompt: String, batchId: Int64?, model: GeminiModel, attempt: Int,
     video: GeminiVideoInput? = nil,
     systemInstruction: String? = nil,
-    thinkingLevel: String = "high",
-    operation: String = "generate_activity_cards"
+    thinkingLevel: String = "high"
   ) async throws -> String {
     let distractionSchema: [String: Any] = [
       "type": "OBJECT",
@@ -402,30 +399,6 @@ extension GeminiDirectProvider {
         operation: "cards.generateContent", duration: requestDuration,
         status: httpResponse.statusCode)
 
-      // Prepare logging context
-      let responseHeaders: [String: String] = httpResponse.allHeaderFields.reduce(into: [:]) {
-        acc, kv in
-        if let k = kv.key as? String, let v = kv.value as? CustomStringConvertible {
-          acc[k] = v.description
-        }
-      }
-      let modelName = model.rawValue
-      let ctx = LLMCallContext(
-        batchId: batchId,
-        callGroupId: groupId,
-        attempt: attempt,
-        provider: "gemini",
-        model: modelName,
-        operation: operation,
-        requestMethod: request.httpMethod,
-        requestURL: request.url,
-        requestHeaders: request.allHTTPHeaderFields,
-        requestBody: request.httpBody,
-        startedAt: requestStart
-      )
-      let httpInfo = LLMHTTPInfo(
-        httpStatus: httpResponse.statusCode, responseHeaders: responseHeaders, responseBody: data)
-
       // Check HTTP status first - any 400+ is a failure
       if httpResponse.statusCode >= 400 {
         print("🔴 HTTP error status for cards: \(httpResponse.statusCode)")
@@ -449,15 +422,6 @@ extension GeminiDirectProvider {
           if let details = error["details"] { print("   Error Details: \(details)") }
         }
 
-        // Log as failure and throw
-        LLMLogger.logFailure(
-          ctx: ctx,
-          http: httpInfo,
-          finishedAt: Date(),
-          errorDomain: "HTTPError",
-          errorCode: httpResponse.statusCode,
-          errorMessage: errorMessage
-        )
         logGeminiFailure(
           context: "cards.httpError", attempt: attempt, response: response, data: data, error: nil)
         noteModelRefused(model, status: httpResponse.statusCode, body: data)
@@ -472,14 +436,6 @@ extension GeminiDirectProvider {
         let firstCandidate = candidates.first,
         let content = firstCandidate["content"] as? [String: Any]
       else {
-        LLMLogger.logFailure(
-          ctx: ctx,
-          http: httpInfo,
-          finishedAt: Date(),
-          errorDomain: "ParseError",
-          errorCode: 9,
-          errorMessage: "Invalid response format - missing candidates or content"
-        )
         logGeminiFailure(
           context: "cards.generateContent.invalidFormat", attempt: attempt, response: response,
           data: data, error: nil)
@@ -495,14 +451,6 @@ extension GeminiDirectProvider {
         let firstPart = parts.first,
         let text = firstPart["text"] as? String
       else {
-        LLMLogger.logFailure(
-          ctx: ctx,
-          http: httpInfo,
-          finishedAt: Date(),
-          errorDomain: "ParseError",
-          errorCode: 9,
-          errorMessage: "Schema validation likely failed - no content parts in response"
-        )
         logGeminiFailure(
           context: "cards.generateContent.emptyContent", attempt: attempt, response: response,
           data: data, error: nil)
@@ -514,42 +462,9 @@ extension GeminiDirectProvider {
           ])
       }
 
-      // Everything succeeded - log success and return
-      LLMLogger.logSuccess(
-        ctx: ctx,
-        http: httpInfo,
-        finishedAt: Date()
-      )
-
       return text
 
     } catch {
-      // Only log if this is a network/transport error (not our custom GeminiError which was already logged)
-      if (error as NSError).domain != "GeminiError" {
-        let modelName = model.rawValue
-        let ctx = LLMCallContext(
-          batchId: batchId,
-          callGroupId: groupId,
-          attempt: attempt,
-          provider: "gemini",
-          model: modelName,
-          operation: operation,
-          requestMethod: request.httpMethod,
-          requestURL: request.url,
-          requestHeaders: request.allHTTPHeaderFields,
-          requestBody: request.httpBody,
-          startedAt: requestStart
-        )
-        LLMLogger.logFailure(
-          ctx: ctx,
-          http: nil,
-          finishedAt: Date(),
-          errorDomain: (error as NSError).domain,
-          errorCode: (error as NSError).code,
-          errorMessage: (error as NSError).localizedDescription
-        )
-      }
-
       // Log detailed error information
       print("🔴 GEMINI CARDS REQUEST FAILED:")
       print("   Error Type: \(type(of: error))")
@@ -678,8 +593,6 @@ extension GeminiDirectProvider {
       )
     }
   }
-
-  // (no local logging helpers needed; centralized via LLMLogger)
 
   struct TimeRange {
     let start: Double  // minutes from midnight

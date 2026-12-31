@@ -17,18 +17,15 @@ final class GeminiAPIHelper {
   static let shared = GeminiAPIHelper()
 
   private let requestData: RequestData
-  private let logsRequests: Bool
 
   private init() {
     requestData = { request in
       try await URLSession.shared.data(for: request)
     }
-    logsRequests = true
   }
 
-  init(requestData: @escaping RequestData, logsRequests: Bool = true) {
+  init(requestData: @escaping RequestData) {
     self.requestData = requestData
-    self.logsRequests = logsRequests
   }
 
   enum APIError: Error, LocalizedError {
@@ -75,76 +72,16 @@ final class GeminiAPIHelper {
     request.httpMethod = "GET"
     request.timeoutInterval = Self.timeout
 
-    let context = LLMCallContext(
-      batchId: nil,
-      callGroupId: UUID().uuidString,
-      attempt: 1,
-      provider: "gemini",
-      model: model.rawValue,
-      operation: "test_connection",
-      requestMethod: request.httpMethod,
-      requestURL: request.url,
-      requestHeaders: request.allHTTPHeaderFields,
-      requestBody: nil,
-      startedAt: Date()
-    )
-
-    let data: Data
-    let response: URLResponse
-    do {
-      (data, response) = try await requestData(request)
-    } catch {
-      if logsRequests {
-        LLMLogger.logFailure(
-          ctx: context,
-          http: nil,
-          finishedAt: Date(),
-          errorDomain: (error as NSError).domain,
-          errorCode: (error as NSError).code,
-          errorMessage: error.localizedDescription
-        )
-      }
-      throw error
-    }
+    let (data, response) = try await requestData(request)
 
     guard let httpResponse = response as? HTTPURLResponse else {
-      if logsRequests {
-        LLMLogger.logFailure(
-          ctx: context,
-          http: nil,
-          finishedAt: Date(),
-          errorDomain: "GeminiAPIHelper",
-          errorCode: nil,
-          errorMessage: "Invalid response"
-        )
-      }
       throw APIError.invalidResponse
     }
 
-    let httpInfo = LLMHTTPInfo(
-      httpStatus: httpResponse.statusCode,
-      responseHeaders: responseHeaders(from: httpResponse),
-      responseBody: data
-    )
-
     guard httpResponse.statusCode == 200 else {
-      let error = apiError(statusCode: httpResponse.statusCode, data: data, model: model)
-      if logsRequests {
-        LLMLogger.logFailure(
-          ctx: context,
-          http: httpInfo,
-          finishedAt: Date(),
-          errorDomain: "GeminiAPIHelper",
-          errorCode: httpResponse.statusCode,
-          errorMessage: error.localizedDescription
-        )
-      }
-      throw error
+      throw apiError(statusCode: httpResponse.statusCode, data: data, model: model)
     }
 
-    if logsRequests {
-      LLMLogger.logSuccess(ctx: context, http: httpInfo, finishedAt: Date())
-    }
     return ConnectionResult(model: model)
   }
 
@@ -175,14 +112,6 @@ final class GeminiAPIHelper {
       return nil
     }
     return message
-  }
-
-  private func responseHeaders(from response: HTTPURLResponse) -> [String: String] {
-    response.allHeaderFields.reduce(into: [:]) { headers, field in
-      if let key = field.key as? String, let value = field.value as? CustomStringConvertible {
-        headers[key] = value.description
-      }
-    }
   }
 
   private func isRateLimit(statusCode: Int, message: String) -> Bool {

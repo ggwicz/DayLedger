@@ -56,11 +56,6 @@ final class ClaudeProvider: AgentCLISupporting {
     }
   }
 
-  static func combinedTokenUsage(_ first: TokenUsage?, _ second: TokenUsage?) -> TokenUsage? {
-    guard let first else { return second }
-    return first.adding(second)
-  }
-
   func validateSuccessfulClaudeProcess(_ run: ChatCLIRunResult) throws {
     guard run.exitCode == 0 else {
       throw NSError(

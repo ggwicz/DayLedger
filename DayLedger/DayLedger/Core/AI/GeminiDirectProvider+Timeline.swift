@@ -76,7 +76,6 @@ extension GeminiDirectProvider {
       createdAt: Date()
     )
 
-    let groupId = UUID().uuidString
     var prompt = inputs
     var lastError: Error?
 
@@ -86,13 +85,11 @@ extension GeminiDirectProvider {
         response = try await geminiCardsRequest(
           prompt: prompt,
           batchId: batchId,
-          groupId: groupId,
           model: model,
           attempt: attempt,
           video: GeminiVideoInput(fileURI: fileURI, mimeType: "video/mp4"),
           systemInstruction: rules,
-          thinkingLevel: Self.timelineThinkingLevel,
-          operation: "generate_timeline"
+          thinkingLevel: Self.timelineThinkingLevel
         )
       } catch {
         // A response with no usable content is worth another try; anything else goes to the

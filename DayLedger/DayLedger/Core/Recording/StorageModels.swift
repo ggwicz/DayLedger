@@ -135,28 +135,6 @@ struct LLMCall: Codable, Sendable {
   let output: String?
 }
 
-// DB record for llm_calls table
-struct LLMCallDBRecord: Sendable {
-  let batchId: Int64?
-  let callGroupId: String?
-  let attempt: Int
-  let provider: String
-  let model: String?
-  let operation: String
-  let status: String  // "success" | "failure"
-  let latencyMs: Int?
-  let httpStatus: Int?
-  let requestMethod: String?
-  let requestURL: String?
-  let requestHeadersJSON: String?
-  let requestBody: String?
-  let responseHeadersJSON: String?
-  let responseBody: String?
-  let errorDomain: String?
-  let errorCode: Int?
-  let errorMessage: String?
-}
-
 struct TimelineReviewRatingSegment: Sendable {
   let id: Int64
   let startTs: Int

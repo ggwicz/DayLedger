@@ -168,15 +168,8 @@ extension CodexProvider {
               continue
             }
           } else {
-            let finishedAt = run.finishedAt
-            logSuccess(
-              ctx: makeCtx(
-                batchId: batchId, operation: "transcribe_screenshots", model: model,
-                startedAt: callStart,
-                attempt: attempt), finishedAt: finishedAt, stdout: run.stdout, stderr: run.stderr,
-              responseHeaders: tokenHeaders(from: run.usage))
             let llmCall = makeLLMCall(
-              start: callStart, end: finishedAt, input: actualPrompt, output: run.stdout)
+              start: callStart, end: run.finishedAt, input: actualPrompt, output: run.stdout)
             return (observations, llmCall)
           }
         }
@@ -203,22 +196,14 @@ extension CodexProvider {
       }
     }
 
-    let finishedAt = lastRun?.finishedAt ?? Date()
-    let finalError =
-      lastError
+    // Keep CLI output out of the error object as defense in depth because it was
+    // generated from the user's screenshots.
+    throw lastError
       ?? NSError(
         domain: "ChatCLI", code: -99,
         userInfo: [
           NSLocalizedDescriptionKey:
             "Screenshot transcription failed after \(maxTranscribeAttempts) attempts from \(imagePaths.count) screenshots"
         ])
-    // Keep CLI output out of the error object as defense in depth because it was
-    // generated from the user's screenshots.
-    logFailure(
-      ctx: makeCtx(
-        batchId: batchId, operation: "transcribe_screenshots", model: model,
-        startedAt: callStart,
-        attempt: maxTranscribeAttempts), finishedAt: finishedAt, error: finalError)
-    throw finalError
   }
 }

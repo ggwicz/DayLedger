@@ -51,104 +51,59 @@ extension ClaudeProvider {
     let modelConfiguration = Self.activityCardModelConfiguration()
     let model = modelConfiguration.model
     let effort = modelConfiguration.reasoningEffort
-    var run: ChatCLIRunResult?
-    var accumulatedUsage: TokenUsage?
-    var attempt = 1
     var currentPrompt = prompt
 
-    do {
-      let profile = Self.optimizedCardGenerationCLIProfile()
-      let sessionID = UUID().uuidString
-      let sessionCleanup = ClaudeSessionCleanup(sessionID: sessionID)
-      defer { sessionCleanup.cleanup() }
-      let maxAttempts = 3
+    let profile = Self.optimizedCardGenerationCLIProfile()
+    let sessionID = UUID().uuidString
+    let sessionCleanup = ClaudeSessionCleanup(sessionID: sessionID)
+    defer { sessionCleanup.cleanup() }
+    let maxAttempts = 3
 
-      for currentAttempt in 1...maxAttempts {
-        attempt = currentAttempt
-        let sessionMode: ClaudeCLISessionMode =
-          currentAttempt == 1 ? .start(id: sessionID) : .resume(id: sessionID)
-        let currentRun = try await runOptimizedClaudeTurn(
-          prompt: currentPrompt,
-          model: model,
-          reasoningEffort: effort,
-          profile: profile,
-          sessionMode: sessionMode
-        )
-        run = currentRun
-        accumulatedUsage = Self.combinedTokenUsage(accumulatedUsage, currentRun.usage)
-        try validateSuccessfulClaudeProcess(currentRun)
+    for currentAttempt in 1...maxAttempts {
+      let sessionMode: ClaudeCLISessionMode =
+        currentAttempt == 1 ? .start(id: sessionID) : .resume(id: sessionID)
+      let currentRun = try await runOptimizedClaudeTurn(
+        prompt: currentPrompt,
+        model: model,
+        reasoningEffort: effort,
+        profile: profile,
+        sessionMode: sessionMode
+      )
+      try validateSuccessfulClaudeProcess(currentRun)
 
-        let cards: [ActivityCardData]
-        do {
-          cards = try validatedClaudeCards(
-            from: currentRun,
-            observations: generationPlan.observations,
-            context: generationPlan.context,
-            requiresSingleCard: generationPlan.requiresSingleCard,
-            expectedStartTime: generationPlan.expectedStartTime,
-            expectedEndTime: generationPlan.expectedEndTime,
-            allowsSingleShortCard: generationPlan.allowsSingleShortCard
-          )
-        } catch {
-          guard currentAttempt < maxAttempts else { throw error }
-          currentPrompt = buildCardsCorrectionPrompt(
-            validationError: error.localizedDescription,
-            requiresSingleCard: generationPlan.requiresSingleCard
-          )
-          print(
-            "[ClaudeProvider] Card output failed validation; continuing the same session"
-          )
-          continue
-        }
-
-        logSuccess(
-          ctx: makeCtx(
-            batchId: batchId,
-            operation: "generate_cards",
-            model: model,
-            startedAt: callStart,
-            attempt: attempt
-          ),
-          finishedAt: currentRun.finishedAt,
-          stdout: currentRun.stdout,
-          stderr: currentRun.stderr,
-          responseHeaders: tokenHeaders(from: accumulatedUsage)
+      let cards: [ActivityCardData]
+      do {
+        cards = try validatedClaudeCards(
+          from: currentRun,
+          observations: generationPlan.observations,
+          context: generationPlan.context,
+          requiresSingleCard: generationPlan.requiresSingleCard,
+          expectedStartTime: generationPlan.expectedStartTime,
+          expectedEndTime: generationPlan.expectedEndTime,
+          allowsSingleShortCard: generationPlan.allowsSingleShortCard
         )
-        let llmCall = makeLLMCall(
-          start: callStart,
-          end: currentRun.finishedAt,
-          input: currentPrompt,
-          output: currentRun.stdout
+      } catch {
+        guard currentAttempt < maxAttempts else { throw error }
+        currentPrompt = buildCardsCorrectionPrompt(
+          validationError: error.localizedDescription,
+          requiresSingleCard: generationPlan.requiresSingleCard
         )
-        return (cards, generationPlan.rewriteSpan, llmCall)
+        print(
+          "[ClaudeProvider] Card output failed validation; continuing the same session"
+        )
+        continue
       }
 
-      throw ClaudeCardGenerationError.empty
-    } catch {
-      let nsError = error as NSError
-      let partialStdout =
-        run?.stdout
-        ?? nsError.userInfo["partialStdout"] as? String
-      let partialStderr =
-        run?.stderr
-        ?? nsError.userInfo["partialStderr"] as? String
-      logFailure(
-        ctx: makeCtx(
-          batchId: batchId,
-          operation: "generate_cards",
-          model: model,
-          startedAt: callStart,
-          attempt: attempt
-        ),
-        finishedAt: run?.finishedAt ?? Date(),
-        error: error,
-        stdout: partialStdout,
-        stderr: partialStderr,
-        run: run,
-        usage: accumulatedUsage
+      let llmCall = makeLLMCall(
+        start: callStart,
+        end: currentRun.finishedAt,
+        input: currentPrompt,
+        output: currentRun.stdout
       )
-      throw error
+      return (cards, generationPlan.rewriteSpan, llmCall)
     }
+
+    throw ClaudeCardGenerationError.empty
   }
 
   private func validatedClaudeCards(

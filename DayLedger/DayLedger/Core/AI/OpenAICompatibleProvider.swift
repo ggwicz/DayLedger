@@ -66,7 +66,7 @@ final class OpenAICompatibleProvider: ChatGPTTimelinePromptSupporting {
   /// Sends one request and returns the reply text. Throws when the request fails, the server
   /// answers with an error status (the error code is that status), or the reply is empty.
   private func complete(
-    _ request: ChatRequest, operation: String, batchId: Int64?, callGroupId: String, attempt: Int
+    _ request: ChatRequest, operation: String, batchId: Int64?
   ) async throws -> String {
     if let completion {
       let output = try await completion(request, operation, batchId)
@@ -78,48 +78,12 @@ final class OpenAICompatibleProvider: ChatGPTTimelinePromptSupporting {
 
     let urlRequest = try transport.makeChatURLRequest(
       request, timeoutInterval: Self.requestTimeout)
-    let ctx = LLMCallContext(
-      batchId: batchId,
-      callGroupId: callGroupId,
-      attempt: attempt,
-      provider: transport.localEngine,
-      model: request.model,
-      operation: operation,
-      requestMethod: urlRequest.httpMethod,
-      requestURL: urlRequest.url,
-      requestHeaders: urlRequest.allHTTPHeaderFields,
-      // Screenshots stay out of the call log.
-      requestBody: operation == "transcribe_screenshots" ? nil : urlRequest.httpBody,
-      startedAt: Date()
-    )
 
-    let data: Data
-    let response: URLResponse
-    do {
-      (data, response) = try await URLSession.shared.data(for: urlRequest)
-    } catch {
-      let nsError = error as NSError
-      LLMLogger.logFailure(
-        ctx: ctx, http: nil, finishedAt: Date(), errorDomain: nsError.domain,
-        errorCode: nsError.code, errorMessage: nsError.localizedDescription)
-      throw error
-    }
-
-    let httpResponse = response as? HTTPURLResponse
-    let status = httpResponse?.statusCode
-    let responseHeaders: [String: String]? = httpResponse?.allHeaderFields.reduce(into: [:]) {
-      acc, kv in
-      if let k = kv.key as? String, let v = kv.value as? CustomStringConvertible {
-        acc[k] = v.description
-      }
-    }
-    let http = LLMHTTPInfo(httpStatus: status, responseHeaders: responseHeaders, responseBody: data)
+    let (data, response) = try await URLSession.shared.data(for: urlRequest)
+    let status = (response as? HTTPURLResponse)?.statusCode
 
     if let status, status != 200 {
       let errorBody = String(data: data, encoding: .utf8) ?? "Unknown error"
-      LLMLogger.logFailure(
-        ctx: ctx, http: http, finishedAt: Date(), errorDomain: "OpenAICompatibleProvider",
-        errorCode: status, errorMessage: errorBody)
       // Same wording as the shared transport, which failure handling matches by text.
       throw NSError(
         domain: "OpenAICompatibleProvider", code: status,
@@ -132,13 +96,8 @@ final class OpenAICompatibleProvider: ChatGPTTimelinePromptSupporting {
     guard let output = reply?.choices?.first?.message?.content,
       !output.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     else {
-      let error = emptyReply()
-      LLMLogger.logFailure(
-        ctx: ctx, http: http, finishedAt: Date(), errorDomain: error.domain,
-        errorCode: error.code, errorMessage: error.localizedDescription)
-      throw error
+      throw emptyReply()
     }
-    LLMLogger.logSuccess(ctx: ctx, http: http, finishedAt: Date())
     return output
   }
 
@@ -161,7 +120,6 @@ final class OpenAICompatibleProvider: ChatGPTTimelinePromptSupporting {
     decode: (String) throws -> Value
   ) async throws -> (Value, LLMCall) {
     let startedAt = Date()
-    let callGroupId = UUID().uuidString
     var currentPrompt = prompt
     for attempt in 1...Self.maxAttempts {
       try Task.checkCancellation()
@@ -173,8 +131,7 @@ final class OpenAICompatibleProvider: ChatGPTTimelinePromptSupporting {
       let output: String
       do {
         output = try await complete(
-          request, operation: operation, batchId: batchId, callGroupId: callGroupId,
-          attempt: attempt)
+          request, operation: operation, batchId: batchId)
       } catch {
         try Task.checkCancellation()
         if error is CancellationError || attempt == Self.maxAttempts

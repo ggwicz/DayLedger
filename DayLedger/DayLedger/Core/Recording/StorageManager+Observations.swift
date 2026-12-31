@@ -91,40 +91,6 @@ extension StorageManager {
     return formatter
   }
 
-  func insertLLMCall(_ rec: LLMCallDBRecord) {
-    try? db.write { db in
-      try db.execute(
-        sql: """
-              INSERT INTO llm_calls (
-                  batch_id, call_group_id, attempt, provider, model, operation,
-                  status, latency_ms, http_status, request_method, request_url,
-                  request_headers, request_body, response_headers, response_body,
-                  error_domain, error_code, error_message
-              ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-          """,
-        arguments: [
-          rec.batchId,
-          rec.callGroupId,
-          rec.attempt,
-          rec.provider,
-          rec.model,
-          rec.operation,
-          rec.status,
-          rec.latencyMs,
-          rec.httpStatus,
-          rec.requestMethod,
-          rec.requestURL,
-          rec.requestHeadersJSON,
-          rec.requestBody,
-          rec.responseHeadersJSON,
-          rec.responseBody,
-          rec.errorDomain,
-          rec.errorCode,
-          rec.errorMessage,
-        ])
-    }
-  }
-
   func getTimestampsForVideoFiles(paths: [String]) -> [String: (startTs: Int, endTs: Int)] {
     guard !paths.isEmpty else { return [:] }
     var out: [String: (Int, Int)] = [:]

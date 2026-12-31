@@ -16,17 +16,14 @@ extension GemmaBackupProvider {
     operation: String,
     batchId: Int64?,
     temperature: Double,
-    maxOutputTokens: Int,
-    logRequestBody: Bool
+    maxOutputTokens: Int
   ) async throws -> String {
-    let callGroupId = UUID().uuidString
     var attempt = 1
     while true {
       do {
         return try await sendGenerateContent(
           parts: parts, operation: operation, batchId: batchId, temperature: temperature,
-          maxOutputTokens: maxOutputTokens, logRequestBody: logRequestBody,
-          callGroupId: callGroupId, attempt: attempt)
+          maxOutputTokens: maxOutputTokens)
       } catch {
         guard Self.isTemporaryFailure(error), attempt <= Self.retryDelays.count else {
           throw error
@@ -66,10 +63,7 @@ extension GemmaBackupProvider {
     operation: String,
     batchId: Int64?,
     temperature: Double,
-    maxOutputTokens: Int,
-    logRequestBody: Bool,
-    callGroupId: String,
-    attempt: Int
+    maxOutputTokens: Int
   ) async throws -> String {
     let url = URL(string: "\(baseURL)/\(model):generateContent?key=\(apiKey)")!
     var request = URLRequest(url: url)
@@ -88,72 +82,17 @@ extension GemmaBackupProvider {
     let requestData = try JSONSerialization.data(withJSONObject: requestBody)
     request.httpBody = requestData
 
-    let requestStart = Date()
-    let logBody = logRequestBody ? requestData : nil
-
-    let ctx = LLMCallContext(
-      batchId: batchId,
-      callGroupId: callGroupId,
-      attempt: attempt,
-      provider: "gemma",
-      model: model,
-      operation: operation,
-      requestMethod: request.httpMethod,
-      requestURL: request.url,
-      requestHeaders: request.allHTTPHeaderFields,
-      requestBody: logBody,
-      startedAt: requestStart
-    )
-
-    let data: Data
-    let response: URLResponse
-    do {
-      (data, response) = try await URLSession.shared.data(for: request)
-    } catch {
-      LLMLogger.logFailure(
-        ctx: ctx,
-        http: nil,
-        finishedAt: Date(),
-        errorDomain: (error as NSError).domain,
-        errorCode: (error as NSError).code,
-        errorMessage: (error as NSError).localizedDescription
-      )
-      throw error
-    }
-
-    let httpResponse = response as? HTTPURLResponse
-    let status = httpResponse?.statusCode
-    let responseHeaders: [String: String]? = httpResponse?.allHeaderFields.reduce(into: [:]) {
-      acc, kv in
-      if let k = kv.key as? String, let v = kv.value as? CustomStringConvertible {
-        acc[k] = v.description
-      }
-    }
+    let (data, response) = try await URLSession.shared.data(for: request)
+    let status = (response as? HTTPURLResponse)?.statusCode
 
     if let status, status >= 400 {
       let errorMessage = extractErrorMessage(from: data, fallback: "HTTP \(status) error")
-      LLMLogger.logFailure(
-        ctx: ctx,
-        http: LLMHTTPInfo(httpStatus: status, responseHeaders: responseHeaders, responseBody: data),
-        finishedAt: Date(),
-        errorDomain: "GemmaBackupProvider",
-        errorCode: status,
-        errorMessage: errorMessage
-      )
       throw NSError(
         domain: "GemmaBackupProvider", code: status,
         userInfo: [NSLocalizedDescriptionKey: errorMessage])
     }
 
     guard let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else {
-      LLMLogger.logFailure(
-        ctx: ctx,
-        http: LLMHTTPInfo(httpStatus: status, responseHeaders: responseHeaders, responseBody: data),
-        finishedAt: Date(),
-        errorDomain: "GemmaBackupProvider",
-        errorCode: 0,
-        errorMessage: "Failed to parse response"
-      )
       throw NSError(
         domain: "GemmaBackupProvider", code: 13,
         userInfo: [NSLocalizedDescriptionKey: "Failed to parse response"])
@@ -168,24 +107,10 @@ extension GemmaBackupProvider {
       !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     else {
       let message = "Failed to parse response: empty reply from Gemma"
-      LLMLogger.logFailure(
-        ctx: ctx,
-        http: LLMHTTPInfo(httpStatus: status, responseHeaders: responseHeaders, responseBody: data),
-        finishedAt: Date(),
-        errorDomain: "GemmaBackupProvider",
-        errorCode: Self.emptyReplyCode,
-        errorMessage: message
-      )
       throw NSError(
         domain: "GemmaBackupProvider", code: Self.emptyReplyCode,
         userInfo: [NSLocalizedDescriptionKey: message])
     }
-
-    LLMLogger.logSuccess(
-      ctx: ctx,
-      http: LLMHTTPInfo(httpStatus: status, responseHeaders: responseHeaders, responseBody: data),
-      finishedAt: Date()
-    )
 
     return text
   }

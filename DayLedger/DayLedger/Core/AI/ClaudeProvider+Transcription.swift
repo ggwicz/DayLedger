@@ -22,25 +22,9 @@ extension ClaudeProvider {
     let modelConfiguration = Self.transcriptionModelConfiguration()
     let model = modelConfiguration.model
     let effort = modelConfiguration.reasoningEffort
-    let preparedInput: ClaudePreparedTranscriptionInput
-
-    do {
-      preparedInput = try await ClaudeTranscriptionInputBuilder().prepare(
-        screenshots: screenshots
-      )
-    } catch {
-      logFailure(
-        ctx: makeCtx(
-          batchId: batchId,
-          operation: "transcribe_screenshots",
-          model: model,
-          startedAt: callStart
-        ),
-        finishedAt: Date(),
-        error: error
-      )
-      throw error
-    }
+    let preparedInput = try await ClaudeTranscriptionInputBuilder().prepare(
+      screenshots: screenshots
+    )
     defer { preparedInput.cleanup() }
 
     let durationSeconds = max(1, Int(preparedInput.durationSeconds.rounded()))
@@ -56,120 +40,75 @@ extension ClaudeProvider {
       preparedInput: preparedInput
     )
 
-    var run: ChatCLIRunResult?
-    var accumulatedUsage: TokenUsage?
-    var attempt = 1
     var currentPrompt = prompt
-    do {
-      let sessionID = UUID().uuidString
-      let sessionCleanup = ClaudeSessionCleanup(sessionID: sessionID)
-      defer { sessionCleanup.cleanup() }
-      let maxAttempts = 3
+    let sessionID = UUID().uuidString
+    let sessionCleanup = ClaudeSessionCleanup(sessionID: sessionID)
+    defer { sessionCleanup.cleanup() }
+    let maxAttempts = 3
 
-      for currentAttempt in 1...maxAttempts {
-        attempt = currentAttempt
-        let profile =
-          (currentAttempt == 1
-          ? Self.optimizedTranscriptionCLIProfile()
-          : Self.optimizedTranscriptionCorrectionCLIProfile())
-          .allowingRead(at: preparedInput.contactSheetURL.path)
-        let sessionMode: ClaudeCLISessionMode =
-          currentAttempt == 1 ? .start(id: sessionID) : .resume(id: sessionID)
-        let currentRun = try await runOptimizedClaudeTurn(
-          prompt: currentPrompt,
-          model: model,
-          reasoningEffort: effort,
-          profile: profile,
-          sessionMode: sessionMode
+    for currentAttempt in 1...maxAttempts {
+      let profile =
+        (currentAttempt == 1
+        ? Self.optimizedTranscriptionCLIProfile()
+        : Self.optimizedTranscriptionCorrectionCLIProfile())
+        .allowingRead(at: preparedInput.contactSheetURL.path)
+      let sessionMode: ClaudeCLISessionMode =
+        currentAttempt == 1 ? .start(id: sessionID) : .resume(id: sessionID)
+      let currentRun = try await runOptimizedClaudeTurn(
+        prompt: currentPrompt,
+        model: model,
+        reasoningEffort: effort,
+        profile: profile,
+        sessionMode: sessionMode
+      )
+      try validateSuccessfulClaudeProcess(currentRun)
+
+      do {
+        let segments = try validatedClaudeSegments(
+          from: currentRun,
+          durationSeconds: durationSeconds
         )
-        run = currentRun
-        accumulatedUsage = Self.combinedTokenUsage(accumulatedUsage, currentRun.usage)
-        try validateSuccessfulClaudeProcess(currentRun)
-
-        do {
-          let segments = try validatedClaudeSegments(
-            from: currentRun,
-            durationSeconds: durationSeconds
-          )
-          let observations = observations(
-            from: segments,
-            durationSeconds: durationSeconds,
-            batchStartTime: batchStartTime,
-            batchId: batchId,
-            model: model
-          )
-          guard !observations.isEmpty else {
-            throw NSError(
-              domain: "ClaudeProvider",
-              code: -99,
-              userInfo: [
-                NSLocalizedDescriptionKey: "No observations could be created from segments."
-              ]
-            )
-          }
-
-          logSuccess(
-            ctx: makeCtx(
-              batchId: batchId,
-              operation: "transcribe_screenshots",
-              model: model,
-              startedAt: callStart,
-              attempt: attempt
-            ),
-            finishedAt: currentRun.finishedAt,
-            stdout: currentRun.stdout,
-            stderr: currentRun.stderr,
-            responseHeaders: tokenHeaders(from: accumulatedUsage)
-          )
-          let llmCall = makeLLMCall(
-            start: callStart,
-            end: currentRun.finishedAt,
-            input: currentPrompt,
-            output: currentRun.stdout
-          )
-          return (observations, llmCall)
-        } catch {
-          guard currentAttempt < maxAttempts else { throw error }
-          currentPrompt = buildTranscriptionCorrectionPrompt(
-            validationError: error.localizedDescription,
-            duration: durationString
-          )
-          print(
-            "[ClaudeProvider] Transcription output failed validation; continuing the same session"
+        let observations = observations(
+          from: segments,
+          durationSeconds: durationSeconds,
+          batchStartTime: batchStartTime,
+          batchId: batchId,
+          model: model
+        )
+        guard !observations.isEmpty else {
+          throw NSError(
+            domain: "ClaudeProvider",
+            code: -99,
+            userInfo: [
+              NSLocalizedDescriptionKey: "No observations could be created from segments."
+            ]
           )
         }
-      }
 
-      throw NSError(
-        domain: "ClaudeProvider",
-        code: -99,
-        userInfo: [NSLocalizedDescriptionKey: "No observations could be created from segments."]
-      )
-    } catch {
-      let nsError = error as NSError
-      let partialStdout =
-        run?.stdout
-        ?? nsError.userInfo["partialStdout"] as? String
-      let partialStderr =
-        run?.stderr
-        ?? nsError.userInfo["partialStderr"] as? String
-      logFailure(
-        ctx: makeCtx(
-          batchId: batchId,
-          operation: "transcribe_screenshots",
-          model: model,
-          startedAt: callStart,
-          attempt: attempt
-        ),
-        finishedAt: run?.finishedAt ?? Date(),
-        error: error,
-        stdout: partialStdout,
-        stderr: partialStderr,
-        run: run,
-        usage: accumulatedUsage
-      )
-      throw error
+        let llmCall = makeLLMCall(
+          start: callStart,
+          end: currentRun.finishedAt,
+          input: currentPrompt,
+          output: currentRun.stdout
+        )
+        return (observations, llmCall)
+      } catch {
+        guard currentAttempt < maxAttempts else { throw error }
+        currentPrompt = buildTranscriptionCorrectionPrompt(
+          validationError: error.localizedDescription,
+          duration: durationString
+        )
+        print(
+          "[ClaudeProvider] Transcription output failed validation; continuing the same session"
+        )
+      }
     }
+
+    throw NSError(
+      domain: "ClaudeProvider",
+      code: -99,
+      userInfo: [NSLocalizedDescriptionKey: "No observations could be created from segments."]
+    )
   }
 
   private func validatedClaudeSegments(
