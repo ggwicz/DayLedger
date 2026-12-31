@@ -555,10 +555,6 @@ private struct DailyBriefFooter: View {
 
         // Always here, even before the first run has stats.
         HStack(spacing: 14) {
-          Button("Replay intro") {
-            store.debugReplayIntro()
-          }
-          .help("Show the Introducing Daily Briefs walkthrough again")
           Button("Show ready notice") {
             store.debugShowReadyNotice()
           }

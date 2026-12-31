@@ -61,7 +61,6 @@ Rules for one directory live in `<directory>/AGENTS.md` with a sibling `CLAUDE.m
 - `plugins/dayledger/` — agent plugin: MCP launcher and skills
 - `scripts/` — release and notarization scripts
 - `docs/specs/`, `docs/plans/` — specifications and plans
-- Generated, never hand-edited: `DayLedger/DayLedger/Resources/DailyBriefIntro.html`; regenerate with `python3 scripts/daily_brief_intro/build.py`
 
 ## Never
 

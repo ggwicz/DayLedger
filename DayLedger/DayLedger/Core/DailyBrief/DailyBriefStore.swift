@@ -485,9 +485,6 @@ final class DailyBriefStore: ObservableObject {
     route = nil
     isPresented = true
     showsReadyNotice = false
-    if !UserDefaults.standard.bool(forKey: Self.introSeenKey) {
-      showsIntro = true
-    }
     let isFirstOpen = brief?.userState.hasBeenShown == false
     if isFirstOpen {
       brief?.userState.hasBeenShown = true
@@ -499,7 +496,6 @@ final class DailyBriefStore: ObservableObject {
     let wasPresented = isPresented
     route = nil
     isPresented = false
-    showsIntro = false
     // The brief shrinks into the Timeline's sun button on the way out (see Layout), and
     // the button bounces once it lands, so people learn where to reopen it.
     if wasPresented, shrinkTarget != nil {
@@ -537,29 +533,6 @@ final class DailyBriefStore: ObservableObject {
       y: (button.midY - overlay.minY) / overlay.height)
     let scale = CGSize(width: button.width / overlay.width, height: button.height / overlay.height)
     return (anchor, scale)
-  }
-
-  // MARK: - Intro
-
-  private static let introSeenKey = "dailyBriefIntroSeen"
-
-  /// The "Introducing DayLedger Daily Briefs" walkthrough is covering the brief. It shows the
-  /// first time the brief opens, and again next time if it was closed some other way.
-  @Published private(set) var showsIntro = false
-
-  /// The intro ended, by a click on the envelope's seal or by Escape.
-  /// Either way the brief underneath shows next.
-  func finishIntro() {
-    guard showsIntro else { return }
-    UserDefaults.standard.set(true, forKey: Self.introSeenKey)
-    showsIntro = false
-  }
-
-  /// Debug: forgets that the intro was seen and opens the brief with it on top.
-  func debugReplayIntro() {
-    UserDefaults.standard.set(false, forKey: Self.introSeenKey)
-    dismiss()
-    present()
   }
 
   func dismissReadyNotice() {
