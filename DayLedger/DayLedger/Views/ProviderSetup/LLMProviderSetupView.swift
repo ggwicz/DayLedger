@@ -213,7 +213,7 @@ struct LLMProviderSetupView: View {
             .fontWeight(.semibold)
             .foregroundColor(Color(hex: "333333"))
           Text(
-            "For local use, LM Studio is the most reliable; Ollama has a known thinking bug in onboarding (can't turn thinking off) and performance is unreliable."
+            "For local use, LM Studio is the most reliable; Ollama has a known thinking bug (can't turn thinking off) and performance is unreliable."
           )
           .font(.custom("Figtree", size: 14))
           .foregroundColor(Color(hex: "333333"))
@@ -439,7 +439,7 @@ struct LLMProviderSetupView: View {
                     setupState.hasTestedConnection = true
                     setupState.testSuccessful = success
                   },
-                  usesOnboardingStyle: true
+                  usesSetupStyle: true
                 )
               } else if providerType == .openAICompatible {
                 VStack(alignment: .leading, spacing: 12) {

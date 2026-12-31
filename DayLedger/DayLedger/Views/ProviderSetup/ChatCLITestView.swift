@@ -5,7 +5,7 @@ import SwiftUI
 struct ChatCLITestView: View {
   let selectedTool: CLITool?
   let onTestComplete: (Bool) -> Void
-  var usesOnboardingStyle: Bool = false
+  var usesSetupStyle: Bool = false
 
   let accentColor = Color(red: 0.25, green: 0.17, blue: 0)
   let successAccentColor = Color(red: 0.34, green: 1, blue: 0.45)
@@ -18,11 +18,11 @@ struct ChatCLITestView: View {
   var body: some View {
     VStack(alignment: .leading, spacing: 14) {
       Text("We'll ask your CLI a simple question to verify it's working and signed in.")
-        .font(.custom("Figtree", size: usesOnboardingStyle ? 16 : 12))
-        .foregroundColor(usesOnboardingStyle ? Color(hex: "898989") : SettingsStyle.secondary)
+        .font(.custom("Figtree", size: usesSetupStyle ? 16 : 12))
+        .foregroundColor(usesSetupStyle ? Color(hex: "898989") : SettingsStyle.secondary)
         .fixedSize(horizontal: false, vertical: true)
 
-      if usesOnboardingStyle {
+      if usesSetupStyle {
         DayLedgerSurfaceButton(
           action: runTest,
           content: {

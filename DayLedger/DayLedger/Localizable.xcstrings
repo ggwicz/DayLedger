@@ -610,53 +610,6 @@
         }
       }
     },
-    "“%@” will be removed from your onboarding categories." : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "„%@“ wird aus deinen Onboarding-Kategorien entfernt."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "« %@ » sera supprimé de vos catégories de configuration initiale."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "「%@」はオンボーディングカテゴリーから削除されます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "“%@”이(가) 온보딩 카테고리에서 삭제됩니다."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "«%@» будет удалено из ваших категорий первоначальной настройки."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "“%@”将从你的初始设置类别中移除。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "「%@」將從你的初始設定類別中移除。"
-          }
-        }
-      }
-    },
     "(aistudio.google.com)" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -20015,7 +19968,7 @@
       }
     },
     "DayLedger uses %@ through your existing %@ subscription. Install it and sign in on this Mac, then we'll verify the connection." : {
-      "comment" : "Onboarding intro. %1$@ is the CLI tool (Codex CLI or Claude Code); %2$@ is the subscription brand (ChatGPT or Claude). Keep both arguments addressed by index.",
+      "comment" : "Provider setup intro. %1$@ is the CLI tool (Codex CLI or Claude Code); %2$@ is the subscription brand (ChatGPT or Claude). Keep both arguments addressed by index.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -26021,48 +25974,48 @@
         }
       }
     },
-    "For local use, LM Studio is the most reliable; Ollama has a known thinking bug in onboarding (can't turn thinking off) and performance is unreliable." : {
+    "For local use, LM Studio is the most reliable; Ollama has a known thinking bug (can't turn thinking off) and performance is unreliable." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Für die lokale Nutzung ist LM Studio am zuverlässigsten; Ollama hat beim Onboarding einen bekannten Thinking-Fehler (Thinking kann nicht deaktiviert werden) und bietet keine zuverlässige Leistung."
+            "value" : "Für die lokale Nutzung ist LM Studio am zuverlässigsten; Ollama hat einen bekannten Thinking-Fehler (Thinking kann nicht deaktiviert werden) und bietet keine zuverlässige Leistung."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pour une utilisation locale, LM Studio est le plus fiable ; Ollama présente un bug connu du mode de réflexion lors de l’intégration (impossible de le désactiver) et ses performances sont instables."
+            "value" : "Pour une utilisation locale, LM Studio est le plus fiable ; Ollama présente un bug connu du mode de réflexion (impossible de le désactiver) et ses performances sont instables."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ローカルでの使用には LM Studio が最も安定しています。Ollama にはオンボーディング中に思考モードをオフにできない既知のバグがあり、パフォーマンスも不安定です。"
+            "value" : "ローカルでの使用には LM Studio が最も安定しています。Ollama には思考モードをオフにできない既知のバグがあり、パフォーマンスも不安定です。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "로컬 사용에는 LM Studio가 가장 안정적입니다. Ollama는 온보딩 중 사고 모드를 끌 수 없는 알려진 버그가 있으며 성능도 불안정합니다."
+            "value" : "로컬 사용에는 LM Studio가 가장 안정적입니다. Ollama는 사고 모드를 끌 수 없는 알려진 버그가 있으며 성능도 불안정합니다."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Для локального использования надежнее всего LM Studio; в Ollama есть известная ошибка режима размышления при настройке (его нельзя отключить), а производительность нестабильна."
+            "value" : "Для локального использования надежнее всего LM Studio; в Ollama есть известная ошибка режима размышления (его нельзя отключить), а производительность нестабильна."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "本地使用时，LM Studio 最可靠；Ollama 在引导设置中存在已知的思考模式问题（无法关闭思考），性能也不稳定。"
+            "value" : "本地使用时，LM Studio 最可靠；Ollama 存在已知的思考模式问题（无法关闭思考），性能也不稳定。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "在本機使用時，LM Studio 最可靠；Ollama 在初始設定中有已知的思考模式問題（無法關閉思考），效能也不穩定。"
+            "value" : "在本機使用時，LM Studio 最可靠；Ollama 有已知的思考模式問題（無法關閉思考），效能也不穩定。"
           }
         }
       }

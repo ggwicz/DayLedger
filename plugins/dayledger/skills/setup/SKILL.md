@@ -1,6 +1,6 @@
 ---
-name: onboarding
-description: Check that DayLedger is installed and recording, then summarize the user's day. Use when the user chooses Set up for DayLedger or asks for onboarding.
+name: setup
+description: Check that DayLedger is installed and recording, then summarize the user's day. Use when the user chooses Set up for DayLedger or asks to set it up.
 ---
 
 # Set up DayLedger

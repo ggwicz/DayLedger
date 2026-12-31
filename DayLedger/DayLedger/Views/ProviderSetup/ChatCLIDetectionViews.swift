@@ -371,9 +371,8 @@ struct ChatCLIToolStatusRow: View {
   }
 }
 
-/// Installs and signs in to Claude Code from inside onboarding, so people without it don't have
-/// to leave for Terminal. Before this, they took a median of 44 minutes at this step and about a
-/// third of them never came back.
+/// Installs and signs in to Claude Code from inside provider setup, so people without it don't
+/// have to leave for Terminal.
 struct ClaudeOneClickSetupCard: View {
   enum Phase: Equatable {
     case checking
