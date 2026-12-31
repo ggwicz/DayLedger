@@ -116,7 +116,7 @@ struct WeeklySuggestionsSnapshot {
         detail:
           String(
             localized:
-              "Reviewed scope-switching and SBI handling flows; drafted \"Areas requiring additional PD input\" spec with ClickUp links; synced with Jason Ross on SBI UX details"
+              "Reviewed scope-switching and SBI handling flows; drafted \"Areas requiring additional PD input\" spec with ClickUp links; synced with Ada Lovelace on SBI UX details"
           )
       ),
       WeeklySuggestionEntry(
@@ -125,7 +125,7 @@ struct WeeklySuggestionsSnapshot {
         detail:
           String(
             localized:
-              "Reviewed scope-switching and SBI handling flows; drafted \"Areas requiring additional PD input\" spec with ClickUp links; synced with Jason Ross on SBI UX details"
+              "Reviewed scope-switching and SBI handling flows; drafted \"Areas requiring additional PD input\" spec with ClickUp links; synced with Ada Lovelace on SBI UX details"
           )
       ),
     ],
@@ -155,7 +155,7 @@ struct WeeklySuggestionsSnapshot {
         detail:
           String(
             localized:
-              "Reviewed scope-switching and SBI handling flows; drafted \"Areas requiring additional PD input\" spec with ClickUp links; synced with Jason Ross on SBI UX details"
+              "Reviewed scope-switching and SBI handling flows; drafted \"Areas requiring additional PD input\" spec with ClickUp links; synced with Ada Lovelace on SBI UX details"
           )
       ),
     ]

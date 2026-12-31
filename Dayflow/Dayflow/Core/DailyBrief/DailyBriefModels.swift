@@ -51,7 +51,7 @@ struct DailyBriefLink: Codable, Hashable, Sendable {
 struct DailyBriefFeedbackNote: Codable, Hashable, Sendable {
   /// Full name, e.g. "Ada Lovelace".
   var name: String
-  /// Where it was said, e.g. "#maggie, Oct 21" or "Huddle notes, Oct 22".
+  /// Where it was said, e.g. "#ada, Oct 21" or "Huddle notes, Oct 22".
   var source: String?
   var text: String
   var url: String?

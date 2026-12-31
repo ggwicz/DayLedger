@@ -107,7 +107,7 @@ enum DailyBriefPalette {
     pick(from: documentTints, seed: title)
   }
 
-  /// "JH" for "Jeremy Hong", "M" for "Maggie".
+  /// "AL" for "Ada Lovelace", "A" for "Ada".
   static func initials(for name: String) -> String {
     let words = name.split(separator: " ").prefix(2)
     return words.compactMap { $0.first.map(String.init) }.joined().uppercased()

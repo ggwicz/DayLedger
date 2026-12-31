@@ -45303,48 +45303,48 @@
         }
       }
     },
-    "Reviewed scope-switching and SBI handling flows; drafted \"Areas requiring additional PD input\" spec with ClickUp links; synced with Jason Ross on SBI UX details" : {
+    "Reviewed scope-switching and SBI handling flows; drafted \"Areas requiring additional PD input\" spec with ClickUp links; synced with Ada Lovelace on SBI UX details" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Abläufe für Bereichswechsel und SBI-Handhabung geprüft; Spezifikation „Bereiche, die zusätzlichen PD-Input erfordern“ mit ClickUp-Links entworfen; SBI-UX-Details mit Jason Ross abgestimmt"
+            "value" : "Abläufe für Bereichswechsel und SBI-Handhabung geprüft; Spezifikation „Bereiche, die zusätzlichen PD-Input erfordern“ mit ClickUp-Links entworfen; SBI-UX-Details mit Ada Lovelace abgestimmt"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Examen des parcours de changement de périmètre et de gestion des SBI ; rédaction de la spécification « Domaines nécessitant une contribution supplémentaire de la PD » avec des liens ClickUp ; synchronisation avec Jason Ross sur les détails de l’UX des SBI"
+            "value" : "Examen des parcours de changement de périmètre et de gestion des SBI ; rédaction de la spécification « Domaines nécessitant une contribution supplémentaire de la PD » avec des liens ClickUp ; synchronisation avec Ada Lovelace sur les détails de l’UX des SBI"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "スコープ切り替えとSBI処理フローをレビューし、ClickUpリンク付きの「追加のPDインプットが必要な領域」仕様を作成。SBIのUX詳細についてJason Rossと認識を合わせた"
+            "value" : "スコープ切り替えとSBI処理フローをレビューし、ClickUpリンク付きの「追加のPDインプットが必要な領域」仕様を作成。SBIのUX詳細についてAda Lovelaceと認識を合わせた"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "범위 전환 및 SBI 처리 흐름을 검토하고, ClickUp 링크가 포함된 \"추가 PD 의견이 필요한 영역\" 사양을 작성했으며, Jason Ross와 SBI UX 세부 사항을 조율함"
+            "value" : "범위 전환 및 SBI 처리 흐름을 검토하고, ClickUp 링크가 포함된 \"추가 PD 의견이 필요한 영역\" 사양을 작성했으며, Ada Lovelace와 SBI UX 세부 사항을 조율함"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Проверены сценарии переключения контекста и обработки SBI; подготовлен проект спецификации «Области, требующие дополнительных комментариев PD» со ссылками ClickUp; с Jason Ross согласованы детали UX для SBI"
+            "value" : "Проверены сценарии переключения контекста и обработки SBI; подготовлен проект спецификации «Области, требующие дополнительных комментариев PD» со ссылками ClickUp; с Ada Lovelace согласованы детали UX для SBI"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "审查了范围切换和 SBI 处理流程；起草了包含 ClickUp 链接的“需要 PD 进一步提供意见的领域”规范；与 Jason Ross 同步了 SBI UX 细节"
+            "value" : "审查了范围切换和 SBI 处理流程；起草了包含 ClickUp 链接的“需要 PD 进一步提供意见的领域”规范；与 Ada Lovelace 同步了 SBI UX 细节"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "檢視了範圍切換與 SBI 處理流程；草擬了包含 ClickUp 連結的「需要更多 PD 意見的領域」規格；與 Jason Ross 同步 SBI UX 細節"
+            "value" : "檢視了範圍切換與 SBI 處理流程；草擬了包含 ClickUp 連結的「需要更多 PD 意見的領域」規格；與 Ada Lovelace 同步 SBI UX 細節"
           }
         }
       }
