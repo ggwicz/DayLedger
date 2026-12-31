@@ -28,8 +28,7 @@ struct OnboardingFlow: View {
     case .llmSelection: return 1
     case .llmSetup: return 2
     case .screen: return 3
-    case .personalGoal: return 4
-    case .completion: return 5
+    case .completion: return 4
     }
   }
 
@@ -92,12 +91,6 @@ struct OnboardingFlow: View {
         )
         .frame(maxWidth: .infinity, maxHeight: .infinity)
 
-      case .personalGoal:
-        OnboardingPersonalGoalStep(
-          onContinue: { advance() }
-        )
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-
       case .completion:
         CompletionView(
           onFinish: {
@@ -114,7 +107,7 @@ struct OnboardingFlow: View {
       }
 
       // Progress ring — bottom-left, always in tree (opacity toggle preserves @State)
-      ProgressRingView(totalSegments: 5, filledSegments: onboardingFilledSegments)
+      ProgressRingView(totalSegments: 4, filledSegments: onboardingFilledSegments)
         .opacity(showsProgressRing ? 1 : 0)
         .animation(.easeInOut(duration: 0.3), value: showsProgressRing)
         .padding(.leading, 0)
@@ -189,9 +182,6 @@ struct OnboardingFlow: View {
       setStep(.llmSetup)
     case .llmSetup:
       setStep(.screen)
-    case .personalGoal:
-      step.next()
-      savedStepRawValue = step.rawValue
     case .screen:
       // Permission request is handled by ScreenRecordingPermissionView itself
       step.next()
@@ -213,7 +203,7 @@ struct OnboardingFlow: View {
 
 /// Wizard step order
 enum OnboardingStep: Int, CaseIterable {
-  case roleSelection, llmSelection, llmSetup, screen, personalGoal, completion
+  case roleSelection, llmSelection, llmSetup, screen, completion
 
   static func hasPassedScreenRecordingStep(rawValue: Int) -> Bool {
     guard let step = OnboardingStep(rawValue: rawValue) else { return false }
@@ -366,8 +356,7 @@ enum OnboardingStepMigration {
     case 2...3: return 1
     case 4: return 2
     case 5: return 3
-    case 6: return 4
-    case 7: return 5
+    case 6...7: return 4
     default: return 0
     }
   }
@@ -376,130 +365,6 @@ enum OnboardingStepMigration {
     migrateV6toV7(
       migrateV5toV6(
         migrateV4toV5(migrateV3toV4(migrateV2toV3(migrateV1toV2(migrateV0toV1(rawValue)))))))
-  }
-}
-
-struct OnboardingPersonalGoalStep: View {
-  static let maxCharacters = 2_000
-
-  let onContinue: () -> Void
-
-  @State private var goalText = ""
-
-  private var trimmedGoal: String {
-    goalText.trimmingCharacters(in: .whitespacesAndNewlines)
-  }
-
-  var body: some View {
-    VStack(spacing: 0) {
-      Spacer()
-        .frame(height: 39)
-
-      Text("Dayflow adapts to what you need")
-        .font(.custom("InstrumentSerif-Regular", size: 40))
-        .tracking(-1.2)
-        .multilineTextAlignment(.center)
-        .foregroundColor(Color(hex: "492304"))
-        .frame(maxWidth: 708)
-        .fixedSize(horizontal: false, vertical: true)
-
-      Spacer()
-        .frame(height: 12)
-
-      Text("Tell Dayflow what you're hoping to get out of it.")
-        .font(.custom("Figtree", size: 18))
-        .foregroundColor(Color(hex: "89380E").opacity(0.78))
-        .multilineTextAlignment(.center)
-        .frame(maxWidth: 560)
-        .fixedSize(horizontal: false, vertical: true)
-
-      Spacer()
-        .frame(height: 36)
-
-      goalEditor
-        .frame(maxWidth: 620)
-        .padding(.horizontal, 24)
-
-      Spacer()
-
-      DayflowSurfaceButton(
-        action: {
-          onContinue()
-        },
-        content: {
-          Text("Continue")
-            .font(.custom("Figtree", size: 16))
-            .fontWeight(.medium)
-        },
-        background: Color(hex: "FF9F6F"),
-        foreground: .white,
-        borderColor: Color(hex: "F4C8B1"),
-        cornerRadius: 200,
-        horizontalPadding: 59,
-        verticalPadding: 18,
-        minWidth: 234,
-        showOverlayStroke: false,
-        innerGlowColor: Color(hex: "FFDCCB").opacity(0.9)
-      )
-      .opacity(trimmedGoal.isEmpty ? 0.4 : 1.0)
-      .allowsHitTesting(!trimmedGoal.isEmpty)
-      .animation(.easeInOut(duration: 0.2), value: trimmedGoal.isEmpty)
-
-      Button {
-        onContinue()
-      } label: {
-        Text("Skip")
-          .font(.custom("Figtree", size: 14))
-          .foregroundColor(Color(hex: "89380E").opacity(0.7))
-          .padding(.vertical, 8)
-          .padding(.horizontal, 16)
-      }
-      .buttonStyle(.plain)
-      .pointingHandCursor()
-      .padding(.top, 8)
-
-      Spacer()
-        .frame(height: 40)
-    }
-    .frame(maxWidth: .infinity, maxHeight: .infinity)
-  }
-
-  private var goalEditor: some View {
-    ZStack(alignment: .topLeading) {
-      TextEditor(text: $goalText)
-        .font(.custom("Figtree", size: 16))
-        .foregroundColor(Color(hex: "492304"))
-        .scrollContentBackground(.hidden)
-        .padding(.horizontal, 8)
-        .padding(.vertical, 10)
-        .onChange(of: goalText) { _, newValue in
-          if newValue.count > Self.maxCharacters {
-            goalText = String(newValue.prefix(Self.maxCharacters))
-          }
-        }
-
-      if goalText.isEmpty {
-        Text(
-          "e.g. See where my time actually goes, cut down on distractions, or have an automatic log of my work for standups and reviews."
-        )
-        .font(.custom("Figtree", size: 16))
-        .foregroundColor(Color(hex: "492304").opacity(0.4))
-        .padding(.horizontal, 13)
-        .padding(.vertical, 10)
-        .allowsHitTesting(false)
-      }
-    }
-    .frame(height: 160)
-    .background(Color.white.opacity(0.42))
-    .cornerRadius(8)
-    .overlay(
-      RoundedRectangle(cornerRadius: 8)
-        .stroke(Color(hex: "E4D3C2"), lineWidth: 1)
-    )
-    .shadow(
-      color: Color(hex: "AF7246").opacity(0.15),
-      radius: 2, x: 0, y: 0
-    )
   }
 }
 

@@ -23,7 +23,7 @@ final class OnboardingStepMigrationTests: XCTestCase {
     XCTAssertEqual(OnboardingStepMigration.migrateV6toV7(3), OnboardingStep.llmSelection.rawValue)
     XCTAssertEqual(OnboardingStepMigration.migrateV6toV7(4), OnboardingStep.llmSetup.rawValue)
     XCTAssertEqual(OnboardingStepMigration.migrateV6toV7(5), OnboardingStep.screen.rawValue)
-    XCTAssertEqual(OnboardingStepMigration.migrateV6toV7(6), OnboardingStep.personalGoal.rawValue)
+    XCTAssertEqual(OnboardingStepMigration.migrateV6toV7(6), OnboardingStep.completion.rawValue)
     XCTAssertEqual(OnboardingStepMigration.migrateV6toV7(7), OnboardingStep.completion.rawValue)
     XCTAssertEqual(OnboardingStepMigration.migrateV6toV7(8), OnboardingStep.roleSelection.rawValue)
   }
