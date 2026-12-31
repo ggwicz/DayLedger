@@ -129,22 +129,24 @@ fi
 
 OWNER_REPO=$(git -C "$REPO_ROOT" remote get-url origin | sed -E 's#.*github.com[:/]([^/]+/[^.]+)(\.git)?#\1#')
 [[ -n "$OWNER_REPO" ]] || err "Unable to detect owner/repo from git remote"
+PUSH_REPO=$(git -C "$REPO_ROOT" remote get-url --push origin | sed -E 's#.*github.com[:/]([^/]+/[^.]+)(\.git)?#\1#')
+[[ "$PUSH_REPO" == "$OWNER_REPO" ]] || err "origin pushes to $PUSH_REPO, not $OWNER_REPO"
 
 TITLE="$APP_NAME $NEW_SHORT"
 REL_ARGS=("$TAG" "$REPO_ROOT/$DMG_NAME" --title "$TITLE" --draft)
 # Blank notes when no file is given, so gh doesn't stop to ask for them.
 if [[ -n "$NOTES_FILE" ]]; then REL_ARGS+=(--notes-file "$NOTES_FILE"); else REL_ARGS+=(--notes ""); fi
 
-if gh release view "$TAG" >/dev/null 2>&1; then
+if gh release view "$TAG" --repo "$OWNER_REPO" >/dev/null 2>&1; then
   echo "[3/5] Release $TAG already exists; uploading asset (clobber)…"
-  gh release upload "$TAG" "$REPO_ROOT/$DMG_NAME" --clobber >/dev/null
+  gh release upload "$TAG" "$REPO_ROOT/$DMG_NAME" --repo "$OWNER_REPO" --clobber >/dev/null
 else
   echo "[3/5] Creating draft GitHub release $TAG and uploading asset…"
-  gh release create "${REL_ARGS[@]}"
+  gh release create "${REL_ARGS[@]}" --repo "$OWNER_REPO"
 fi
 
 echo "[4/5] Publishing release (undraft)…"
-gh release edit "$TAG" --title "$TITLE" --draft=false >/dev/null
+gh release edit "$TAG" --repo "$OWNER_REPO" --title "$TITLE" --draft=false >/dev/null
 
 git tag -f "$TAG" || true
 git push origin HEAD
